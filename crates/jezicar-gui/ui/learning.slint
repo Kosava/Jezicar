@@ -1,0 +1,145 @@
+import { Palette, Button, LineEdit, ComboBox, ListView } from "std-widgets.slint";
+import { Look, Hint, Label, Card, Page } from "common.slint";
+
+export struct CardRow { word: string, translation: string, extra: string, level: string }
+
+export global Learning {
+    in property <[string]> lessons;
+    in-out property <int> current;
+    in property <[CardRow]> cards;
+    in property <string> due-info;
+    in-out property <string> lesson-name;
+    in-out property <string> lesson-language;
+    in-out property <string> word;
+    in-out property <string> translation;
+    in-out property <string> example;
+    in-out property <string> note;
+
+    // Vežba
+    in property <bool> practicing;
+    in property <string> question;
+    in property <string> question-extra;
+    in property <string> progress;
+    in property <bool> answered;
+    in property <int> verdict; // 0 pogrešno, 1 skoro, 2 tačno
+    in property <string> solution;
+    in-out property <string> answer;
+
+    callback refresh();
+    callback add-lesson();
+    callback remove-lesson();
+    callback add-card();
+    callback remove-card(int);
+    callback start();
+    callback check();
+    callback next(bool);
+    callback stop();
+}
+
+component Practice inherits Card {
+    VerticalLayout {
+        alignment: center;
+        padding: 24px;
+        HorizontalLayout {
+            alignment: center;
+            VerticalLayout {
+                width: 460px;
+                spacing: 14px;
+                Hint { text: Learning.progress; horizontal-alignment: center; }
+                Text { text: Learning.question; font-size: 30px; font-weight: 600; color: Palette.foreground; horizontal-alignment: center; wrap: word-wrap; }
+                if Learning.question-extra != "": Hint { text: Learning.question-extra; horizontal-alignment: center; }
+                input := LineEdit {
+                    placeholder-text: "Upiši prevod i pritisni Enter";
+                    text <=> Learning.answer;
+                    accepted => { if Learning.answered { Learning.next(Learning.verdict > 0); } else { Learning.check(); } }
+                    init => { self.focus(); }
+                }
+                if Learning.answered: Text {
+                    text: (Learning.verdict == 2 ? "Tačno: " : Learning.verdict == 1 ? "Skoro, pazi na kvačice: " : "Tačan odgovor: ") + Learning.solution;
+                    color: Learning.verdict == 0 ? Look.bad : Learning.verdict == 1 ? Look.warning : Look.good;
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: center;
+                    if !Learning.answered: Button { text: "Proveri"; primary: true; clicked => { Learning.check(); } }
+                    if Learning.answered: Button { text: "Ponovi kasnije danas"; clicked => { Learning.next(false); } }
+                    if Learning.answered: Button { text: "Znam"; primary: Learning.verdict > 0; clicked => { Learning.next(true); } }
+                    Button { text: "Završi vežbu"; clicked => { Learning.stop(); } }
+                }
+            }
+        }
+    }
+}
+
+export component LearningPage inherits Page {
+    title: "Učenje jezika";
+
+    if Learning.practicing: Practice { vertical-stretch: 1; }
+
+    if !Learning.practicing: HorizontalLayout {
+        spacing: 16px;
+        vertical-stretch: 1;
+        VerticalLayout {
+            spacing: 8px;
+            horizontal-stretch: 1;
+            HorizontalLayout {
+                spacing: 8px;
+                ComboBox {
+                    model: Learning.lessons;
+                    current-index <=> Learning.current;
+                    selected => { Learning.refresh(); }
+                    horizontal-stretch: 1;
+                }
+                Button { text: "Vežbaj"; primary: true; enabled: Learning.cards.length > 0; clicked => { Learning.start(); } }
+                Button { text: "Obriši lekciju"; enabled: Learning.lessons.length > 0; clicked => { Learning.remove-lesson(); } }
+            }
+            Hint { text: Learning.due-info; }
+            Card {
+                vertical-stretch: 1;
+                clip: true;
+                if Learning.cards.length == 0: Hint {
+                    text: Learning.lessons.length == 0 ? "Napravi prvu lekciju, pa dodaj reči" : "Lekcija nema reči";
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                ListView {
+                    for card[i] in Learning.cards: HorizontalLayout {
+                        height: 48px;
+                        padding-left: 12px;
+                        padding-right: 20px;
+                        spacing: 12px;
+                        VerticalLayout {
+                            alignment: center;
+                            horizontal-stretch: 1;
+                            Text { text: card.word + " — " + card.translation; color: Palette.foreground; overflow: elide; }
+                            if card.extra != "": Text { text: card.extra; color: Look.muted; font-size: 11px; overflow: elide; }
+                        }
+                        Text { text: card.level; color: Look.muted; vertical-alignment: center; }
+                        VerticalLayout {
+                            alignment: center;
+                            Button { text: "Ukloni"; clicked => { Learning.remove-card(i); } }
+                        }
+                    }
+                }
+            }
+        }
+        VerticalLayout {
+            width: 300px;
+            spacing: 8px;
+            alignment: start;
+            Label { text: "Nova lekcija"; }
+            LineEdit { placeholder-text: "Naziv"; text <=> Learning.lesson-name; accepted => { Learning.add-lesson(); } }
+            LineEdit { placeholder-text: "Jezik (npr. Nemački)"; text <=> Learning.lesson-language; accepted => { Learning.add-lesson(); } }
+            Button { text: "Napravi lekciju"; clicked => { Learning.add-lesson(); } }
+            Rectangle { height: 12px; }
+            Label { text: "Nova reč"; }
+            LineEdit { placeholder-text: "Originalna reč"; text <=> Learning.word; enabled: Learning.lessons.length > 0; }
+            LineEdit { placeholder-text: "Prevod (više odvoji zarezom)"; text <=> Learning.translation; enabled: Learning.lessons.length > 0; }
+            LineEdit { placeholder-text: "Primer (nije obavezno)"; text <=> Learning.example; enabled: Learning.lessons.length > 0; }
+            LineEdit { placeholder-text: "Beleška (nije obavezno)"; text <=> Learning.note; enabled: Learning.lessons.length > 0; accepted => { Learning.add-card(); } }
+            Button { text: "Dodaj reč"; enabled: Learning.lessons.length > 0; clicked => { Learning.add-card(); } }
+        }
+    }
+}

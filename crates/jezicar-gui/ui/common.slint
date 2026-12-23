@@ -1,0 +1,55 @@
+import { Palette, HorizontalBox, VerticalBox, Button } from "std-widgets.slint";
+
+// Zajedničke boje i mali elementi. Sve boje dolaze iz teme, da obe teme budu čitljive.
+export global Look {
+    out property <brush> muted: Palette.foreground.with-alpha(65%);
+    out property <brush> panel: Palette.alternate-background;
+    out property <bool> dark: Palette.color-scheme == ColorScheme.dark;
+    out property <brush> changed: dark ? #1f5135 : #d3f2df;
+    out property <brush> good: dark ? #7ddba3 : #17693a;
+    out property <brush> warning: dark ? #ffce73 : #855300;
+    out property <brush> bad: dark ? #ff9d94 : #b3261e;
+    in property <length> text-size: 14px;
+}
+
+export component Heading inherits Text {
+    font-size: 20px;
+    font-weight: 600;
+    color: Palette.foreground;
+    accessible-role: text;
+}
+
+export component Label inherits Text {
+    color: Palette.foreground;
+    font-weight: 600;
+    vertical-alignment: center;
+}
+
+export component Hint inherits Text {
+    color: Look.muted;
+    font-size: 12px;
+    wrap: word-wrap;
+}
+
+export component Card inherits Rectangle {
+    background: Look.panel;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: Palette.border;
+}
+
+export component Page inherits Rectangle {
+    in property <string> title;
+    VerticalLayout {
+        padding: 16px;
+        spacing: 12px;
+        Heading { text: root.title; vertical-stretch: 0; }
+        @children
+    }
+}
+
+export struct PairRow {
+    left: string,
+    right: string,
+    user: bool,
+}

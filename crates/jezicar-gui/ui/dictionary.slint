@@ -1,0 +1,118 @@
+import { Palette, Button, LineEdit, ComboBox, ListView } from "std-widgets.slint";
+import { Look, Hint, Label, Card, Page, PairRow } from "common.slint";
+
+export global Dictionary {
+    in property <[string]> names;
+    in-out property <int> current;
+    in property <bool> has-pairs;
+    in property <string> left-name;
+    in property <string> right-name;
+    in property <[PairRow]> rows;
+    in property <string> rows-info;
+    in property <[string]> blacklist;
+    in-out property <string> query;
+    in-out property <string> new-left;
+    in-out property <string> new-right;
+    in-out property <string> new-blocked;
+
+    callback refresh();
+    callback add();
+    callback remove(string, string);
+    callback block();
+    callback unblock(string);
+}
+
+export component DictionaryPage inherits Page {
+    title: "Rečnici";
+
+    HorizontalLayout {
+        spacing: 12px;
+        vertical-stretch: 0;
+        Label { text: "Baza:"; }
+        ComboBox {
+            width: 280px;
+            model: Dictionary.names;
+            current-index <=> Dictionary.current;
+            selected => { Dictionary.refresh(); }
+        }
+        Hint { text: "Izmene se čuvaju odmah i važe od sledeće konverzije."; vertical-alignment: center; horizontal-stretch: 1; }
+    }
+
+    HorizontalLayout {
+        spacing: 16px;
+        vertical-stretch: 1;
+
+        VerticalLayout {
+            spacing: 8px;
+            horizontal-stretch: 2;
+            if !Dictionary.has-pairs: Card {
+                vertical-stretch: 1;
+                Hint {
+                    text: "Pismo se menja po pravilima, pa ova baza nema parove reči.\nReči sa blackliste ostaju u originalnom pismu.";
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+            if Dictionary.has-pairs: HorizontalLayout {
+                spacing: 8px;
+                LineEdit { placeholder-text: Dictionary.left-name; text <=> Dictionary.new-left; accepted => { Dictionary.add(); } }
+                LineEdit { placeholder-text: Dictionary.right-name; text <=> Dictionary.new-right; accepted => { Dictionary.add(); } }
+                Button { text: "Dodaj par"; primary: true; clicked => { Dictionary.add(); } }
+            }
+            if Dictionary.has-pairs: LineEdit {
+                placeholder-text: "Pretraži";
+                text <=> Dictionary.query;
+                edited => { Dictionary.refresh(); }
+            }
+            if Dictionary.has-pairs: Card {
+                vertical-stretch: 1;
+                clip: true;
+                ListView {
+                    for row in Dictionary.rows: HorizontalLayout {
+                        height: 38px;
+                        padding-left: 12px;
+                        padding-right: 20px;
+                        spacing: 12px;
+                        Text { text: row.left; color: Palette.foreground; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; vertical-alignment: center; overflow: elide; }
+                        Text { text: row.right; color: Palette.foreground; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; vertical-alignment: center; overflow: elide; }
+                        Text { text: row.user ? "moja" : ""; color: Look.good; width: 40px; vertical-alignment: center; }
+                        VerticalLayout {
+                            alignment: center;
+                            width: 90px;
+                            Button { text: "Ukloni"; clicked => { Dictionary.remove(row.left, row.right); } }
+                        }
+                    }
+                }
+            }
+            if Dictionary.has-pairs: Hint { text: Dictionary.rows-info; }
+        }
+
+        VerticalLayout {
+            spacing: 8px;
+            width: 300px;
+            Label { text: "Blacklista ove baze"; }
+            Hint { text: "Ove reči se nikad ne menjaju, bez obzira na rečnik."; }
+            HorizontalLayout {
+                spacing: 8px;
+                LineEdit { placeholder-text: "Reč"; text <=> Dictionary.new-blocked; accepted => { Dictionary.block(); } }
+                Button { text: "Dodaj"; clicked => { Dictionary.block(); } }
+            }
+            Card {
+                vertical-stretch: 1;
+                clip: true;
+                ListView {
+                    for word in Dictionary.blacklist: HorizontalLayout {
+                        height: 38px;
+                        padding-left: 12px;
+                        padding-right: 20px;
+                        Text { text: word; color: Palette.foreground; horizontal-stretch: 1; vertical-alignment: center; overflow: elide; }
+                        VerticalLayout {
+                            alignment: center;
+                            Button { text: "Ukloni"; clicked => { Dictionary.unblock(word); } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

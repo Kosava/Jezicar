@@ -1,0 +1,85 @@
+import { Palette, Button, ListView, ProgressIndicator } from "std-widgets.slint";
+import { Look, Hint, Label, Card, Page } from "common.slint";
+
+// state: 0 čeka, 1 gotovo, 2 upozorenje, 3 greška
+export struct BatchFile { name: string, folder: string, message: string, state: int }
+
+export global Batch {
+    in property <[BatchFile]> files;
+    in property <string> output-dir;
+    in property <string> steps;
+    in property <bool> busy;
+    in property <float> progress;
+    callback add();
+    callback clear();
+    callback remove(int);
+    callback choose-dir();
+    callback reset-dir();
+    callback run();
+    callback stop();
+}
+
+export component BatchPage inherits Page {
+    title: "Više fajlova";
+
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+        Button { text: "Dodaj fajlove..."; enabled: !Batch.busy; clicked => { Batch.add(); } }
+        Button { text: "Isprazni spisak"; enabled: !Batch.busy && Batch.files.length > 0; clicked => { Batch.clear(); } }
+        Button { text: "Izlazni folder..."; enabled: !Batch.busy; clicked => { Batch.choose-dir(); } }
+        if Batch.output-dir != "": Button { text: "Pored originala"; enabled: !Batch.busy; clicked => { Batch.reset-dir(); } }
+    }
+    Hint { text: "Snima se: " + (Batch.output-dir == "" ? "pored originala, pod novim imenom" : Batch.output-dir) + ". Originali se nikad ne menjaju."; }
+    Hint { text: "Transformacije: " + Batch.steps; }
+
+    Card {
+        vertical-stretch: 1;
+        clip: true;
+        if Batch.files.length == 0: Hint {
+            text: "Dodaj .txt ili .srt fajlove";
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+        ListView {
+            for file[i] in Batch.files: HorizontalLayout {
+                height: 48px;
+                padding-left: 12px;
+                padding-right: 20px;
+                spacing: 12px;
+                VerticalLayout {
+                    alignment: center;
+                    horizontal-stretch: 1;
+                    min-width: 1px;
+                    preferred-width: 1px;
+                    Text { text: file.name; color: Palette.foreground; overflow: elide; }
+                    Text { text: file.folder; color: Look.muted; font-size: 11px; overflow: elide; }
+                }
+                Text {
+                    horizontal-stretch: 1; min-width: 1px; preferred-width: 1px;
+                    text: file.message;
+                    vertical-alignment: center;
+                    overflow: elide;
+                    color: file.state == 1 ? Look.good : file.state == 2 ? Look.warning : file.state == 3 ? Look.bad : Look.muted;
+                }
+                VerticalLayout {
+                    alignment: center;
+                    width: 90px;
+                    Button { text: "Ukloni"; enabled: !Batch.busy; clicked => { Batch.remove(i); } }
+                }
+            }
+        }
+    }
+    if Batch.busy: ProgressIndicator { progress: Batch.progress; }
+    HorizontalLayout {
+        alignment: end;
+        spacing: 8px;
+        if Batch.busy: Button { text: "Zaustavi"; clicked => { Batch.stop(); } }
+        Button {
+            text: Batch.busy ? "Obrađujem..." : "Obradi sve";
+            primary: true;
+            enabled: !Batch.busy && Batch.files.length > 0;
+            clicked => { Batch.run(); }
+        }
+    }
+}

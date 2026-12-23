@@ -1,0 +1,109 @@
+import { Palette, Button, LineEdit, ComboBox, CheckBox, SpinBox, ScrollView } from "std-widgets.slint";
+import { Look, Hint, Label, Card, Page } from "common.slint";
+
+export struct PluginRow { id: string, name: string, info: string, enabled: bool }
+
+export global Prefs {
+    in-out property <int> theme; // 0 sistem, 1 svetla, 2 tamna
+    in-out property <int> font-size: 14;
+    in-out property <bool> confirm-clear;
+    in property <[string]> encodings;
+    in-out property <int> encoding;
+    in-out property <bool> fallback;
+    in-out property <string> suffix;
+    in property <[PluginRow]> plugins;
+    in property <string> data-dir;
+
+    callback changed();
+    callback add-plugin();
+    callback toggle-plugin(string, bool);
+    callback remove-plugin(string);
+    callback open-dictionaries();
+}
+
+component Section inherits Card {
+    in property <string> title;
+    VerticalLayout {
+        padding: 14px;
+        spacing: 10px;
+        Label { text: root.title; font-size: 15px; }
+        @children
+    }
+}
+
+export component SettingsPage inherits Page {
+    title: "Podešavanja";
+    Hint { text: "Promene se primenjuju i čuvaju odmah."; }
+
+    ScrollView {
+        vertical-stretch: 1;
+        VerticalLayout {
+            alignment: start;
+            spacing: 12px;
+            padding-right: 16px;
+
+            Section {
+                title: "Opšte";
+                HorizontalLayout {
+                    spacing: 12px;
+                    alignment: start;
+                    Text { text: "Tema:"; color: Palette.foreground; vertical-alignment: center; width: 200px; }
+                    ComboBox { width: 200px; model: ["Kao sistem", "Svetla", "Tamna"]; current-index <=> Prefs.theme; selected => { Prefs.changed(); } }
+                }
+                HorizontalLayout {
+                    spacing: 12px;
+                    alignment: start;
+                    Text { text: "Veličina teksta u panelima:"; color: Palette.foreground; vertical-alignment: center; width: 200px; }
+                    SpinBox { width: 200px; minimum: 9; maximum: 32; value <=> Prefs.font-size; edited => { Prefs.changed(); } }
+                }
+                CheckBox { text: "Pitaj pre brisanja teksta"; checked <=> Prefs.confirm-clear; toggled => { Prefs.changed(); } }
+            }
+
+            Section {
+                title: "Konverzija i snimanje";
+                HorizontalLayout {
+                    spacing: 12px;
+                    alignment: start;
+                    Text { text: "Enkoding izlaza:"; color: Palette.foreground; vertical-alignment: center; width: 200px; }
+                    ComboBox { width: 200px; model: Prefs.encodings; current-index <=> Prefs.encoding; selected => { Prefs.changed(); } }
+                }
+                CheckBox {
+                    text: "Ako tekst ne staje u taj enkoding, snimi kao UTF-8";
+                    checked <=> Prefs.fallback;
+                    toggled => { Prefs.changed(); }
+                }
+                HorizontalLayout {
+                    spacing: 12px;
+                    alignment: start;
+                    Text { text: "Dodatak imenu novog fajla:"; color: Palette.foreground; vertical-alignment: center; width: 200px; }
+                    LineEdit { width: 200px; text <=> Prefs.suffix; edited => { Prefs.changed(); } }
+                }
+                Hint { text: "Uključene transformacije i njihov redosled pamte se sa stranice Konverzija."; }
+            }
+
+            Section {
+                title: "Rečnici";
+                HorizontalLayout {
+                    alignment: start;
+                    Button { text: "Otvori rečnike i blackliste"; clicked => { Prefs.open-dictionaries(); } }
+                }
+                Hint { text: "Tvoji podaci su u folderu: " + Prefs.data-dir; }
+            }
+
+            Section {
+                title: "Dodaci";
+                Hint { text: "Dodatak je folder sa fajlom plugin.json i spiskom reči. Ne izvršava nikakav kod. Uputstvo je u README.md."; }
+                for p in Prefs.plugins: HorizontalLayout {
+                    spacing: 12px;
+                    CheckBox { text: p.name; checked: p.enabled; toggled => { Prefs.toggle-plugin(p.id, self.checked); } }
+                    Hint { text: p.info; horizontal-stretch: 1; vertical-alignment: center; }
+                    Button { text: "Ukloni"; clicked => { Prefs.remove-plugin(p.id); } }
+                }
+                HorizontalLayout {
+                    alignment: start;
+                    Button { text: "Dodaj dodatak..."; clicked => { Prefs.add-plugin(); } }
+                }
+            }
+        }
+    }
+}

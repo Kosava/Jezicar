@@ -1,0 +1,12 @@
+{
+  "id": "sr-en",
+  "name": "Srpski ⇄ Engleski (primer)",
+  "version": "1.0.0",
+  "description": "Mali primer rečnika. Prevodi reč po reč, bez gramatike.",
+  "left": "Srpski",
+  "right": "Engleski",
+  "words": "reci.tsv",
+  "blacklist": [],
+  "extensions": ["vtt"],
+  "input": "subtitles"
+}

@@ -1,0 +1,1352 @@
+# Ijekavica (levo) i ekavica (desno). Format: data/README.md
+
+# ── Nepromenljive reči i zamenice ─────────────────────────────
+= prije | pre
+= najprije | najpre
+= poslije | posle
+= ovdje | ovde
+= ondje | onde
+= gdje | gde
+= negdje | negde
+= nigdje | nigde
+= svugdje | svugde
+= igdje | igde
+= gdjegdje | gdegde
+= gdjekad | gdekad
+= gdjekoji | gdekoji
+= drugdje | drugde
+= bilo gdje | bilo gde
+= uvijek | uvek
+= zauvijek | zauvek
+= oduvijek | oduvek
+= dvije | dve
+= obje | obe
+= objema | obema
+= obiju | obeju
+= dvjema | dvema
+= dvjesta | dvesta
+= dvjesto | dvesto
+= dvjestoti | dvestoti
+= naprijed | napred
+= unaprijed | unapred
+= također | takođe
+= umjesto | umesto
+= smjesta | smesta
+= ponegdje | ponegde
+= nedjeljom | nedeljom
+= doslije | dosle
+= razmjerno | razmerno
+= primjerice | primerice
+= namjerno | namerno
+= nenamjerno | nenamerno
+= slijedom | sledom
+= ukorijenjen | ukorenjen
+= vrijeme | vreme
+= nevrijeme | nevreme
+= poluvrijeme | poluvreme
+= istovrijeme | istovreme
+= sjeme | seme
+= tjeme | teme
+= dijete | dete
+= djetetu | detetu
+= djeteta | deteta
+= djetetom | detetom
+= dio | deo
+= udio | udeo
+= dijela | dela
+= dijelu | delu
+= dijelom | delom
+= udjela | udela
+= udjelu | udelu
+= udjelom | udelom
+= cio | ceo
+= cijel | ceo
+= bijel | beo
+= smio | smeo
+= htio | hteo
+= umio | umeo
+= razumio | razumeo
+= dospio | dospeo
+= uspio | uspeo
+= prispio | prispeo
+= čovječe | čoveče
+= vijeće | veće
+= ne vjerujem | ne verujem
+
+# ── Imenice: muški rod ────────────────────────────────────────
+mj svijet svet
+ov svjet svet
+mj vijek vek
+ov vjek vek
+mj snijeg sneg
+ov snjeg sneg
+mj lijek lek
+ov lijek lek
+mj brijeg breg
+mj bijeg beg
+ov bjeg beg
+mj cvijet cvet
+ov cvjet cvet
+mj grijeh greh
+mj smijeh smeh +_,o,pod,na
+mj bijes bes
+mj slijed sled +_,ras,re,na
+mj plijen plen
+mj mijeh meh
+mj korijen koren
+= korijeni | koreni
+= korijenima | korenima
+= korijenje | korenje
+= dijelovi | delovi
+= dijelova | delova
+= dijelove | delove
+= dijelovima | delovima
+= udjeli | udeli
+= udjele | udele
+mj čovjek čovek
+= čovječuljak | čovečuljak
+m mjesec mesec +_,polu
+= mjesecom | mesecom
+= mjesečev | mesečev
+m medvjed medved
+= medvjedić | medvedić
+= medvjediće | medvediće
+= medvjedići | medvedići
+m susjed sused
+= vjetar | vetar
+m vjetr vetr
+ov vjetr vetr
+= vjetrić | vetrić
+= vijenac | venac
+ms vijenc venc
+= vijenče | venče
+= vijenaca | venaca
+= pijesak | pesak
+m pijesk pesk
+= pijesci | pesci
+m svjedok svedok
+= svjedoci | svedoci
+= svjedocima | svedocima
+= svjedoče | svedoče
+m primjer primer
+= primjerak | primerak
+m primjerk primerk
+= primjerci | primerci
+= primjercima | primercima
+= primjeraka | primeraka
+m zahtjev zahtev
+m savjet savet
+m savjetnik savetnik
+= savjetnici | savetnici
+= savjetnicima | savetnicima
+m izvještaj izveštaj
+m osjećaj osećaj +_,pred
+m presjek presek +_
+m prosjek prosek
+m odsjek odsek
+= odsjeci | odseci
+m posjed posed
+m objed obed
+m smjer smer
+ov smjer smer
+m sjever sever
+= sjeverac | severac
+= sjeverozapad | severozapad
+= sjeveroistok | severoistok
+= sjeverozapadu | severozapadu
+= sjeveroistoku | severoistoku
+= sjeverozapadno | severozapadno
+= sjeveroistočno | severoistočno
+m dječak dečak
+= dječaci | dečaci
+= dječacima | dečacima
+= dječače | dečače
+= dječačić | dečačić
+= dječačića | dečačića
+m djed ded
+ov djed ded
+m djever dever
+m ljekar lekar
+= ljekarski | lekarski
+f ljekark lekark
+m predsjednik predsednik +_,pot
+= predsjednici | predsednici
+= predsjednicima | predsednicima
+= predsjedniče | predsedniče
+adj predsjedničk predsedničk
+= predsjednički | predsednički
+m pobjednik pobednik
+= pobjednici | pobednici
+= pobjednicima | pobednicima
+= pobjedniče | pobedniče
+adj pobjedničk pobedničk
+m nasljednik naslednik
+= nasljednici | naslednici
+m sljedbenik sledbenik
+= sljedbenici | sledbenici
+= sljedbenicima | sledbenicima
+m umjetnik umetnik
+= umjetnici | umetnici
+= umjetnicima | umetnicima
+adj umjetničk umetničk
+m vjernik vernik +_,ne
+= vjernici | vernici
+= vjernicima | vernicima
+m vjerenik verenik
+m svjetionik svetionik
+m svjetlonoš svetlonoš
+m pjesnik pesnik
+= pjesnici | pesnici
+adj pjesničk pesničk
+m pjevač pevač
+= pjevačem | pevačem
+adj pjevačk pevačk
+m pješak pešak
+= pješaci | pešaci
+= pješacima | pešacima
+adj pješačk pešačk
+m vještac veštac
+= vješac | vešac
+m bjegunac begunac
+ms bjegunc begunc
+m slijepac slepac
+ms slijepc slepc
+m zapovjednik zapovednik
+= zapovjednici | zapovednici
+= zapovjednicima | zapovednicima
+= zapovjedniče | zapovedniče
+adj zapovjedničk zapovedničk
+m posjetilac posetilac
+ms posjetioc posetioc
+= posjetilaca | posetilaca
+m djelatnik delatnik
+m rječnik rečnik
+= rječnici | rečnici
+= rječnicima | rečnicima
+m mjehur mehur
+= mjehurić | mehurić
+= mjehurići | mehurići
+= mjehuriće | mehuriće
+m crijep crep
+m hljeb hleb
+ov hljeb hleb
+m prijestol presto
+= prijestolje | presto
+= prijestolju | prestolu
+= prijestolja | prestola
+= nijemac | nemac
+= nijemca | nemca
+= nijemcu | nemcu
+= nijemcem | nemcem
+= nijemci | nemci
+= nijemce | nemce
+= nijemcima | nemcima
+= nijemaca | nemaca
+= njemica | nemica
+= njemice | nemice
+= njemicu | nemicu
+adj njemačk nemačk
+m lješnik lešnik
+= lješnjak | lešnik
+= lješnjaci | lešnici
+= pijetao | petao
+m pijetl petl
+= pijevac | pevac
+
+# ── Imenice: ženski rod ───────────────────────────────────────
+f rijek rek
+= rijeci | reci
+f mjer mer
+f vjer ver +_,ne
+f cijen cen
+f ocjen ocen
+f procjen procen
+f promjen promen
+f primjen primen
+f zamjen zamen
+f razmjen razmen
+f izmjen izmen
+f smjen smen
+f stijen sten
+f strijel strel
+f srijed sred
+f pjesm pesm
+= pjesama | pesama
+= pjesmica | pesmica
+= pjesmice | pesmice
+= pjesmicu | pesmicu
+= pjesmarica | pesmarica
+f pjen pen
+f sjen sen
+f sjenk senk
+= sjenci | senci
+= sjenki | senki
+f svijeć sveć
+= svijećom | svećom
+f zvijezd zvezd
+= zvjezdica | zvezdica
+= zvjezdice | zvezdice
+= zvjezdicu | zvezdicu
+f posjet poset
+f posljedic posledic
+f pobjed pobed
+f podjel podel
+f raspodjel raspodel
+f namjer namer
+f provjer prover
+f zavjer zaver
+f zasjed zased
+f sjednic sednic
+f sjedalic sedalic
+f djevojk devojk
+= djevojci | devojci
+= djevojaka | devojaka
+f djevojčic devojčic
+= djevojački | devojački
+= djevojačko | devojačko
+= djevojačka | devojačka
+= djevojačke | devojačke
+f nedjelj nedelj
+= ponedjeljak | ponedeljak
+m ponedjeljk ponedeljk
+f bijed bed
+f utjeh uteh
+f bilješk belešk
+= bilješci | belešci
+f bilježnic beležnic
+f kolijevk kolevk
+= kolijevci | kolevci
+f sjekir sekir
+f vježb vežb
+= vježbi | vežbi
+f vještic veštic
+f vještin veštin
+f vijećnic većnic
+f svjetiljk svetiljk
+f umjetnic umetnic
+f umjetnin umetnin
+f vjeveric veveric
+f vjetrenjač vetrenjač
+f mjesečin mesečin
+f mjenjačnic menjačnic
+f odjeć odeć
+= odjećom | odećom
+f ljepotic lepotic
+f ljepot lepot
+f cjelin celin
+f dječic dečic
+f prijetnj pretnj
+f pripovijetk pripovetk
+= pripovijeci | pripoveci
+f pripovijest pripovest
+f pjevačic pevačic
+f pobjednic pobednic
+f predsjednic predsednic
+f svjedokinj svedokinj
+f mješavin mešavin
+f žlijezd žlezd
+f bjeloočnic beonjač
+f vjeronauk veronauk
+f vjeroispovijest veroispovest
+= susjeda | suseda
+= susjede | susede
+= susjedu | susedu
+= susjedom | susedom
+f dionic deonic
+f diob deob
+fi vijest vest +_,s,ispo,pripo
+fi povijest povest
+fi savjest savest
+= savješću | savešću
+= sviješću | svešću
+= podsvijest | podsvest
+= podsvijesti | podsvesti
+= podsviješću | podsvešću
+= nesvijest | nesvest
+= nesvijesti | nesvesti
+= besvijest | besvest
+fi vrijednost vrednost
+= vrijednošću | vrednošću
+fi svjetlost svetlost
+= svjetlošću | svetlošću
+fi umjetnost umetnost
+= umjetnošću | umetnošću
+fi vječnost večnost
+fi osjetljivost osetljivost +_,ne,pre
+fi djelotvornost delotvornost
+fi djelatnost delatnost
+fi vještost veštost
+fi vjernost vernost +_,ne
+f vjerovatnoć verovatnoć
+f sljepoć slepoć
+fi zvijer zver
+fi riječ reč
+= riječju | rečju
+= rječca | rečca
+fi cijev cev
+= cjevovod | cevovod
+f cjevčic cevčic
+= kćerka | ćerka
+
+# ── Zbirne imenice i imenica djeca ────────────────────────────
+= djeca | deca
+= djece | dece
+= djeci | deci
+= djecu | decu
+= djecom | decom
+= djeco | deco
+= cvijeće | cveće
+= cvijeća | cveća
+= cvijeću | cveću
+= cvijećem | cvećem
+
+# ── Imenice: srednji rod ──────────────────────────────────────
+n mjest mest +_,raz,na
+= namještaj | nameštaj
+m namještaj nameštaj
+n ljet let
+n tijel tel +_,anti
+= tjelesa | telesa
+n djel del +_,ne,za
+= vrijedilo | vredelo
+n odijel odel
+n svjetl svetl
+n mlijek mlek
+n crijev crev
+n tijest test
+n gnijezd gnezd
+n koljen kolen
+= koljena | kolena
+= koljenima | kolenima
+= sjemena | semena
+= sjemenu | semenu
+= sjemenke | semenke
+= sjemenka | semenka
+= tjemena | temena
+= tjemenu | temenu
+nj rješenj rešenj
+nj liječenj lečenj +_,iz
+nj osjećanj osećanj
+nj sjećanj sećanj
+nj uvjerenj uverenj
+nj povjerenj poverenj +_,ne
+nj vjerovanj verovanj
+nj vjenčanj venčanj
+nj obavještenj obaveštenj
+nj odjeljenj odeljenj
+nj odjelj odelj
+nj dijeljenj deljenj
+nj mjerenj merenj
+nj pjevanj pevanj
+nj naslijeđ nasleđ
+n nasljedstv nasledstv
+nj razumijevanj razumevanj +_,ne
+nj savjetovanj savetovanj
+nj svjedočenj svedočenj
+nj miješanj mešanj
+nj smještenj smeštenj
+nj vijećanj većanj
+nj korijenj korenj
+nj uspjeh uspeh
+nj sjedišt sedišt
+n djetinjstv detinjstv
+n čovječanstv čovečanstv
+n svjedočanstv svedočanstv
+n predsjedništv predsedništv
+n zapovjedništv zapovedništv
+nj mijenjanj menjanj
+nj proljeć proleć
+= proljetni | prolećni
+= proljetna | prolećna
+= proljetno | prolećno
+= proljetne | prolećne
+nj obilježj obeležj
+nj bilježenj beleženj +_,o,za
+nj savjetovališt savetovališt
+mj uspjeh uspeh +_,ne
+= uspjesi | uspesi
+= uspjehe | uspehe
+= uspjesima | uspesima
+
+# ── Pridevi ───────────────────────────────────────────────────
+adj lijep lep +_,pre
+= lijep | lep
+adjm ljepš lepš +_,naj
+= najljepše | najlepše
+adj bijel bel
+= bjelji | belji
+= bjelina | belina
+= bijelac | belac
+= bijelca | belca
+= bijelci | belci
+adj cijel cel
+= cjelokupan | celokupan
+adj cjelokupn celokupn
+= cjelovit | celovit
+adj cjelovit celovit
+= cjelodnevni | celodnevni
+= cjelodnevno | celodnevno
+= cjelonoćni | celonoćni
+= cjelovečernji | celovečernji
+adj0 slijep slep
+adj0 nijem nem
+adj0 blijed bled
+adj0 lijen lenj
+adj lijev lev
+adj0 svjež svež
+= svjež | svež
+= svježe | sveže
+= svježi | sveži
+= svježu | svežu
+= svježeg | svežeg
+= svježem | svežem
+= svježa | sveža
+= vrijedan | vredan
+adj vrijedn vredn
+adjm vrjednij vrednij +_,naj
+adjm vredniji vredniji
+= bijedan | bedan
+adj bijedn bedn
+= bijesan | besan
+adj bijesn besn
+= tijesan | tesan
+adj tijesn tesn
+= smiješan | smešan
+adj smiješn smešn
+= rijedak | redak
+adj rijetk retk
+adjm rjeđ ređ +_,naj
+adj sretn srećn +_,ne
+= vječan | večan
+adj vječn večn
+adj vječit večit
+= vjeran | veran
+adj vjern vern +_,ne
+= uvjeren | uveren
+adj uvjeren uveren
+= vjerovatan | verovatan
+adj vjerovatn verovatn +_,ne
+= nevjerovatan | neverovatan
+> = vjerojatno | verovatno
+> = nevjerojatno | neverovatno
+> = vjerojatan | verovatan
+> = nevjerojatan | neverovatan
+> adj vjerojatn verovatn +_,ne
+= vjerodostojan | verodostojan
+adj vjerodostojn verodostojn
+= svjestan | svestan
+adj svjesn svesn +_,ne,pod,be
+= nesvjestan | nesvestan
+= uspješan | uspešan
+adj uspješn uspešn +_,ne
+= neuspješan | neuspešan
+adjm uspješnij uspešnij +_,naj
+= pobjedonosan | pobedonosan
+adj pobjedonosn pobedonosn
+= umjeren | umeren
+adj umjeren umeren +_,ne
+adj0 vješt vešt +_,ne
+adj umjetn umetn
+= umjetan | umetan
+adj svijetl svetl
+= svijetao | svetao
+adjm svjetlij svetlij +_,naj
+adj svjetsk svetsk
+adj svjetovn svetovn
+adj svjetlosn svetlosn
+adj mjesečn mesečn
+adj mjesn mesn
+= mjestimično | mestimično
+adj sjevern severn
+adj nedjeljn nedeljn
+adj mliječn mlečn
+adj snježn snežn
+= snježan | snežan
+= snježana | snežana
+= nježan | nežan
+adj nježn nežn
+= nježnost | nežnost
+= nježnosti | nežnosti
+= nježnošću | nežnošću
+adj tjelesn telesn
+adj dječj dečj
+= dječji | dečji
+= dječjeg | dečjeg
+= dječjem | dečjem
+= dječiji | dečiji
+= dječija | dečija
+= dječije | dečije
+adj dječačk dečačk
+adjm sljedeć sledeć
+adjm posljednj poslednj
+= naposljetku | naposletku
+= uslijed | usled
+= posljednjih | poslednjih
+adj susjedn susedn
+adj vjersk versk
+adj vjenčan venčan
+= vjenčanica | venčanica
+= vjenčanicu | venčanicu
+= vjenčanice | venčanice
+adj djelimičn delimičn
+= djelimičan | delimičan
+adj djelomičn delimičn
+= djelotvoran | delotvoran
+adj djelotvorn delotvorn
+= osjetljiv | osetljiv
+adj osjetljiv osetljiv +_,ne,pre
+= osjećajan | osećajan
+adj osjećajn osećajn +_,bez
+= primjetan | primetan
+adj primjetn primetn +_,ne
+= primjeren | primeren
+adj primjeren primeren +_,ne
+= prosječan | prosečan
+adj prosječn prosečn
+= poprječno | poprečno
+adj poslijeratn posleratn
+adj prijeratn predratn
+adj pješčan peščan
+= pješčani | peščani
+= pješice | pešice
+= pješke | peške
+adj obavještajn obaveštajn
+= trijezan | trezan
+adj trijezn trezn
+adj ljetn letn
+= ljetos | letos
+= ljetovanje | letovanje
+= ljetovanja | letovanja
+= ljetovanju | letovanju
+= bezvrijedan | bezvredan
+adj bezvrijedn bezvredn
+= gnjevan | gnevan
+adj gnjevn gnevn
+mj gnjev gnev
+= zapovjednički | zapovednički
+= nasljedni | nasledni
+adj nasljedn nasledn
+= namjeran | nameran
+adj namjern namern +_,ne
+= razmješten | razmešten
+= nasmiješen | nasmešen
+adj nasmiješen nasmešen
+= riječni | rečni
+= riječna | rečna
+= riječno | rečno
+= riječne | rečne
+= riječnog | rečnog
+= riječnom | rečnom
+= vjekovni | vekovni
+= vjekovima | vekovima
+adj srednjovjekovn srednjovekovn
+= čovječan | čovečan
+adj čovječn čovečn +_,ne
+adj čovječj čovečj
+= čovječji | čovečji
+= čovječjeg | čovečjeg
+
+# ── Glagoli na -jeti ──────────────────────────────────────────
+jeti vid vid +_,pre,u,pro,s,za,pri,na
+= predvidjeti | predvideti
+jeti vid vid +pred
+jeti živ živ +_,do,pre,o,pro,na,u,pre,iz
+jeti vol vol +_,za
+jeti žel žel +_,po,za
+jeti bol bol +_,o,pre,za
+jeti let let +_,po,do,od,pre,iz,s,uz,u,na,pro,raz
+jeti sjed sed +_,od,pro,pre,po
+pi sjed sed +_,od,pro,po
+= sjedeći | sedeći
+jeti gor gor +_,iz,pre,do,na,sa,raz
+jeti trp trp +_,is,pre,pod,s
+jeti vrt vrt +_,za,od,pro,iz
+jeti mrz mrz +_,za,o
+jeti stid stid +_,po,za
+jeti vrijed vred
+pi vrijed vred
+jeti zavid zavid +_,po
+jeti ht ht
+jeti sm sm
+jeti um um
+jeti razum razum +_,spo
+jeti dosp dosp
+jeti usp usp
+jeti prisp prisp
+jeti odol odol
+jeti blijed bled +_,po,iz
+jeti crven crven +_,za
+jeti ogladn ogladn
+jeti ožedn ožedn
+= umrijeti | umreti
+= umrijet | umret
+= umrijeću | umreću
+= umrijećeš | umrećeš
+= umrijeće | umreće
+= umrijećemo | umrećemo
+= umrijećete | umrećete
+= smijem | smem
+= smiješ | smeš
+= smije | sme
+= smijemo | smemo
+= smijete | smete
+= umijem | umem
+= umiješ | umeš
+= umije | ume
+= umijemo | umemo
+= umijete | umete
+= umiju | umeju
+= razumijem | razumem
+= razumiješ | razumeš
+= razumije | razume
+= razumijemo | razumemo
+= razumijete | razumete
+= razumiju | razumeju
+= nerazumijem | nerazumem
+= dospijem | dospem
+= dospije | dospe
+= dospiju | dospeju
+= uspijem | uspem
+= uspiješ | uspeš
+= uspije | uspe
+= uspijemo | uspemo
+= uspijete | uspete
+= uspiju | uspeju
+= prispije | prispe
+va uspijev uspev
+va dospijev dospev
+va razumijev razumev
+= ponijeti | poneti
+= donijeti | doneti
+= odnijeti | odneti
+= prenijeti | preneti
+= podnijeti | podneti
+= iznijeti | izneti
+= unijeti | uneti
+= nanijeti | naneti
+= snijeti | sneti
+= zanijeti | zaneti
+= raznijeti | razneti
+= pridonijeti | doprineti
+= doprinijeti | doprineti
+= donijet | donet
+= odnijet | odnet
+= prenijet | prenet
+= podnijet | podnet
+= iznijet | iznet
+= unijet | unet
+= donijeću | doneću
+= donijeće | doneće
+= donijećemo | donećemo
+= odnijeće | odneće
+= odnijeću | odneću
+= donio | doneo
+= odnio | odneo
+= prenio | preneo
+= podnio | podneo
+= iznio | izneo
+= unio | uneo
+= nanio | naneo
+= ponio | poneo
+= zanio | zaneo
+= raznio | razneo
+= doprinio | doprineo
+= pridonio | doprineo
+= donijela | donela
+= donijelo | donelo
+= donijeli | doneli
+= donijele | donele
+= odnijela | odnela
+= odnijelo | odnelo
+= odnijeli | odneli
+= odnijele | odnele
+= prenijela | prenela
+= prenijeli | preneli
+= podnijela | podnela
+= podnijeli | podneli
+= iznijela | iznela
+= iznijeli | izneli
+= unijela | unela
+= unijeli | uneli
+= nanijela | nanela
+= nanijeli | naneli
+= ponijela | ponela
+= ponijeli | poneli
+= zanijela | zanela
+= zanijeli | zaneli
+= doprinijela | doprinela
+= doprinijelo | doprinelo
+= doprinijeli | doprineli
+
+# ── Glagoli na -iti ───────────────────────────────────────────
+vi riješ reš +_,raz,od
+adj0 riješen rešen +_,ne,od
+vi liječ leč +_,iz,za
+adj0 liječen lečen +_,iz
+vi sjet set +_,o,do,pod,pri,pre
+adj osjećen osećen
+vi posjet poset
+adj0 posjećen posećen
+vi primijet primet
+adj0 primijećen primećen +_,ne
+vi pobijed pobed
+adj0 pobijeđen pobeđen +_,ne
+vi slijed sled +_,na,u,pro
+= slijede | slede
+= slijedeći | sledeći
+= naslijediti | naslediti
+adj0 naslijeđen nasleđen
+vi vrijeđ vređ
+vi povrijed povred
+adj0 povrijeđen povređen +_,ne
+vi uvrijed uvred
+adj0 uvrijeđen uvređen
+vi ozlijed ozled
+adj0 ozlijeđen ozleđen
+vi upotrijeb upotreb +_,zlo
+adj0 upotrijebljen upotrebljen +_,zlo
+vi dijel del +_,po,raz,o,do,u,ras
+adj0 podijeljen podeljen
+adj0 dodijeljen dodeljen
+adj0 odijeljen odeljen
+adj0 razdijeljen razdeljen
+vi odijel odel
+vi opredijel opredel
+adj0 opredijeljen opredeljen +_,ne
+vi cijen cen +_,o,pro,pre,pod,pot
+adj0 cijenjen cenjen +_,o,pro,pre,pot
+vi mijen men +pro,pri,za,iz,s,raz,pre
+adj0 mijenjen menjen +pro,pri,za,iz,s,raz,ne,nepro
+= promijenjen | promenjen
+vi mjer mer +_,iz,od,na,u,za,pre
+adj0 izmjeren izmeren
+vi usmjer usmer
+adj0 usmjeren usmeren
+vi vjer ver +po,u,pro,raz,o,iznevj
+= iznevjeriti | izneveriti
+= iznevjerio | izneverio
+= iznevjerila | izneverila
+adj0 provjeren proveren +_,ne
+adj0 povjeren poveren
+vi mjest mest +s,na,pre,raz,iz,u
+adj0 smješten smešten
+adj0 namješten namešten
+adj0 premješten premešten
+vi griješ greš +_,po,sa,z
+= griješio | grešio
+vi lijep lep +_,za,na,pri,od,pre,ob
+adj0 zalijepljen zalepljen
+adj0 prilijepljen prilepljen
+adj0 nalijepljen nalepljen
+vi spriječ spreč
+adj0 spriječen sprečen
+vi prijet pret +_,za
+vi obijel obel
+vi utješ uteš
+vi tješ teš
+vi svijetl svetl
+vi osvijetl osvetl
+adj0 osvijetljen osvetljen +_,ne
+vi osvijest osvest
+= osvijestiti | osvestiti
+vi obavijest obavest
+adj0 obaviješten obavešten
+vi izvijest izvest
+adj0 izviješten izvešten
+vi svjedoč svedoč +_,po,za
+vi biljež belež +_,za,o,u,pri
+adj0 zabilježen zabeležen
+adj0 obilježen obeležen
+adj0 ubilježen ubeležen
+vi objes obes
+adj0 obješen obešen
+vi iscijel iscel
+vi cijed ced +_,is,pro
+vi plijen plen +_,za,o
+vi razrijed razred
+adj0 razbješnjen razbešnjen
+= bjesni | besni
+= bijesni | besni
+vi zamjer zamer
+vi unaprijed unapred
+adj0 unaprijeđen unapređen
+vi vježb vežb
+= pobjeći | pobeći
+= pobjegnem | pobegnem
+= pobjegneš | pobegneš
+= pobjegne | pobegne
+= pobjegnemo | pobegnemo
+= pobjegnete | pobegnete
+= pobjegnu | pobegnu
+= pobjegni | pobegni
+= pobjegao | pobegao
+= pobjegla | pobegla
+= pobjeglo | pobeglo
+= pobjegli | pobegli
+= pobjegle | pobegle
+= izbjeći | izbeći
+= izbjegne | izbegne
+= izbjegnem | izbegnem
+= izbjegnemo | izbegnemo
+= izbjegao | izbegao
+= izbjegla | izbegla
+= izbjegli | izbegli
+= izbjeglica | izbeglica
+= izbjeglice | izbeglice
+= izbjeglicama | izbeglicama
+= bježati | bežati
+vat bjež bež +_,od,do,raz
+pi bjež bež +_,od
+= bježimo | bežimo
+va izbjegav izbegav
+va zabilježav zabeležav
+
+# ── Glagoli na -ati ───────────────────────────────────────────
+vuj vjer ver
+= povjerovati | poverovati
+= povjerovao | poverovao
+= povjerovala | poverovala
+= povjerujem | poverujem
+= povjeruje | poveruje
+va primjeć primeć
+va mijenj menj +_,iz,za,pre,raz
+va pjev pev +_,za,ot,iz,s,pri,pre
+va rješav rešav +_,raz
+va smješk smešk +_,na,o
+= smiješkati | smeškati
+va smiješk smešk +_,o
+va smješt smešt
+va premješt premešt
+va namješt namešt
+va razmješt razmešt
+va miješ meš +_,po,iz,u,za,pre
+adj0 miješan mešan +_,po,iz,u,za
+va vješ veš +_,o,iz,za
+adj0 vješan vešan
+va vježb vežb +_,iz,u,pre
+va tjer ter +_,po,na,is,pro,ras,ot,u,do,pre,s
+adj0 natjeran nateran
+adj0 protjeran proteran
+adj0 istjeran isteran
+adj0 otjeran oteran
+adj0 potjeran poteran
+va vjenč venč
+va provjerav proverav
+va uvjerav uverav
+va cijep cep +_,ras,iz,ot,pre
+va strijelj strelj +_,u,po
+va drijem drem +_,za
+va vijeć već
+va vrijeđ vređ +_,po,u
+va zamjer zamer
+va namjerav namerav
+va usmjerav usmerav
+va obavještav obaveštav
+va izvještav izveštav
+vuj savjet savet +_,po
+vuj posjed posed
+vuj djel del
+= djelovanje | delovanje
+= djelovanja | delovanja
+= djelovanju | delovanju
+vuj ljet let
+vuj gnjezd gnezd
+va zahtijev zahtev
+va cvjet cvet +_,pro,iz,pre,o
+va predsjedav predsedav
+vat sij sej +_,po,za,iz,pro
+= posijati | posejati
+= posijano | posejano
+vat grij grej +_,za,po,pod,u
+= grijem | grejem
+= griješ | greješ
+= grije | greje
+= grijemo | grejemo
+= grijete | grejete
+= griju | greju
+= ugrijem | ugrejem
+= ugrije | ugreje
+= zagrije | zagreje
+= grijanje | grejanje
+= grijanja | grejanja
+= grijanju | grejanju
+adj0 ugrijan ugrejan
+adj0 zagrijan zagrejan
+adj0 podgrijan podgrejan
+va zagrijav zagrejav
+vat smij smej +_,na,o,za,pod,is
+= smijem se | smejem se
+= smiješ se | smeješ se
+> = ne smije se smijati | ne sme se smejati
+= smije se | smeje se
+= smiju se | smeju se
+= smijemo se | smejemo se
+= smijete se | smejete se
+= se smijem | se smejem
+= se smiješ | se smeješ
+= se smije | se smeje
+= se smiju | se smeju
+= se smijemo | se smejemo
+= se smijete | se smejete
+= smijte se | smejte se
+= nasmijem | nasmejem
+= nasmiješ | nasmeješ
+= nasmije | nasmeje
+= nasmiju | nasmeju
+= nasmij | nasmej
+va nasmijav nasmejav
+= smijeh | smeh
+= sjesti | sesti
+= sjest | sest
+= sjedne | sedne
+pe sjedn sedn
+= sjeo | seo
+= sjela | sela
+= sjeli | seli
+= sjele | sele
+= sjelo | selo
+= sjede | sede
+= sjeda | seda
+= sjedi | sedi
+= sjeći | seći
+= siječem | sečem
+= siječeš | sečeš
+= siječe | seče
+= siječemo | sečemo
+= siječete | sečete
+= sijeku | seku
+= sjekao | sekao
+= sjekla | sekla
+= sjekli | sekli
+= isjeći | iseći
+= presjeći | preseći
+= posjeći | poseći
+= odsjeći | odseći
+= odsiječe | odseče
+= presiječe | preseče
+= odsjekao | odsekao
+= presjekao | presekao
+= proslijeđeno | prosleđeno
+= proslijeđen | prosleđen
+= mljeti | mleti
+= samljeti | samleti
+= ozljeda | ozleda
+= ozljede | ozlede
+= ozljedu | ozledu
+
+# ── Dopune ────────────────────────────────────────────────────
+va slijeć sleć
+va zavrijeđ zavređ
+= zavrijediti | zavrediti
+= zavrijedio | zavredio
+= zavrijedila | zavredila
+= primijeniti | primeniti
+= porijeklo | poreklo
+= porijekla | porekla
+= porijeklu | poreklu
+= porijeklom | poreklom
+= potjera | potera
+= potjere | potere
+= potjeri | poteri
+= potjeru | poteru
+= potjerom | poterom
+= korijenski | korenski
+= ravnomjerno | ravnomerno
+adj ravnomjern ravnomern
+adj istovjetn istovetn
+= istovjetan | istovetan
+= mjerač | merač
+= mjerilo | merilo
+= mjerila | merila
+= mjerilu | merilu
+= mjerni | merni
+= mjerna | merna
+= mjerne | merne
+= nemjerljiv | nemerljiv
+= svjetina | svetina
+= svjetinu | svetinu
+= svjetine | svetine
+= djelić | delić
+= djelića | delića
+= djeliće | deliće
+= djelići | delići
+= vjerica | verica
+= vjerenica | verenica
+= vjerenicu | verenicu
+= vjerenice | verenice
+= vjeridba | veridba
+= vjeridbu | veridbu
+= vjeridbe | veridbe
+= zavjesa | zavesa
+= zavjese | zavese
+= zavjesu | zavesu
+= zavjesom | zavesom
+= zavjesama | zavesama
+= zavjet | zavet
+= zavjeta | zaveta
+= zavjete | zavete
+= zavjeti | zaveti
+= zavjetu | zavetu
+
+# ── Glagoli na -ivati (-ujem) ─────────────────────────────────
+viv ocjenj ocenj
+viv procjenj procenj
+viv primjenj primenj
+viv zamjenj zamenj
+viv razmjenj razmenj
+viv izmjenj izmenj
+viv smjenj smenj
+viv pobjeđ pobeđ
+viv nasljeđ nasleđ
+viv ozljeđ ozleđ
+viv prosljeđ prosleđ
+viv dodjelj dodelj
+viv raspodjelj raspodelj
+viv osvjetlj osvetlj
+viv posjeć poseć
+viv iscjelj iscelj
+va osjeć oseć +_,pred,sa
+va sjeć seć +_,pod,pri
+jeti pobjesn pobesn
+jeti razbjesn razbesn
+jeti bjesn besn
+adj0 sijed sed
+= zapovijed | zapovest
+= zapovijedi | zapovesti
+= zapovijest | zapovest
+= zapovijesti | zapovesti
+= sretan | srećan
+= nesretan | nesrećan
+= žlijeb | žleb
+= ždrijebe | ždrebe
+= vrijeđanje | vređanje
+= smijeh | smeh
+= posvijetliti | posvetleti
+= djevica | devica
+= djevice | device
+= djevicu | devicu
+= nevjesta | nevesta
+= nevjeste | neveste
+= nevjestu | nevestu
+
+# ── Hrvatski oblici sa -ije- umesto -e- (samo u ekavicu) ──────
+> = šljem | šlem
+> = šljema | šlema
+
+# Dopune iz filmskih titlova
+adj zlonamjern zlonamern
+viv pretjer preter
+f ispovjedaonic ispovedaonic
+fi ispovijest ispovest
+> = ispovijed | ispovest
+> = ispovijedi | ispovesti
+> = ispovijeđu | ispovešću
+
+# Jednosmerne dopune iz titlova
+> nj nasljeđ nasleđ
+> adj0 otmjen otmen
+> = opsjednut | opsednut
+> = opsjednuta | opsednuta
+> = sjedokosa | sedokosa
+> = sjedokosu | sedokosu
+> = neizmjerno | neizmerno
+> = smjerala | smerala
+> = prijedlog | predlog
+> = prijevoz | prevoz
+> = primjedbe | primedbe
+> = primjećuje | primećuje
+> = rješavanju | rešavanju
+> = namještaljki | nameštaljki
+> = maloprije | malopre
+> = sprijeda | spreda
+> = posrijedi | posredi
+> = podcjenjuj | potcenjuj
+> = oduprijeti | odupreti
+> = prijeko potrebno | preko potrebno
+> = poslijepodneva | poslepodneva
+> = ljepljive | lepljive
+> = pjenušca | penušca
+> = bjelkinje | belkinje
+> = dolje | dole
+
+# Dopune iz titlova S02
+> = prijedlogu | predlogu
+> = prijedloga | predloga
+> = prijedlozi | predlozi
+> = prijedloge | predloge
+> = pjenušac | penušac
+> = pjenušcem | penušcem
+> = pripovjedače | pripovedače
+> f pripovjedačic pripovedačic
+> = procjenitelju | procenitelju
+> = visjeti | visiti
+> = sniježiti | snežiti
+> = opsjednuti | opsednuti
+> = opsjednutošću | opsednutošću
+> = najuvjerljivije | najuverljivije
+> = nevjerojatniji | neverovatniji
+> = pretjerano | preterano
+> = mještanima | meštanima
+> = djeveruše | deveruše
+> = trbosjek | trbosek
+
+# The 100 — oblici potvrđeni u dijalogu
+> adj maloljetn maloletn
+> adj punoljetn punoletn
+> adj0 zamjenjiv zamenjiv
+> adj0 blještav bleštav
+> adj0 ljekovit lekovit
+> = svjetlećoj | svetlećoj
+> = potamnjelo | potamnelo
+> = pomjerili | pomerili
+> = ljepotane | lepotane
+> f smjes smes
+> fi bezbjednost bezbednost
+> = bezbjednošću | bezbednošću
+> = prijenos | prenos
+> = raznijela | raznela
+> = preusmjerava | preusmerava
+> = ubijedim | ubedim
+> = poštedjet | poštedet
+> = poštedjeću | poštedeću
+> = poštedjećeš | poštedećeš
+> = poštedjeće | poštedeće
+> = poštedjećemo | poštedećemo
+> = poštedjećete | poštedećete
+
+# 100 Code
+> = sjediti | sedeti
+> = preusmjeriti | preusmeriti
+> = prijevod | prevod
+> = prijevoznička | prevoznička
+> = željeznom | železnom
+> = sporazumijevaju | sporazumevaju
+> = prijeći | preći
+> = nasmiješiš | nasmešiš
+> = dosljedan | dosledan
+> = razbjesnilo | razbesnelo
+> = nalijevo | nalevo
+> = izlječivanja | izlečivanja
+> = mjesečaru | mesečaru
+> = problijedio | prebledeo
+> = gusjenice | gusenice
+> = poludjet | poludet
+> = odnijećemo | odnećemo
+> = odnijećete | odnećete
+> = odnijećeš | odnećeš
+> = poludjeću | poludeću
+> = poludjećeš | poludećeš
+> = poludjeće | poludeće
+> = poludjećemo | poludećemo
+> = poludjećete | poludećete
+> = tjesnacu | tesnacu
+
+# Rabbit Hole
+> f ucjen ucen
+> = ucjenjujem | ucenjujem
+> = obavještajaca | obaveštajaca
+> = obavještajac | obaveštajac
+> = obavještajci | obaveštajci
+> = predosjećajem | predosećajem
+> = nezamjenjivim | nezamenjivim
+> = najvjerojatnije | najverovatnije
+> = najvjerojatnija | najverovatnija
+> = ustrijeljena | ustreljena
+> = ustrijeljeni | ustreljeni
+> = nastrijeljen | nastreljen
+> = ulijevo | ulevo
+> = fentanil slijeva | fentanil sliva
+> = maloljetnice | maloletnice
+> = potkrijepi | potkrepi
+> = smjeraš | smeraš
+> = smjeramo | smeramo
+> = prohtije | prohte
+> = prevrijedno | prevredno
+> = kriptoumjetnost | kriptoumetnost
+> = prijevare | prevare
+> = cjevovodom | cevovodom
+> = oklijevati | oklevati
+> = primjećuju | primećuju
+> = samouvjerena | samouverena
+> = nepogrješivi | nepogrešivi
+> = nepovjerljivu | nepoverljivu
+> = dobronamjernu | dobronamernu
+> = vjeveričjeg | veveričjeg
+> = bjelorusiju | belorusiju
+> = najsmješnija | najsmešnija
+
+# Rachel Khoo — kuhinja
+> = nasjeckajte | naseckajte
+> = nasjeckat | naseckat
+> adj0 nasjeckan naseckan
+> = ovjekovječit | ovekovečit
+> = nadjenut | nadenut
+> = nadjenem | nadenem
+> = nadjeve | nadeve
+> = nadjeveno | nadeveno
+> = nadijevala | nadevala
+> = preljev | preliv
+> = preljeva | preliva
+> = promiješat | promešat
+> = promiješam | promešam
+> = zamijesit | zamesit
+> = mijesi | mesi
+> = raspodijelite | raspodelite
+> = višenamjensko | višenamensko
+> = višenamjenskoga | višenamenskoga
+> = pjenastim | penastim
+> = cjevaste | cevaste
+> = cjevastih | cevastih
+> = ljepljivog | lepljivog
+> = zagorjele | zagorele
+> = zagorjeti | zagoreti
+> = zagrijete | zagrejete
+> = ljeti | leti
+> = dragocjen | dragocen
+> = rijetkost | retkost
+> = mještani | meštani
+> = mještana | meštana
+> = korjenasto | korenasto
+> = korjenastog | korenastog
+> = osvježavajuća | osvežavajuća
+> = osvježavajuće | osvežavajuće
+> = osvježavajućeg | osvežavajućeg
+> = otjerao | oterao
+> = opsjednutost | opsednutost
+> = preotmjeno | preotmeno
+> = sjevernoafričke | severnoafričke
+> = ovjekovječiću | ovekovečiću
+> = ovjekovječićeš | ovekovečićeš
+> = ovjekovječiće | ovekovečiće
+> = ovjekovječićemo | ovekovečićemo
+> = ovjekovječićete | ovekovečićete
+> = promiješaću | promešaću
+> = promiješaćeš | promešaćeš
+> = promiješaće | promešaće
+> = promiješaćemo | promešaćemo
+> = promiješaćete | promešaćete
+> = unijeću | uneću
+> = unijećeš | unećeš
+> = unijeće | uneće
+> = unijećemo | unećemo
+> = unijećete | unećete
+> = nanijeću | naneću
+> = nanijećeš | nanećeš
+> = nanijeće | naneće
+> = nanijećemo | nanećemo
+> = nanijećete | nanećete
+> = prenijeću | preneću
+> = prenijećeš | prenećeš
+> = prenijeće | preneće
+> = prenijećemo | prenećemo
+> = prenijećete | prenećete
+> = nadjenuću | nadenuću
+> = nadjenućeš | nadenućeš
+> = nadjenuće | nadenuće
+> = nadjenućemo | nadenućemo
+> = nadjenućete | nadenućete
+> = nasjeckaću | naseckaću
+> = nasjeckaćeš | naseckaćeš
+> = nasjeckaće | naseckaće
+> = nasjeckaćemo | naseckaćemo
+> = nasjeckaćete | naseckaćete

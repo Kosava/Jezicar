@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Jezicar
+GenericName=Konverzija jezika i titlova
+Comment=Ijekavica i ekavica, latinica i ćirilica, titlovi i rečnici, bez interneta
+Exec=jezicar %F
+Icon=jezicar
+Terminal=false
+Categories=Office;Dictionary;TextTools;
+MimeType=text/plain;application/x-subrip;
+Keywords=ijekavica;ekavica;ćirilica;latinica;titlovi;srt;rečnik;
+StartupWMClass=jezicar

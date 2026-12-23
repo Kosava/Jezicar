@@ -1,0 +1,154 @@
+import { Palette, Button, VerticalBox } from "std-widgets.slint";
+import { Look, Hint, Card, PairRow, Label } from "common.slint";
+import { ConvertPage, Convert, Step, LineRow, Uncertain } from "convert.slint";
+import { DictionaryPage, Dictionary } from "dictionary.slint";
+import { BatchPage, Batch, BatchFile } from "batch.slint";
+import { LearningPage, Learning, CardRow } from "learning.slint";
+import { SettingsPage, Prefs, PluginRow } from "settings.slint";
+
+export { Look, Convert, Dictionary, Batch, Learning, Prefs, Step, LineRow, Uncertain, PairRow, BatchFile, CardRow, PluginRow }
+
+component NavItem inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected;
+    callback clicked <=> touch.clicked;
+    height: 38px;
+    border-radius: 5px;
+    background: selected ? Palette.accent-background : touch.has-hover ? Palette.foreground.with-alpha(8%) : transparent;
+    accessible-role: tab;
+    accessible-label: root.text;
+    accessible-item-selected: root.selected;
+    accessible-action-default => { touch.clicked(); }
+    touch := TouchArea { }
+    Text {
+        x: 14px;
+        width: parent.width - 28px;
+        text: root.text;
+        vertical-alignment: center;
+        color: root.selected ? Palette.accent-foreground : Palette.foreground;
+        overflow: elide;
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "Jezicar";
+    icon: @image-url("icons/jezicar.svg");
+    preferred-width: 1240px;
+    preferred-height: 760px;
+    min-width: 980px;
+    min-height: 560px;
+    background: Palette.background;
+    default-font-size: 14px;
+
+    in-out property <int> page;
+    in property <string> status;
+    in property <int> status-kind; // 0 obaveštenje, 1 uspeh, 2 upozorenje, 3 greška
+    in property <string> version;
+
+    // Potvrda pre brisanja
+    in property <string> question;
+    callback confirmed();
+    callback cancelled();
+    callback quit();
+
+    // 0 sistem, 1 svetla, 2 tamna
+    public function apply-theme(theme: int) {
+        Palette.color-scheme = theme == 1 ? ColorScheme.light : theme == 2 ? ColorScheme.dark : ColorScheme.unknown;
+    }
+
+    MenuBar {
+        Menu {
+            title: "Fajl";
+            MenuItem { title: "Otvori..."; shortcut: @keys(Control + O); activated => { root.page = 0; Convert.open(); } }
+            MenuItem { title: "Sačuvaj kao..."; shortcut: @keys(Control + S); enabled: Convert.has-result; activated => { Convert.save(); } }
+            MenuSeparator { }
+            MenuItem { title: "Podešavanja"; shortcut: @keys(Control + ","); activated => { root.page = 4; } }
+            MenuItem { title: "Izlaz"; shortcut: @keys(Control + Q); activated => { root.quit(); } }
+        }
+        Menu {
+            title: "Tekst";
+            MenuItem { title: "Konvertuj"; shortcut: @keys(Control + Return); enabled: !Convert.busy; activated => { root.page = 0; Convert.run(); } }
+            MenuItem { title: "Pronađi"; shortcut: @keys(Control + F); activated => { root.page = 0; convert.focus-find(); } }
+            MenuItem { title: "Popravi kvačice"; activated => { root.page = 0; Convert.repair(); } }
+            MenuItem { title: "Obriši tekst"; activated => { root.page = 0; Convert.clear(); } }
+        }
+    }
+
+    VerticalLayout {
+        HorizontalLayout {
+            vertical-stretch: 1;
+            Rectangle {
+                width: 170px;
+                background: Look.panel;
+                VerticalLayout {
+                    padding: 10px;
+                    spacing: 4px;
+                    for name[i] in ["Konverzija", "Rečnici", "Više fajlova", "Učenje", "Podešavanja"]: NavItem {
+                        text: name;
+                        selected: root.page == i;
+                        clicked => { root.page = i; }
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                    Hint { text: "Jezicar " + root.version; horizontal-alignment: center; }
+                }
+            }
+            Rectangle { width: 1px; background: Palette.border; }
+            Rectangle {
+                horizontal-stretch: 1;
+                clip: true;
+                // Konverzija ostaje učitana, da se tekst i pozicija ne izgube.
+                convert := ConvertPage { visible: root.page == 0; }
+                if root.page == 1: DictionaryPage { }
+                if root.page == 2: BatchPage { }
+                if root.page == 3: LearningPage { }
+                if root.page == 4: SettingsPage { }
+            }
+        }
+        Rectangle { height: 1px; background: Palette.border; }
+        Rectangle {
+            height: 30px;
+            background: Look.panel;
+            Text {
+                x: 14px;
+                width: parent.width - 28px;
+                text: root.status;
+                overflow: elide;
+                vertical-alignment: center;
+                accessible-role: text;
+                color: root.status-kind == 1 ? Look.good : root.status-kind == 2 ? Look.warning : root.status-kind == 3 ? Look.bad : Look.muted;
+            }
+        }
+    }
+
+    if root.question != "": Rectangle {
+        background: #00000080;
+        TouchArea { }
+        FocusScope {
+            init => { self.focus(); }
+            key-pressed(e) => {
+                if e.text == Key.Escape { root.cancelled(); return accept; }
+                if e.text == Key.Return { root.confirmed(); return accept; }
+                return reject;
+            }
+        }
+        Rectangle {
+            width: 420px;
+            height: box.preferred-height;
+            background: Palette.background;
+            border-radius: 8px;
+            border-width: 1px;
+            border-color: Palette.border;
+            box := VerticalLayout {
+                padding: 20px;
+                spacing: 18px;
+                Text { text: root.question; color: Palette.foreground; wrap: word-wrap; }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: 8px;
+                    Button { text: "Odustani"; clicked => { root.cancelled(); } }
+                    Button { text: "Potvrdi"; primary: true; clicked => { root.confirmed(); } }
+                }
+            }
+        }
+    }
+}

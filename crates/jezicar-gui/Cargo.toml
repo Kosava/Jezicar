@@ -1,0 +1,20 @@
+[package]
+name = "jezicar"
+description = "Offline alat za rad sa srpskim jezikom"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "jezicar"
+path = "src/main.rs"
+
+[dependencies]
+jezicar-core = { path = "../jezicar-core" }
+rfd = "0.17"
+slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-femtovg", "renderer-software", "accessibility", "unstable-winit-030", "raw-window-handle-06"] }
+
+[build-dependencies]
+slint-build = "1.19"
