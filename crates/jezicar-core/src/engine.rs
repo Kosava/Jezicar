@@ -206,6 +206,22 @@ fn apply(line: &str, db: &Database, op: Operation, stats: &mut Stats) -> String 
             i += 1;
             continue;
         }
+        // „X-zraka” označava zračenje, a „što je 5 puta” poređenje.
+        if db.id == "leksika" && matches!(op, Operation::Words(Direction::LeftToRight)) {
+            let radiation = t.text.eq_ignore_ascii_case("zraka") && i >= 2
+                && matches!(tokens[i - 1].text, "-" | "‑" | "–")
+                && tokens[i - 2].text.eq_ignore_ascii_case("x");
+            let comparison = matches!(t.text, "što" | "Što" | "ŠTO")
+                && tokens.get(i + 1).is_some_and(|t| t.text.trim().is_empty())
+                && tokens.get(i + 2).is_some_and(|t| t.text.eq_ignore_ascii_case("je"))
+                && tokens.get(i + 3).is_some_and(|t| t.text.trim().parse::<u32>().is_ok())
+                && tokens.get(i + 4).is_some_and(|t| t.text.eq_ignore_ascii_case("puta"));
+            if radiation || comparison {
+                out.push_str(t.text);
+                i += 1;
+                continue;
+            }
+        }
         i += match op {
             Operation::Words(dir) => replace_words(&tokens[i..], db, dir, &mut out, stats),
             Operation::ToCyrillic | Operation::ToLatin => {

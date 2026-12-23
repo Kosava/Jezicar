@@ -171,7 +171,10 @@ adj odgojn vaspitn
 adj sretn srećn +_,ne
 
 # ── Imenice sa istim rodom ────────────────────────────────────
-mj zrak vazduh
+= zrak | vazduh
+= zraka | vazduha
+= zraku | vazduhu
+= zrakom | vazduhom
 m zrakoplov avion
 m vlak voz
 ov vlak voz
@@ -480,7 +483,29 @@ adj0 uhićen uhapšen
 = uhićenje | hapšenje
 = uhićenja | hapšenja
 vi priopć saopšt
-vi odgoj vaspit
+# Odgojiti i vaspitati imaju različite nastavke.
+= odgojiti | vaspitati
+= odgojim | vaspitam
+= odgojiš | vaspitaš
+= odgoji | vaspita
+= odgojimo | vaspitamo
+= odgojite | vaspitate
+= odgoje | vaspitaju
+= odgojio | vaspitao
+= odgojila | vaspitala
+= odgojilo | vaspitalo
+= odgojili | vaspitali
+= odgojile | vaspitale
+= odgojivši | vaspitavši
+= odgojiću | vaspitaću
+= odgojićeš | vaspitaćeš
+= odgojiće | vaspitaće
+= odgojićemo | vaspitaćemo
+= odgojićete | vaspitaćete
+= odgojih | vaspitah
+= odgojismo | vaspitasmo
+= odgojiste | vaspitaste
+= odgojiše | vaspitaše
 = odgoj | vaspitanje
 = odgoja | vaspitanja
 vi usredotoč usredsred
@@ -1421,3 +1446,388 @@ adj0 usredotočen usredsređen
 > = sol i ulje | so i ulje
 > = slastičarsku vrećicu | poslastičarsku kesicu
 > = križanjem | ukrštanjem
+
+# How the North Was Built — rudarstvo, železnica i rad
+> = ugljen | ugalj
+> = ugljena | uglja
+> = ugljena prašina | ugljena prašina
+> = ugljena kiselina | ugljena kiselina
+> = ugljenu | uglju
+> = ugljenom | ugljem
+> = krajobraz | pejzaž
+> = krajobraza | pejzaža
+> = krajobrazu | pejzažu
+> = krajobrazom | pejzažem
+> = krajobrazi | pejzaži
+> = krajobraze | pejzaže
+> = krajobrazima | pejzažima
+> = rudokop | rudnik
+> = rudokopa | rudnika
+> = rudokopu | rudniku
+> = rudokope | rudnike
+> = rudokopima | rudnicima
+> = parni stroj | parna mašina
+> = parnoga stroja | parne mašine
+> = parnog stroja | parne mašine
+> = teški strojevi | teške mašine
+> = ovi su strojevi | ove su mašine
+> = stroj poput ovoga imao | mašina poput ove imala
+> = tračnica | šina
+> = tračnice | šine
+> = tračnicama | šinama
+> = taljenje | topljenje
+> = taljenja | topljenja
+> = taljenju | topljenju
+> = talionicama | topionicama
+> = plaće | plate
+> = plaću | platu
+> = plaći | plati
+> = plaćama | platama
+> = takvih uveta | takvih uslova
+> = takvih uvjeta | takvih uslova
+> = političkoj povijesti | političkoj istoriji
+> = političkoj povesti | političkoj istoriji
+> = vlastitu povijest | vlastitu istoriju
+> = vlastitu povest | vlastitu istoriju
+> = nezabilježene razine | nezabeleženog nivoa
+> = nezabeležene razine | nezabeleženog nivoa
+> = nogometašima | fudbalerima
+> = naočala | naočara
+> = utjecajna | uticajna
+> = točnije | tačnije
+> = glomaznih razmjera | ogromnih razmera
+> = aristokracija | aristokratija
+> = civilizirani | civilizovani
+> = specijaliziranim | specijalizovanim
+> = njezin neizbrisiv trag | njen neizbrisiv trag
+> = njezino pokretanje | njeno pokretanje
+> = njezina jaja | njena jaja
+> fut zaputit
+
+# Dokumentarci — priroda, nauka i istorija
+> = postrojba | jedinica
+> = postrojbe | jedinice
+> = postrojbi | jedinica
+> = postrojbu | jedinicu
+> = postrojbama | jedinicama
+> = stožer | štab
+> = stožera | štaba
+> = stožeru | štabu
+> = stožerom | štabom
+> adj topničk artiljerijsk
+> = bojišnicu | liniju fronta
+> = zrakoplovstva | vazduhoplovstva
+> = sovjetske zračne luke | sovjetske aerodrome
+> = umirovljenih | penzionisanih
+> = protuzračnih | protivvazdušnih
+> = neovisnost | nezavisnost
+> = sustavno | sistematski
+> = sustavni | sistematski
+> = opskrbu | snabdevanje
+> = opskrbljuje | snabdeva
+> = bezuvjetnu | bezuslovnu
+> = bezuvetnu | bezuslovnu
+> = stiglo prvo izvješće | stigao prvi izveštaj
+> = stiglo prvo izvešće | stigao prvi izveštaj
+> = prva su izvješća | prvi su izveštaji
+> = prva su izvešća | prvi su izveštaji
+> = su izvješća o invaziji lažna | su izveštaji o invaziji lažni
+> = su izvešća o invaziji lažna | su izveštaji o invaziji lažni
+> = izvješća iz stranog tiska | izveštaji iz strane štampe
+> = izvešća iz stranog tiska | izveštaji iz strane štampe
+> = izvešće | izveštaj
+> = službenog izvešća | službenog izveštaja
+> = kobno izvješće | kobni izveštaj
+> = kobno izvešće | kobni izveštaj
+> = policijsko izvješće | policijski izveštaj
+> = policijsko izvešće | policijski izveštaj
+> = sovjetski ratni stroj počeo | sovjetska ratna mašina počela
+> = rimski ratni stroj bio | rimska ratna mašina bila
+> = rimskog ratnog stroja | rimske ratne mašine
+> = ratnom stroju | ratnoj mašini
+> = propagandni stroj | propagandna mašina
+> = glomazni ratni stroj | glomazna ratna mašina
+> = robustan je i moćan ratni stroj | robustna je i moćna ratna mašina
+> = posebnom testnom stroju | posebnoj testnoj mašini
+> = ovdašnji strojevi | ovdašnje mašine
+> = golemi strojevi | ogromne mašine
+> = puni omjer | pun obim
+> = puni omer | pun obim
+> = u zastrašujućem omjeru | u zastrašujućoj meri
+> = u zastrašujućem omeru | u zastrašujućoj meri
+> adj povesn istorijsk
+> m povjesničar istoričar
+> m povesničar istoričar
+> f povjesničark istoričark
+> f povesničark istoričark
+> = povijest pisali | istoriju pisali
+> = povest pisali | istoriju pisali
+> = sovjetsku povijest | sovjetsku istoriju
+> = sovjetsku povest | sovjetsku istoriju
+> = povest | istorija
+> = povesti opsade | istorije opsade
+> = žrtve povesti | žrtve istorije
+> = radi povesti | radi istorije
+> = tok povesti | tok istorije
+> = burne povesti | burne istorije
+> = spilje | pećine
+> = spilja | pećina
+> = spilji | pećini
+> = spilju | pećinu
+> = širok teritorij | široku teritoriju
+> = svoj teritorij | svoju teritoriju
+> = njihov teritorij | njihovu teritoriju
+> = zauzeti teritorij | zauzeti teritoriju
+> = teritorijem | teritorijom
+> = unutarnje | unutrašnje
+> = promjerom | prečnikom
+> = tjeskoba | teskoba
+> = prijestolnicom | prestonicom
+> = verojatnije | verovatnije
+> = opet sretnu | opet sretnu
+> = se sretnu | se sretnu
+> = što znači | što znači
+> = što dalje | što dalje
+> = što olakšava | što olakšava
+> = što mu olakšava | što mu olakšava
+> = što ga čini | što ga čini
+> = što ih ponekad | što ih ponekad
+> = što je veoma | što je veoma
+> = što je sladak | što je sladak
+> = što u ovom | što u ovom
+> = razlog što | razlog što
+> fut otpevat otpjevat dopustit okotit oboružat izvest poletet poletjet letet letjet
+> fut manipulirat=manipulisat bombardirat=bombardovat navest počistit narast gostit gledat sakrit
+> fut učestvovat sudjelovat=učestvovat osigurat objasnit pojest zapovijedat zapovedat borit
+> fut uhapsit uhitit=uhapsit usledit uslijedit othranit uputit održat upucat tempirat
+> fut sisat okrenut razvit podržavat dobijat živet živjet činit nadgledat krenut upast
+> fut jest zaustavit pripast izgoret izgorjet zadovoljit nestat smatrat otputovat pratit
+> = ljudskoj povijesti | ljudskoj istoriji
+> = ljudskoj povesti | ljudskoj istoriji
+> = ruskoj povijesti | ruskoj istoriji
+> = ruskoj povesti | ruskoj istoriji
+> = klasičnoj povijesti | klasičnoj istoriji
+> = klasičnoj povesti | klasičnoj istoriji
+> = britanskoj povijesti | britanskoj istoriji
+> = britanskoj povesti | britanskoj istoriji
+> = rimskoj povijesti | rimskoj istoriji
+> = rimskoj povesti | rimskoj istoriji
+> = svetskoj povijesti | svetskoj istoriji
+> = svetskoj povesti | svetskoj istoriji
+> = svjetskoj povijesti | svetskoj istoriji
+> = pod uvetom | pod uslovom
+> = tijek povijesti | tok istorije
+> = tijek povesti | tok istorije
+> = glomaznih razmera | ogromnih razmera
+> = propagandni stroj uzdizao | propagandna mašina uzdizala
+> = najstrašnijem ratnom stroju | najstrašnijoj ratnoj mašini
+> = njezine burne povijesti | njene burne istorije
+> = njezine burne povesti | njene burne istorije
+
+# Porodične drame — prisvojni oblici i padeži
+> adj0 njezin njen
+> = njezina sina | njenog sina
+> = njezina novog | njenog novog
+> = njezina života | njenog života
+> = njezina duha | njenog duha
+> = njezina vodstva | njenog vođstva
+> = njezina jajašca | njenog jajašca
+> = oko njezina vrata | oko njenog vrata
+> = njezina bunta | njenog bunta
+> = njezina djeteta | njenog deteta
+> = njezina deteta | njenog deteta
+> = njezina ostrva | njenog ostrva
+> = njezina otoka | njenog ostrva
+> = njezina ubojice | njenog ubice
+> = njezina ubojicu | njenog ubicu
+> = njezinu mjestu | njenom mestu
+> = njezinu mestu | njenom mestu
+> = njezinu nestanku | njenom nestanku
+> = njezinu životu | njenom životu
+> = njezinu stanu | njenom stanu
+> = njezinu partneru | njenom partneru
+> = njezinu jajašcu | njenom jajašcu
+> = njezinu nadgrobnom | njenom nadgrobnom
+> = u njezinu su | u njenom su
+> = njezine usporedbe | njena poređenja
+> n skrbništv starateljstv
+> = zaručnik | verenik
+> = zaručnika | verenika
+> = zaručniku | vereniku
+> = zaručnikom | verenikom
+> = zaručnici | verenici
+> f zaručnic verenic
+> adj0 zaručen veren
+> vi zaruč ver
+> f pacijentic pacijentkinj
+> = pacijentici | pacijentkinji
+> = tlak | pritisak
+> = tlaka | pritiska
+> = tlakom | pritiskom
+> = posjet je prošao | poseta je prošla
+> = kućni posjet | kućna poseta
+> = moj posjet | moja poseta
+> = za posjet | za posetu
+> = u posjet | u posetu
+> = imate posjet | imate posetu
+> = zainteresirana | zainteresovana
+> = angažirana | angažovana
+> = komplicirana | komplikovana
+> = pakirati | pakovati
+> = riskirala | rizikovala
+> = odjeni se | obuci se
+> = odjeni ovu | obuci ovu
+> = polovicu | polovinu
+> = prošlog tjedna | prošle nedelje
+> = prošlog sam tjedna | prošle sam nedelje
+> = sledeći tjedan | sledeće nedelje
+> = imala sam težak tjedan | imala sam tešku nedelju
+> = imao sam težak tjedan | imao sam tešku nedelju
+> = težak tjedan | teška nedelja
+> = završavam tjedan | završavam nedelju
+> = puta na tjedan | puta nedeljno
+> = uvet za | uslov za
+> = nema uveta | nema uslova
+> = s povijesti | sa istorijom
+> = s povesti | sa istorijom
+> = lečnike | lekare
+> = povjerljiva financijska izvješća | poverljivi finansijski izveštaji
+> = poverljiva financijska izvešća | poverljivi finansijski izveštaji
+> = naša financijska izvješća | naši finansijski izveštaji
+> = gledala naša financijska izvješća | gledala naše finansijske izveštaje
+> = gledala je naša financijska izvješća | gledala je naše finansijske izveštaje
+> = naša financijska izvešća | naši finansijski izveštaji
+> = gledala naša financijska izvešća | gledala naše finansijske izveštaje
+> = gledala je naša financijska izvešća | gledala je naše finansijske izveštaje
+> = hvala ti što | hvala ti što
+> = hvala vam što | hvala vam što
+> = žao što | žao što
+> = sreću što | sreću što
+> = nije čudno što | nije čudno što
+> = divno je što | divno je što
+> = srećna što | srećna što
+> = sretna što | srećna što
+> = oprosti mi što | oprosti mi što
+> = izvini što | izvini što
+> = kriva što | kriva što
+> = kriv što | kriv što
+> fut donet donijet udat kupit svratit pazit prebrodit venčat vjenčat požalit ispratit
+> fut završit prestat ispričat posetit posjetit poštovat spavat pričekat spakirat=spakovat potražit
+> fut osećat osjećat sredit iskupit čut ignorirat=ignorisat nedostajat prikazat uništit
+> fut razumet razumjet zaradit zapisat shvatit nosit pogodit dogovorit raščetvorit razmislit
+> fut svidet svidjet zadržat pobedit pobijedit preživet preživjet uštedjet uštedet izmislit
+> fut čuvat pokrenut zvučat vozit bolet boljet doznat dokopat uzrokovat naudit
+> fut bacit bojat brinut cenit cijenit delit dijelit dodvoravat dočekat goret gorjet
+> fut imenovat ispast isplanirat izabrat izgladit izgurat iznenadit izučavat iščupat
+> fut kleknut klonit maknut micat namestit namjestit naručit nasledit naslijedit naterat natjerat
+> fut naučit obavestit obavijestit obavit obilazit obit odbacit odobrit odredit okomit okupit
+> fut olakšat operirat=operisat oporavit oprostit osnovat ostvarit otkupit otpratit past plaćat
+> fut pljunut poderat podmetnut pohvalit pokajat pokupit pomest pomislit ponet ponijet poradit
+> fut porazgovarat posmatrat promatrat=posmatrat postupit posumnjat posvetit potpisat potrčat
+> fut povraćat pozabavit počastit požurit predomislit pregledat pregovarat preklinjat preselit
+> fut prespavat pribavit prilagodit primetit primijetit pričat probudit prolazit promaknut propast
+> fut provest rasplakat razgledat razmotrit rezervirat=rezervisat rodit rukovat sabotirat
+> fut sazvat sačuvat skrenut slavit slomit složit smirit snimit snosit spasit spomenut strpat
+> fut sušit trpet trpjet tužit ukazat upalit uprljat upropastit urazumit uselit uspavat
+> fut uspet uspjet uzimat verovat vjerovat vežbat vježbat viđat zaboravit zahvaljivat zaključat
+> fut zakopat zanimat zaposlit zatražit zavolet zavoljet zgrabit čitat
+> = dva posjeta | dve posete
+> = posjete | posete
+> = zabranu posjeta | zabranu poseta
+> = prošlo je tjedan dana | prošla je nedelja dana
+> = hvala vam svima što | hvala vam svima što
+> = hvala još jedanput što | hvala još jedanput što
+> = sreća što | sreća što
+> = čudim se što | čudim se što
+> = dva poseta | dve posete
+> = kamo sreće | kamo sreće
+> = van sebe | van sebe
+> = što se tiče | što se tiče
+> = što prije | što prije
+> = što pre | što pre
+> = što mlađe | što mlađe
+> = dobro je što | dobro je što
+> = tome što | tome što
+> = izvinite što | izvinite što
+> = ovo što | ovo što
+> = umesto što | umesto što
+> = umjesto što | umesto što
+> = problem je što | problem je što
+> = smeta ti što | smeta ti što
+> = sledeće što | sledeće što
+> = sljedeće što | sledeće što
+> = tako što | tako što
+> = isto što | isto što
+> = zažalio što | zažalio što
+> = zažalila što | zažalila što
+> = stidim se što | stidim se što
+> = sve ostalo što | sve ostalo što
+
+# Californication — porodični odnosi, posao i razgovorni izrazi
+> fut odgojit=vaspitat voljet volet otkantat eksplodirat
+> adj0 odgojen vaspitan
+> = odgojem | vaspitanjem
+> = odgoju | vaspitanju
+> = preodgoju | prevaspitanju
+> = cijeli tjedan | celu nedelju
+> = celi tjedan | celu nedelju
+> = cijeli tjedan je | cela nedelja je
+> = celi tjedan je | cela nedelja je
+> = sretan sam što | srećan sam što
+> = srećan sam što | srećan sam što
+> = najsretniji | najsrećniji
+> = najsretnija | najsrećnija
+> = van kuće | van kuće
+> = van grada | van grada
+> = van potresa | van potresa
+> = van kontrole | van kontrole
+> = van sumnje | van sumnje
+> = najgori dio je što | najgori deo je što
+> = najgori deo je što | najgori deo je što
+> = unutarnji | unutrašnji
+> = unutarnjeg | unutrašnjeg
+> = unutarnjem | unutrašnjem
+> = unutarnja | unutrašnja
+> = unutarnju | unutrašnju
+> = unutarnjih | unutrašnjih
+> = unutarnjim | unutrašnjim
+> = unutarnjoj | unutrašnjoj
+> = jeftina sjedala | jeftina sedišta
+> = jeftina sedala | jeftina sedišta
+> = sa sjedala | sa sedišta
+> = sa sedala | sa sedišta
+> = stražnjeg sjedala | zadnjeg sedišta
+> = stražnjeg sedala | zadnjeg sedišta
+> = sjedalima | sedištima
+> = parkiralištu | parkingu
+> = parkiralište | parking
+> = umirovljena | penzionisana
+> = umirovljeničkom | penzionerskom
+> = natječemo | takmičimo
+> = osobnost | ličnost
+> = ovisnica | zavisnica
+> = ovisnik | zavisnik
+> = točku | tačku
+> = skrbiti | brinuti
+> = intervjuiram | intervjuišem
+> = intervjuirati | intervjuisati
+> = kandidirati | kandidovati
+> = kandidiram | kandidujem
+> = prekomplicirano | prekomplikovano
+> = kompromitiran | kompromitovan
+> = angažirane | angažovane
+> = rezervirala | rezervisala
+> = suspendirali | suspendovali
+> = nedefinirane | nedefinisane
+> = korištenjem | korišćenjem
+> = kuhan | kuvan
+> = kuharice | kuvarice
+> = ispričavam se | izvinjavam se
+> = ispričajte nas | izvinite nas
+> = ispričaj me | izvini me
+> = me ispričati na trenutak | me izviniti na trenutak
+> = ovisnica o | zavisnica od
+> = ovisnik o | zavisnik od
+> = s zamjenskim | sa zamenskim
+> = s zamenskim | sa zamenskim
+> = spolne bolesti | polne bolesti

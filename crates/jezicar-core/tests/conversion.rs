@@ -314,3 +314,70 @@ fn sauce_plural_and_cream_agreement() {
     let text = "Volim umake. Jedan od mojih umaka. Malo umaka. Vrhnje je besplatno.";
     assert_eq!(run(text, &["hr_sr"]), "Volim sosove. Jedan od mojih sosova. Malo sosa. Pavlaka je besplatna.");
 }
+
+#[test]
+fn industrial_history_preserves_agreement_and_line_breaks() {
+    let input = "Parni stroj, teški strojevi, tona ugljena. Ugljena prašina.\r\nZbog takvih\r\nuvjeta. U političkoj povijesti. Zaputit ću se željeznicom.";
+    let expected = "Parna mašina, teške mašine, tona uglja. Ugljena prašina.\r\nZbog takvih\r\nuslova. U političkoj istoriji. Zaputiću se železnicom.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(srt(input, &steps), expected);
+    }
+    assert_eq!(run("Ugljen i plaće na sjeveru.", &["ije_eka"]), "Ugljen i plaće na severu.");
+    assert_eq!(run("Крајобразом и угљеном.", &["hr_sr"]), "Пејзажем и угљем.");
+}
+
+#[test]
+fn documentary_rays_air_and_homonyms() {
+    let input = "X-zrake, UV zrake i snop X-zraka. Otpor zraka. Tople zrake.\nPre nego se opet sretnu. Što je 5 puta veće. Sretnu Novu godinu!";
+    let expected = "X-zrake, UV zrake i snop X-zraka. Otpor vazduha. Tople zrake.\nPre nego se opet sretnu. Što je 5 puta veće. Srećnu Novu godinu!";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(srt(input, &steps), expected);
+    }
+}
+
+#[test]
+fn documentary_history_and_future() {
+    let input = "U rimskoj povijesti. Stiglo prvo izvješće. Postrojbe i pješaštvo.\nJest ćemo. Rat će završiti. Brat će doći. Zapovijedat će.";
+    let expected = "U rimskoj istoriji. Stigao prvi izveštaj. Jedinice i pešaštvo.\nJešćemo. Rat će završiti. Brat će doći. Zapovedaće.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(srt(input, &steps), expected);
+    }
+}
+
+#[test]
+fn family_dialogue_and_possessive_cases() {
+    let input = "Njezina soba. Vidim njezina sina. U njezinu životu. U njezinu sobu.\r\nNjezina zaručnica. Skrbništvo. Ponijet ću torbu. Vjenčat ćemo se.";
+    let expected = "Njena soba. Vidim njenog sina. U njenom životu. U njenu sobu.\r\nNjena verenica. Starateljstvo. Poneću torbu. Venčaćemo se.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(srt(input, &steps), expected);
+        assert_eq!(run("Hvala ti što si došao. Svet će čekati. Opet ću doći.", &steps),
+                   "Hvala ti što si došao. Svet će čekati. Opet ću doći.");
+    }
+}
+
+#[test]
+fn reports_and_week_change_gender_in_context() {
+    let text = "Naša financijska izvješća. Gledala je naša financijska izvješća. Imala sam težak tjedan.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(run(text, &steps), "Naši finansijski izveštaji. Gledala je naše finansijske izveštaje. Imala sam tešku nedelju.");
+    }
+}
+
+#[test]
+fn visits_and_fixed_expressions() {
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        let text = "Dva posjeta. Što prije, to bolje. Kamo sreće! Van sebe. Što se tiče posla, što želiš?";
+        assert_eq!(run(text, &steps), "Dve posete. Što pre, to bolje. Kamo sreće! Van sebe. Što se tiče posla, šta želiš?");
+    }
+}
+
+#[test]
+fn upbringing_and_seat_context() {
+    let input = "Odgojit ću dijete. Odgojila ga je u susjedstvu. Sretan sam što smo tu.\nSjedili smo na jeftinim sjedalima. Ustali smo sa sjedala. Ona je sedala.";
+    let expected = "Vaspitaću dete. Vaspitala ga je u susedstvu. Srećan sam što smo tu.\nSedeli smo na jeftinim sedištima. Ustali smo sa sedišta. Ona je sedala.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(srt(input, &steps), expected);
+    }
+    assert_eq!(run("Vaspitati, vaspitao, vaspitala.", &["sr_hr"]), "Odgojiti, odgojio, odgojila.");
+    assert_eq!(run("Ispričavam se. Ispričaj priču.", &["hr_sr"]), "Izvinjavam se. Ispričaj priču.");
+}

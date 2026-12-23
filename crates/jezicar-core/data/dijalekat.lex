@@ -1350,3 +1350,121 @@ fi ispovijest ispovest
 > = nasjeckaće | naseckaće
 > = nasjeckaćemo | naseckaćemo
 > = nasjeckaćete | naseckaćete
+
+# How the North Was Built
+> = željeznicom | železnicom
+> = željeznici | železnici
+> = željeznih | železnih
+> adj sjevernjačk severnjačk
+> = sjevernjak | severnjak
+> = sjevernjaci | severnjaci
+> = sjevernjacima | severnjacima
+> = vrijedili | vredeli
+> = iznjedrila | iznedrila
+> = slijevale | slivale
+> = izlijeva | izliva
+> = presijecale | presecale
+> = neopjevano | neopevano
+> = nezabilježene | nezabeležene
+> = neizbježno | neizbežno
+
+# Dokumentarci — priroda i istorija
+> = namjesnik | namesnik
+> = namjesnici | namesnici
+> = namjesnike | namesnike
+> = namjesnika | namesnika
+> = namjesniku | namesniku
+> n pješaštv pešaštv
+> = bjelopleći | belopleći
+> = bjeloplećih | beloplećih
+> = bjeloplećeg | beloplećeg
+> = bjelorusi | belorusi
+> = bjelorusija | belorusija
+> = bjelorusije | belorusije
+> = bjelorusiji | belorusiji
+> = mrijestilište | mrestilište
+> = mrijestilištima | mrestilištima
+> = mrijestilišta | mrestilišta
+> = mrijesta | mresta
+> = mriješćenja | mrešćenja
+> = gnijezdi | gnezdi
+> = razmjera | razmera
+> = razmjere | razmere
+> = usjeve | useve
+> = strijeljano | streljano
+> = strijeljani | streljani
+> = strijeljanja | streljanja
+> = strijeljati | streljati
+> = dragocjene | dragocene
+> = dragocjeni | dragoceni
+> = dragocjenog | dragocenog
+> = dijeleći | deleći
+> = izbjegnu | izbegnu
+> = željeznog | železnog
+> = mikrosvijet | mikrosvet
+> = predjelima | predelima
+> = obilježava | obeležava
+> = medvjedićima | medvedićima
+> = sjevernoameričkih | severnoameričkih
+> = grijanjem | grejanjem
+> = najsjeverniji | najseverniji
+> = oklijevao | oklevao
+> = starosjediocima | starosedeocima
+> = starosjedioci | starosedeoci
+> = odsječak | odsečak
+> = predsjedati | predsedavati
+> = tjelohranitelja | telohranitelja
+> = zamjenikom | zamenikom
+> = preživjelima | preživelima
+> = vjetrušu | vetrušu
+> = zapovijedat | zapovedat
+> = opet sretnu | opet sretnu
+> = se sretnu | se sretnu
+> = vjerojatnije | verovatnije
+> = zapovijedaću | zapovedaću
+> = zapovijedaćeš | zapovedaćeš
+> = zapovijedaće | zapovedaće
+> = zapovijedaćemo | zapovedaćemo
+> = zapovijedaćete | zapovedaćete
+
+# Porodične drame
+> = grješnike | grešnike
+> = ostarjela | ostarila
+> = uštedjet | uštedet
+> = uštedjeću | uštedeću
+> = uštedjećeš | uštedećeš
+> = uštedjeće | uštedeće
+> = uštedjećemo | uštedećemo
+> = uštedjećete | uštedećete
+> = ponijeću | poneću
+> = ponijećeš | ponećeš
+> = ponijeće | poneće
+> = ponijećemo | ponećemo
+> = ponijećete | ponećete
+
+# Californication
+> n susjedstv susedstv
+> mj sjemenovod semenovod
+> adj zamjensk zamensk
+> = lijenost | lenjost
+> = prosvijetlite | prosvetlite
+> = razbjesniti | razbesneti
+> = razbjesnjelo | razbesnelo
+> = odsjediti | odsedeti
+> = korijenskog | korenskog
+> = dopješačio | dopešačio
+> = dovijeka | doveka
+> = zvjezdana | zvezdana
+> = zvjezdici | zvezdici
+> = svjetlucavu | svetlucavu
+> = suosjećajni | saosećajni
+> = remekdjelo | remek-delo
+> = remekdjela | remek-dela
+> = sjedokosima | sedokosima
+> = sjedili | sedeli
+> = sjedile | sedele
+> = voljeću | voleću
+> = voljećeš | volećeš
+> = voljeće | voleće
+> = voljećemo | volećemo
+> = voljećete | volećete
