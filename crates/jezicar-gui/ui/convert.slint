@@ -1,3 +1,4 @@
+import { Review, ReviewPanel } from "review.slint";
 import { Palette, Button, TextEdit, LineEdit, CheckBox, ComboBox, ListView, ScrollView } from "std-widgets.slint";
 import { Look, Hint, Label, Card } from "common.slint";
 
@@ -56,6 +57,23 @@ component LineCell inherits Text {
 }
 
 component FilePreview inherits Card {
+    property <int> request: Review.focus-request;
+    changed request => {
+        if Review.row >= 0 {
+            keys.focus();
+            preview.ensure-row-visible(Review.row, ScrollBehavior.instant);
+        }
+    }
+    keys := FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.UpArrow { Review.inspect(max(0, Review.row - 1)); return accept; }
+            if e.text == Key.DownArrow { Review.inspect(min(Convert.lines.length - 1, Review.row + 1)); return accept; }
+            if e.text == Key.LeftArrow { Review.choose(max(0, Review.current - 1)); return accept; }
+            if e.text == Key.RightArrow { Review.choose(min(Review.words.length - 1, Review.current + 1)); return accept; }
+            if e.text == Key.Escape { Review.inspect(-1); return accept; }
+            return reject;
+        }
+    }
     clip: true;
     VerticalLayout {
         HorizontalLayout {
@@ -63,27 +81,33 @@ component FilePreview inherits Card {
             padding-left: 12px;
             padding-right: 12px;
             spacing: 12px;
-            Rectangle { width: 48px; }
+            Label { text: "Red"; width: 48px; }
             Label { text: "Original"; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
             Label { text: "Rezultat"; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
         }
         Rectangle { height: 1px; background: Palette.border; }
-        ListView {
+        preview := ListView {
             vertical-stretch: 1;
-            for line in Convert.lines: Rectangle {
-                background: line.changed ? Look.changed : transparent;
+            for line[i] in Convert.lines: Rectangle {
+                border-width: i == Review.row ? 1px : 0px;
+                border-color: Look.good;
                 HorizontalLayout {
                     padding: 3px;
                     padding-left: 12px;
                     padding-right: 12px;
                     spacing: 12px;
-                    Text {
-                        text: line.number;
-                        width: 48px;
-                        color: Look.muted;
-                        font-size: 11px;
-                        horizontal-alignment: right;
-                        vertical-alignment: top;
+                    Rectangle {
+                        width: 48px; min-height: 21px;
+                        background: i == Review.row || hit.has-hover ? Look.changed : transparent;
+                        Text {
+                            text: line.number;
+                            color: line.changed || hit.has-hover ? Look.good : Look.muted;
+                            font-weight: line.changed ? 700 : 400;
+                            font-size: 12px;
+                            horizontal-alignment: center;
+                            vertical-alignment: top;
+                        }
+                        hit := TouchArea { mouse-cursor: pointer; clicked => { Review.inspect(i); } }
                     }
                     LineCell { text: line.before; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
                     LineCell { text: line.after; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
@@ -91,7 +115,7 @@ component FilePreview inherits Card {
             }
         }
         Hint {
-            text: "   " + Convert.lines-info;
+            text: "   " + Convert.lines-info + "  ·  Klikni na broj reda";
             horizontal-alignment: left;
             height: 24px;
             vertical-alignment: center;
@@ -200,7 +224,8 @@ export component ConvertPage inherits Rectangle {
             }
         }
 
-        VerticalLayout {
+        if Convert.file-mode && Review.row >= 0: ReviewPanel { }
+        if !Convert.file-mode || Review.row < 0: VerticalLayout {
             width: 310px;
             spacing: 10px;
 

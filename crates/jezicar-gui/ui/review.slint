@@ -1,0 +1,79 @@
+import { Palette, Button, LineEdit, CheckBox, ListView } from "std-widgets.slint";
+import { Look, Hint, Label } from "common.slint";
+
+export struct ReviewWord { original: string, result: string, changed: bool, known: bool }
+export global Review {
+    in property <[ReviewWord]> words;
+    in property <int> row: -1;
+    in property <string> number;
+    in property <int> current: -1;
+    in property <int> focus-request;
+    in property <int> saved;
+    in-out property <string> source;
+    in-out property <string> replacement;
+    in-out property <bool> only-edits;
+    in property <bool> uploading;
+    callback inspect(int);
+    callback choose(int);
+    callback online();
+    callback propose(bool);
+    callback personal();
+    callback export-file();
+    callback upload();
+}
+
+export component ReviewPanel inherits VerticalLayout {
+    spacing: 6px;
+    width: 310px;
+    HorizontalLayout {
+        Label { text: "Red " + Review.number; horizontal-stretch: 1; }
+        Button { text: "Zatvori"; clicked => { Review.inspect(-1); } }
+    }
+    CheckBox { text: "Samo izmenjene reči"; checked <=> Review.only-edits; toggled => { Review.inspect(Review.row); } }
+    Hint { text: "↑ ↓ red  ·  ← → reč  ·  zeleno = izmena"; }
+    Rectangle {
+        background: Look.panel;
+        vertical-stretch: 1;
+        min-height: 60px;
+        clip: true;
+        if Review.words.length == 0: Text { text: "Nema reči za prikaz"; color: Look.muted; horizontal-alignment: center; vertical-alignment: center; }
+        property <int> active: Review.current;
+        changed active => { if self.active >= 0 { list.ensure-row-visible(self.active, ScrollBehavior.instant); } }
+        list := ListView {
+            for w[i] in Review.words: Rectangle {
+                height: 32px;
+                background: i == Review.current ? Palette.selection-background : w.changed ? Look.changed : transparent;
+                HorizontalLayout {
+                    padding-left: 7px; padding-right: 12px; spacing: 6px;
+                    Text {
+                        text: w.original + (w.changed ? " → " + w.result : "");
+                        color: i == Review.current ? Palette.selection-foreground : Palette.foreground;
+                        vertical-alignment: center;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                    }
+                    if !w.known: Text { text: "?"; color: i == Review.current ? Palette.selection-foreground : Look.muted; vertical-alignment: center; }
+                }
+                TouchArea { mouse-cursor: pointer; clicked => { Review.choose(i); } }
+            }
+        }
+    }
+    Hint { text: "?  nema u bazi   ·   Rečnik otvara HJP"; }
+    LineEdit { placeholder-text: "Izvorna reč ili izraz"; text <=> Review.source; }
+    LineEdit { placeholder-text: "Tvoja zamena"; text <=> Review.replacement; }
+    HorizontalLayout {
+        spacing: 5px;
+        Button { text: "Rečnik ↗"; enabled: Review.source != ""; clicked => { Review.online(); } }
+        Button { text: "Lični rečnik…"; enabled: Review.source != ""; clicked => { Review.personal(); } }
+    }
+    HorizontalLayout {
+        spacing: 5px;
+        Button { text: "Sačuvaj predlog"; primary: true; enabled: Review.source != "" && Review.replacement != ""; clicked => { Review.propose(true); } }
+        Button { text: "Ukloni"; enabled: Review.source != "" && Review.saved > 0; clicked => { Review.propose(false); } }
+    }
+    HorizontalLayout {
+        spacing: 5px;
+        Button { text: "Izvezi (" + Review.saved + ")"; enabled: Review.saved > 0; clicked => { Review.export-file(); } }
+        Button { text: Review.uploading ? "Slanje…" : "Pošalji…"; enabled: Review.saved > 0 && !Review.uploading; clicked => { Review.upload(); } }
+    }
+}

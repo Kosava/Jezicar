@@ -6,12 +6,12 @@
 
 pkgname=jezicar
 url="https://github.com/Kosava/Jezicar"
-pkgver=2.0.0
+pkgver=2.4.0
 pkgrel=1
 pkgdesc='Offline alat za srpski jezik: ijekavica/ekavica, latinica/ćirilica, titlovi i rečnici'
 arch=('x86_64' 'aarch64')
 license=('GPL-3.0-or-later')
-depends=('gcc-libs' 'glibc' 'dbus' 'fontconfig' 'hicolor-icon-theme' 'libgl' 'libxkbcommon' 'libxkbcommon-x11'
+depends=('xdg-utils' 'curl' 'libarchive' 'gcc-libs' 'glibc' 'dbus' 'fontconfig' 'hicolor-icon-theme' 'libgl' 'libxkbcommon' 'libxkbcommon-x11'
          'libx11' 'libxcursor' 'libxi' 'wayland' 'xdg-desktop-portal')
 makedepends=('cargo' 'pkgconf')
 optdepends=('xdg-desktop-portal-impl: dijalozi za otvaranje i snimanje fajlova'

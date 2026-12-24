@@ -11,7 +11,61 @@ Offline desktop alat za rad sa srpskim jezikom. Napisan je u Rustu, sa Slint int
 - **Učenje jezika**: lekcije, vežbe i raspored ponavljanja
 - **Dodaci** za nove jezike, rečnike i formate
 
-Program ne koristi internet, naloge ni telemetriju.
+Obrada dokumenata radi lokalno. Program nema telemetriju.
+
+## Pregled reči u verziji 2.4.0
+
+U pregledu fajla klikni broj reda. Strelice ↑ ↓ biraju prikazani red, ← → biraju
+reč u panelu, a Esc zatvara panel. Posle uređivanja polja klikni reč da vratiš
+fokus na navigaciju. Uključi **Samo izmenjene reči** za pregled zamena.
+Isključi filter za pregled svih reči. Znak **?** znači da oblik nije pronađen
+u bazama leksike i dijalekta. I ispravne reči mogu imati ovu oznaku.
+
+**Rečnik ↗** šalje izabranu reč latinicom Hrvatskom jezičnom portalu kroz
+pregledač. **Lični rečnik** otvara uređivanje lokalne zamene.
+**Sačuvaj predlog** čuva par u `~/.local/share/jezicar/predlozi.tsv`.
+Predlozi se ne primenjuju automatski. Možeš ih izvesti kao TSV i pregledati
+pre slanja.
+
+Za slanje upiši HTTPS adresu prijemnika u `~/.config/jezicar/predlozi-url.txt`.
+Putanje prate XDG podešavanja. Podrazumevano nema servera. **Pošalji** traži
+potvrdu pa šalje sve sačuvane parove kao UTF-8 TSV putem POST zahteva.
+Server prima zaglavlje `Izvor` i `Zamena` odvojeno tabulatorom i po jedan
+par u redu. Prihvataju se odgovori 200, 201, 202 i 204. Administrator pregleda
+predloge pre ručnog uključivanja u leksikon.
+
+## Arhive i analiza u verziji 2.3.0
+
+Na Linuxu su za čitanje ZIP i RAR arhiva potrebni biblioteka `libarchive` i lokalitet
+`C.UTF-8`. Arch paket navodi biblioteku kao zavisnost. Arhivu otvori direktno ili
+je dodaj na stranici **Više fajlova**.
+
+- **Analiziraj reči** pregleda izvorne SRT i TXT fajlove bez snimanja. Primere,
+  nazive fajlova i broj pojavljivanja vidiš u rezultatima. Pretraga obuhvata sve
+  stranice. Istaknute reči sadrže obrasce koji mogu upućivati na razlike u jeziku.
+- Izaberi **Samo istaknute** za uži pregled. **Izvezi TSV…** čuva sve stranice koje odgovaraju pretrazi i filteru. Tabela sadrži primere iz privatnih fajlova i praznu kolonu za zamenu. Izvoz ne menja bazu.
+- **U rečnik…** prenosi reč u obrazac. Proveri primer, izaberi bazu, upiši zamenu
+  i potvrdi dugmetom **Dodaj par**. Analizu možeš ponoviti posle izmena.
+- **Obradi sve** snima konvertovane fajlove iz svake arhive u poseban novi folder
+  uz podešeni sufiks. Broj ispred imena razdvaja istoimene fajlove. Arhiva se ne menja.
+
+Analiza proverava do 50.000 različitih kandidata izvan baza za leksiku i dijalekat.
+Preskače oznake, tajming, linkove, velike skraćenice i reči kraće od četiri
+ili duže od 48 slova. Među rezultatima mogu biti ispravne reči i imena.
+Podržane su nešifrovane arhive do 128 MB sa najviše tri dodatna nivoa,
+4.096 stavki i 256 MB ukupno pročitanog sadržaja. Pojedinačni fajl ili
+unutrašnja arhiva mogu imati do 50 MB.
+
+## Konverzija
+
+Kad su uključeni hrvatski → srpski i ijekavica → ekavica, Jezičar prvo primenjuje
+leksiku. Tako „omjer” postaje „odnos”, a ime „Omer” ostaje isto. Ostali koraci
+zadržavaju svoja mesta. Svaki od ova dva koraka može da se koristi i zasebno.
+
+Za odabrane imenice na *-telj* Jezičar prepoznaje izraze poput „jednog čitatelja”,
+„nekoliko čitatelja” i „dragi čitatelju”. Rezultati su „jednog čitaoca”,
+„nekoliko čitalaca” i „dragi čitaoče”. Pravila koriste okolne reči unutar jednog
+titlovskog bloka. Za ove imenice podržani su i celi brojevi zapisani ciframa, npr. „2 čitaoca”, „12 čitalaca” i „22 čitaoca”.
 
 ## Instalacija na Arch Linuxu
 
@@ -154,3 +208,11 @@ Testovi: `cargo test --workspace`. Provera koda: `cargo clippy --workspace --all
 
 GPL-3.0-or-later. Slint se koristi pod GPL-3.0. Fajl `dijalekat.provereno.tsv` izveden je iz
 pravopisnih rečnika dict-sr (GPL/LGPL) i dict-hr (LGPL-2.1).
+
+### Opcioni prijemnik za administratora
+
+Na serveru pokreni `python3 alati/prijem_predloga.py` kao običan korisnik.
+Prijemnik sluša samo na `127.0.0.1:8765/predlozi`. Za udaljeni pristup postavi
+HTTPS posrednik koji ograničava pristup, učestalost i veličinu zahteva (512 KiB).
+Prijemnik nema sopstvenu autentifikaciju. Svaki prihvaćeni fajl čuva zasebno
+u `~/.local/share/jezicar/primljeno/`. Ne objavljuj taj direktorijum.

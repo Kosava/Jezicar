@@ -12,6 +12,7 @@ name = "jezicar"
 path = "src/main.rs"
 
 [dependencies]
+tempfile = "3"
 jezicar-core = { path = "../jezicar-core" }
 rfd = "0.17"
 slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-femtovg", "renderer-software", "accessibility", "unstable-winit-030", "raw-window-handle-06"] }

@@ -153,7 +153,7 @@ impl Engine {
         self.extensions.iter().find(|e| e.0 == ext).map(|e| e.1).unwrap_or_else(|| Format::from_path(path))
     }
 
-    /// Izvršava transformacije zadatim redosledom. Broj redova u izlazu je uvek isti kao u ulazu.
+    /// U paru hr_sr i ije_eka leksika uvek ima prednost. Broj redova u izlazu je uvek isti kao u ulazu.
     pub fn run(&self, text: &str, format: Format, ids: &[String]) -> Result<Output, String> {
         let mut steps = Vec::new();
         for id in ids {
@@ -162,8 +162,10 @@ impl Engine {
                 return Err(format!("„{}” i suprotan smer ne mogu zajedno.", info.name));
             }
             let db = self.database(&info.database).ok_or("Baza nije učitana")?;
-            steps.push((db, *op));
+            steps.push((info.id.as_str(), db, *op));
         }
+
+        order_steps(&mut steps, |step| step.0);
 
         let text = script::compose(text);
         let lines: Vec<&str> = text.split_inclusive('\n').collect();
@@ -186,12 +188,24 @@ impl Engine {
                 }
             }
             let mut current = lines[start..i].concat();
-            for (db, op) in &steps {
+            for (_, db, op) in &steps {
                 current = apply(&current, db, *op, &mut out.stats);
             }
             out.text.push_str(&current);
         }
         Ok(out)
+    }
+}
+
+// „Lijesu” mora stići do leksike pre nego što postane „lesu”.
+// Samo ovaj par menja mesta. Pismo i dodaci zadržavaju svoje pozicije.
+pub(crate) fn order_steps<T>(steps: &mut [T], id: impl Fn(&T) -> &str) {
+    let eka = steps.iter().position(|s| id(s) == "ije_eka");
+    let sr = steps.iter().position(|s| id(s) == "hr_sr");
+    if let (Some(eka), Some(sr)) = (eka, sr) {
+        if eka < sr {
+            steps.swap(eka, sr);
+        }
     }
 }
 
@@ -223,7 +237,7 @@ fn apply(line: &str, db: &Database, op: Operation, stats: &mut Stats) -> String 
             }
         }
         i += match op {
-            Operation::Words(dir) => replace_words(&tokens[i..], db, dir, &mut out, stats),
+            Operation::Words(dir) => replace_words(&tokens, i, db, dir, &mut out, stats),
             Operation::ToCyrillic | Operation::ToLatin => {
                 let new = if matches!(op, Operation::ToCyrillic) { script::to_cyrillic(t.text) } else { script::to_latin(t.text) };
                 match new.filter(|n| n != t.text) {
@@ -244,12 +258,38 @@ fn apply(line: &str, db: &Database, op: Operation, stats: &mut Stats) -> String 
     out
 }
 
-fn latin_lower(word: &str) -> String {
+pub(crate) fn latin_lower(word: &str) -> String {
     script::to_latin(word).unwrap_or_else(|| word.to_owned()).to_lowercase()
 }
 
 /// Traži najduži izraz iz rečnika koji počinje prvom rečju. Vraća broj potrošenih tokena.
-fn replace_words(tokens: &[Token], db: &Database, dir: Direction, out: &mut String, stats: &mut Stats) -> usize {
+// Broj ostaje u netaknutom delu teksta. Decimalni brojevi i redni brojevi
+// nisu pouzdan signal za genitiv množine.
+fn plural_count(separator: &str) -> bool {
+    if !separator.ends_with(char::is_whitespace) {
+        return false;
+    }
+    let Some(number) = separator.split_whitespace().last() else { return false };
+    let Ok(n) = number.parse::<u64>() else { return false };
+    n % 10 == 0 || n % 10 >= 5 || (11..=14).contains(&(n % 100))
+}
+
+// „Bok” na početku replike ili iza rečenične pauze. Običan razmak
+// i prelom unutar titla nisu dovoljni („lezi na bok”).
+fn greeting(tokens: &[Token], index: usize) -> bool {
+    let before = index.checked_sub(1).map_or("", |i| tokens[i].text);
+    let after = tokens.get(index + 1).map_or("", |t| t.text);
+    let last = before.trim_end().trim_end_matches("<i>").trim_end_matches("<b>").trim_end();
+    let start = index == 0 || (index == 1 && last.is_empty())
+        || last.ends_with(['.', '!', '?', '…', '-', '–', '—', '„', '"']);
+    let next = after.trim_start();
+    start && (next.starts_with([',', '.', '!', '?', '…', '"', '”'])
+        || index + 2 >= tokens.len() && (next.is_empty() || next.starts_with("</")))
+}
+
+fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out: &mut String, stats: &mut Stats) -> usize {
+    let tokens = &all[index..];
+    let previous = index.checked_sub(1).map(|j| all[j].text);
     let first = tokens[0].text;
     let cyrillic = first.chars().next().is_some_and(script::is_cyrillic);
 
@@ -286,6 +326,9 @@ fn replace_words(tokens: &[Token], db: &Database, dir: Direction, out: &mut Stri
         let used = 2 * n + 1;
         let source: String = tokens[..used].iter().map(|t| t.text).collect();
         let chosen = &options[0];
+        if key == "bok" && chosen == "ćao" && db.id == "leksika" && !greeting(all, index) {
+            continue;
+        }
         if n > 0 && chosen == key && options.len() == 1 {
             out.push_str(&source);
             return used;
@@ -301,7 +344,22 @@ fn replace_words(tokens: &[Token], db: &Database, dir: Direction, out: &mut Stri
             });
             entry.count += 1;
         }
-        let mut new = match_case(&source, chosen);
+        // Koristi isti množinski oblik kao za „nekoliko”, samo za poznate
+        // parove na -telja/-oca. Ne diraj korisničke prevode drugih oblika.
+        let mut target = chosen.as_str();
+        if n == 0 && db.id == "leksika" && matches!(dir, Direction::LeftToRight)
+            && key.ends_with("telja") && target.ends_with("oca")
+            && previous.is_some_and(plural_count)
+        {
+            if let Some(plural) = db.lookup(&format!("nekoliko {key}"), dir)
+                .and_then(|forms| forms.first())
+                .and_then(|phrase| phrase.strip_prefix("nekoliko "))
+                .filter(|word| word.strip_suffix("laca") == target.strip_suffix("oca"))
+            {
+                target = plural;
+            }
+        }
+        let mut new = match_case(&source, target);
         if cyrillic {
             new = new
                 .split(' ')

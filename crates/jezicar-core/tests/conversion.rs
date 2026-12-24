@@ -381,3 +381,195 @@ fn upbringing_and_seat_context() {
     assert_eq!(run("Vaspitati, vaspitao, vaspitala.", &["sr_hr"]), "Odgojiti, odgojio, odgojila.");
     assert_eq!(run("Ispričavam se. Ispričaj priču.", &["hr_sr"]), "Izvinjavam se. Ispričaj priču.");
 }
+
+#[test]
+fn technical_materials() {
+    let input = "Toplinska vodljivost slitine aluminija. Poluvodiči od silicija. Zagrijavanje tekućine. Primjese ugljika.";
+    let expected = "Toplotna provodljivost legure aluminijuma. Poluprovodnici od silicijuma. Zagrevanje tečnosti. Primese ugljenika.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(run(input, &steps), expected);
+    }
+}
+
+#[test]
+fn literary_narration() {
+    let input = "Sjedila je na stubištu. Vidje lijes prekriven sijenom. Zvjerad i usjevi. Svibanjski dan. Iz lijesa.";
+    let expected = "Sedela je na stepeništu. Vide kovčeg prekriven senom. Zverad i usevi. Majski dan. Iz kovčega.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(run(input, &steps), expected);
+    }
+}
+
+#[test]
+fn nonfiction_and_competitions() {
+    let input = "Historija demokracije. Glazbenica na natjecanju. Ponajprije je čuo primjedbu posjednika.";
+    let expected = "Istorija demokratije. Muzičarka na takmičenju. Ponajpre je čuo primedbu posednika.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(run(input, &steps), expected);
+        assert_eq!(run("Slijedeće što znam", &steps), "Sledeće što znam");
+    }
+}
+
+#[test]
+fn technical_terms_and_reading() {
+    let input = "Čitatelji, obratite pozornost na učinkovitost. Učinkovit i učinkovita. Plinovi, plinoviti natrij, bakrene cijevi.";
+    let expected = "Čitaoci, obratite pažnju na efikasnost. Efikasan i efikasna. Gasovi, gasoviti natrijum, bakarne cevi.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(run(input, &steps), expected);
+    }
+}
+
+#[test]
+fn dictionaries_and_cell_context() {
+    let input = "Krvne stanice. Autobuska stanica. Kemoterapija. Zaljev i zviježđe. Zamjenice i smjernice.";
+    let expected = "Krvne ćelije. Autobuska stanica. Hemoterapija. Zaliv i sazvežđe. Zamenice i smernice.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(run(input, &steps), expected);
+        assert_eq!(run("Žičano glazbalo. Morski tjesnac. Vremenski tjesnac.", &steps), "Žičani instrument. Morski moreuz. Vremenski tjesnac.");
+    }
+}
+
+#[test]
+fn dictionary_inflections() {
+    let input = "Odvjetniče, posjedniče! Kruhovi, pijetlovi i stupnjevi. Dosljednija i sretnija. Viješću o neovisnosti.";
+    let expected = "Advokate, posedniče! Hlebovi, petlovi i stepeni. Doslednija i srećnija. Vešću o nezavisnosti.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(run(input, &steps), expected);
+        assert_eq!(run("Stropovi, stropove, kruhove, pijetlove.", &steps), "Plafoni, plafone, hlebove, petlove.");
+    }
+}
+
+#[test]
+fn hair_and_nail_care() {
+    let input = "Njegovanje i bojadisanje kose. Duljina vlasulje. Na sljepočici. Nožice za nokte. Dve nožice.";
+    let expected = "Negovanje i farbanje kose. Dužina perike. Na slepoočnici. Makazice za nokte. Dve nožice.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(run(input, &steps), expected);
+        assert_eq!(run("Uvjet, jedan od glavnih uvjeta.", &steps), "Uslov, jedan od glavnih uslova.");
+    }
+}
+
+#[test]
+fn engineering_and_school_terms() {
+    let input = "Istosmjerna struja. Polumjer i namjena. Elektronički uređaj. Vjerojatnost. O vjerojatnosti. Tinejdžerice i obveze.";
+    let expected = "Jednosmerna struja. Polumer i namena. Elektronski uređaj. Verovatnoća. O verovatnoći. Tinejdžerke i obaveze.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(run(input, &steps), expected);
+    }
+}
+
+#[test]
+fn railways_casting_and_chemistry() {
+    let input = "Kolosijek i kolosijeci. Odljevci od lijevanog željeza. Grijač, izmjenjivač topline i klor. Kapljevina i kapljeviti gas.";
+    let expected = "Kolosek i koloseci. Odlivci od livenog gvožđa. Grejač, izmenjivač toplote i hlor. Tečnost i tečni gas.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(run(input, &steps), expected);
+    }
+}
+
+#[test]
+fn investigative_dialogue() {
+    let input = "U dosjeu je kopija izvješća. Šaljite sva izvješća. U izvješću je pisalo da je umirovljen. Izvešću psa.";
+    let expected = "U dosijeu je kopija izveštaja. Šaljite sve izveštaje. U izveštaju je pisalo da je penzionisan. Izvešću psa.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(srt(input, &steps), expected);
+        assert_eq!(srt("U lijesu. Reci Lesu.", &steps), "U kovčegu. Reci Lesu.");
+    }
+}
+
+#[test]
+fn lexical_priority_preserves_original_words() {
+    let engine = Engine::builtin();
+    let source = "Omer je video omjer. U lijesu. Reci Lesu. Lijesu?";
+    for ids in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        let result = engine.run(source, Format::Text, &ids.map(String::from)).unwrap();
+        assert_eq!(result.text, "Omer je video odnos. U kovčegu. Reci Lesu. Kovčegu?");
+    }
+    assert_eq!(run("U lijesu.", &["ije_eka"]), "U lesu.");
+}
+
+#[test]
+fn agent_nouns_agree_with_quantity() {
+    let input = "Jednog čitatelja, dva čitatelja i nekoliko čitatelja. S prevoditeljem. Tužitelji i slušatelji.";
+    let expected = "Jednog čitaoca, dva čitaoca i nekoliko čitalaca. S prevodiocem. Tužioci i slušaoci.";
+    assert_eq!(run(input, &["hr_sr"]), expected);
+    assert_eq!(srt("Mnogo\r\nčitatelja.", &["hr_sr"]), "Mnogo\r\nčitalaca.");
+    assert_eq!(run("Пет читатеља.", &["hr_sr"]), "Пет читалаца.");
+}
+
+#[test]
+fn displayed_pipeline_matches_lexical_priority() {
+    let engine = Engine::builtin();
+    let mut settings = Settings::default();
+    settings.pipeline.reverse();
+    settings.sync_pipeline(&engine);
+    settings.set_step(&engine, "hr_sr", true);
+    assert_eq!(settings.active_steps(), ["hr_sr", "ije_eka"]);
+    settings.move_step(1, true);
+    assert_eq!(settings.active_steps(), ["hr_sr", "ije_eka"]);
+    settings.pipeline.swap(0, 1);
+    settings.sync_pipeline(&engine);
+    assert_eq!(settings.active_steps(), ["hr_sr", "ije_eka"]);
+}
+
+#[test]
+fn distinguish_address_from_dative() {
+    assert_eq!(
+        srt("<i>Dragi slušatelju,</i> javi tužitelju.", &["hr_sr"]),
+        "<i>Dragi slušaoče,</i> javi tužiocu."
+    );
+}
+
+#[test]
+fn subtitle_vocabulary_and_gender() {
+    let input = "Na koledžu tulumare. Diljem zemlje. Veliku napojnicu i dobre napojnice. Moram riskirati. Spremnik goriva i spremnik metaka. Jednog zaposlenika. Moja sućut. Flertate? Išuljala se u gostinsku kupaonicu.";
+    let expected = "Na fakultetu partijaju. Širom zemlje. Veliki bakšiš i dobre bakšiše. Moram rizikovati. Rezervoar goriva i okvir metaka. Jednog radnika. Moje saučešće. Flertujete? Iskrala se u gostinsko kupatilo.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(srt(input, &steps), expected);
+    }
+    assert_eq!(run("Riskiraš, riskirate, riskirali. Napojnica. U kupaonicu.", &["hr_sr"]),
+               "Rizikuješ, rizikujete, rizikovali. Bakšiš. U kupatilo.");
+}
+
+#[test]
+fn digits_select_genitive_plural() {
+    let input = "2 čitatelja, 5 čitatelja, 11 slušatelja, 14 tužitelja, 22 prevoditelja, 115 počinitelja i 0 obožavatelja.";
+    let expected = "2 čitaoca, 5 čitalaca, 11 slušalaca, 14 tužilaca, 22 prevodioca, 115 počinilaca i 0 obožavalaca.";
+    assert_eq!(run(input, &["hr_sr"]), expected);
+    assert_eq!(srt("12\r\nчитатеља", &["hr_sr"]), "12\r\nчиталаца");
+    assert_eq!(run("2,5 čitatelja. 5. čitatelja.", &["hr_sr"]), "2,5 čitaoca. 5. čitaoca.");
+}
+
+#[test]
+fn analysis_followup_terms() {
+    let input = "U svaku kupaonicu. Uvjetna vjerojatnost. Tema uvjetne vjerojatnosti. Redoslijed događaja. Onesviještenog čovjeka.";
+    let expected = "U svako kupatilo. Uslovna verovatnoća. Tema uslovne verovatnoće. Redosled događaja. Onesvešćenog čoveka.";
+    assert_eq!(srt(input, &["hr_sr","ije_eka"]),expected);
+}
+
+#[test]
+fn reviewed_vocabulary_and_greetings() {
+    let input = "Glasovati. Skupine. Ispričavamo se. Stoga. Pogreška. Certificirane računovotkinje. Menadžerica. Samoubojstvo. Bok! Švicarskim. Posvojena sam. Usporedila. Život okrene naglavce.";
+    let expected = "Glasati. Grupe. Izvinjavamo se. Stoga. Greška. Sertifikovane računovođe. Menadžerka. Samoubistvo. Ćao! Švajcarskim. Usvojena sam. Uporedila. Život okrene naglavačke.";
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(srt(input, &steps), expected);
+    }
+    for (from,to) in [
+        ("Bok", "Ćao"),
+        ("-<i>Bok, Ana!</i> -Bok.", "-<i>Ćao, Ana!</i> -Ćao."),
+        ("Lezi na desni bok. Uz bok broda.", "Lezi na desni bok. Uz bok broda."),
+        ("Okreni se na\r\nbok.", "Okreni se na\r\nbok."),
+        ("Bok broda je oštećen.", "Bok broda je oštećen."),
+        ("Бок, Ана!", "Ћао, Ана!"),
+    ] {
+        assert_eq!(srt(from, &["hr_sr"]),to);
+    }
+}
+
+#[test]
+fn immigration_and_chronology() {
+    let s="Plovilo. Pravi misterij. Iz imigracijskog ureda. U imigracijskom uredu proveri kronologiju.";
+    let want="Plovilo. Prava misterija. Iz imigracione kancelarije. U imigracionoj kancelariji proveri hronologiju.";
+    assert_eq!(run(s,&["hr_sr"]),want);
+    assert_eq!(srt("Iz imigracijskog\r\nureda.",&["hr_sr"]),"Iz imigracione\r\nkancelarije.");
+}

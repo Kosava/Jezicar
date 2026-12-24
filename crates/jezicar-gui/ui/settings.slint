@@ -78,7 +78,7 @@ export component SettingsPage inherits Page {
                     Text { text: "Dodatak imenu novog fajla:"; color: Palette.foreground; vertical-alignment: center; width: 200px; }
                     LineEdit { width: 200px; text <=> Prefs.suffix; edited => { Prefs.changed(); } }
                 }
-                Hint { text: "Uključene transformacije i njihov redosled pamte se sa stranice Konverzija."; }
+                Hint { text: "Kad su oba koraka uključena, hrvatski → srpski ide pre ekavizacije."; }
             }
 
             Section {

@@ -12,6 +12,7 @@
 
 ```
 # komentar
+> telj čita čita              čitatelj → čitalac, čitateljem → čitaocem, čitatelji → čitaoci
 > fut bit radit govorit      bit ću → biću, radit će → radiće, govorit ćemo → govorićemo
 > fut skuhat=skuvat          skuhat ću → skuvaću
 = poslije | posle            tačan par, sme da ima razmake
@@ -27,3 +28,13 @@ Vrste reči: `adj adj0 adjm` (pridevi), `m ms mj ov ev` (muški rod), `f fi` (ž
 
 Posle izmene pokreni `cargo test -p jezicar-core`. Sve oblike ispisuje
 `cargo run -p jezicar-core --example ispis dijalekat`.
+
+### Imenice na -telj
+
+Klasa `telj` prima osnovu bez nastavka `-telj` levo i bez `-lac` desno.
+Koristi se samo za izabrane parove koji prate promenu čitalac, čitaoca, čitaoci.
+Za genitiv množine oslanja se na neposrednu prethodnu reč poput „nekoliko”,
+a za vokativ na „dragi”, „poštovani” ili „uvaženi”. Bez takvog konteksta
+oblik na `-telja` prelazi u `-oca`, a oblik na `-telju` u `-ocu`.
+
+Klasa `ati_ovati` menja nastavke oba glagola, npr. `> ati_ovati riskir rizik` daje „riskirate” → „rizikujete” i „riskirali” → „rizikovali”.

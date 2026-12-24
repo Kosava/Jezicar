@@ -1468,3 +1468,245 @@ fi ispovijest ispovest
 > = voljeće | voleće
 > = voljećemo | volećemo
 > = voljećete | volećete
+
+# Elektrotehnika
+> f primjes primes
+> nj zagrijavanj zagrevanj
+
+# Romani i pripovetke
+> = sjedila | sedela
+> = visjela | visila
+> = visjelo | visilo
+> = visjeli | visili
+> = visjele | visile
+> = vidje | vide
+> = htjede | htede
+> = doletje | dolete
+> = poletje | polete
+> = odletje | odlete
+> = šumjele | šumele
+> = zašumješe | zašumeše
+> = nijesi | nisi
+> = nijesu | nisu
+> = zvjerad | zverad
+> = zvjeradi | zveradi
+> = sijeno | seno
+> = sijena | sena
+> = sijenu | senu
+> = sijenom | senom
+> = usjev | usev
+> = usjevi | usevi
+> = usjeva | useva
+> = usjevu | usevu
+> = usjevima | usevima
+> = usjevom | usevom
+> nj oklijevanj oklevanj
+> = pogrješan | pogrešan
+> adj pogrješn pogrešn
+> adj0 susjedov susedov
+> = bijelio | beleo
+> = smiješeći | smešeći
+> = smiješio | smešio
+> = smiješku | smešku
+
+# Publicistika i proza
+> = svagdje | svagde
+> = ponajprije | ponajpre
+> = zacijelo | zacelo
+> = posjednik | posednik
+> = posjednika | posednika
+> = posjedniku | posedniku
+> = posjednikom | posednikom
+> = posjednici | posednici
+> = posjednike | posednike
+> = posjednicima | posednicima
+> = primjedba | primedba
+> = primjedbi | primedbi
+> = primjedbu | primedbu
+> = primjedbom | primedbom
+> = primjedbama | primedbama
+> = primjedaba | primedaba
+> = slijedeće | sledeće
+> = slijedećeg | sledećeg
+> = slijedećem | sledećem
+> = slijedećih | sledećih
+> = slijedećoj | sledećoj
+> = nasmiješio | nasmešio
+> = osmjehnu | osmehnu
+> = osmjehnula | osmehnula
+> = osmjehnuo | osmehnuo
+> adj0 namijenjen namenjen
+> = stječe | stiče
+> = stječu | stiču
+> = stječući | stičući
+> = prijeđe | pređe
+> adj razmjern razmern
+> fi razmjernost razmernost
+> = razmjeri | razmeri
+> = razmjerima | razmerima
+
+# Enciklopedija
+> adj cijevn cevn
+> adj0 izmjenljiv izmenljiv
+
+# Rečnici i proza
+> f zamjenic zamenic
+> f starješin starešin
+> f smjernic smernic
+> f zjenic zenic
+> f lijesk lesk
+> fi samovrijednost samovrednost
+> fi dosljednost doslednost
+> adj dosljedn dosledn
+> = pretjeran | preteran
+> = pretjerana | preterana
+> = pretjerane | preterane
+> = pretjerani | preterani
+> = pretjeranu | preteranu
+> = pretjeranim | preteranim
+> = pretjeranih | preteranih
+> = razboljeti | razboleti
+> = razboljela | razbolela
+> = razboljeli | razboleli
+> = razboljelo | razbolelo
+> = razboljele | razbolele
+> adj0 iscijeljen isceljen
+> = zaljev | zaliv
+> = zaljeva | zaliva
+> = zaljevu | zalivu
+> = zaljevom | zalivom
+> = zaljevi | zalivi
+> = zaljevima | zalivima
+> = zaljeve | zalive
+> m izljev izliv
+> ms prijevoj prevoj
+> adj prijevojn prevojn
+> = stjecati | sticati
+> = stjecao | sticao
+> nj stjecanj sticanj
+> ms stjecaj sticaj
+
+# Paradigme iz rečnika
+> = vjetara | vetara
+> = cijevlju | cevlju
+> = viješću | vešću
+> = zapovijeđu | zapovešću
+> = prenijelo | prenelo
+> = nanijelo | nanelo
+> = nasljedstava | nasledstava
+> = pijetala | petala
+> ov pijetl petl
+> = stječem | stičem
+> = stječi | stiči
+> = svijetleći | svetleći
+> ov sljed sled
+> = namjesniče | namesniče
+> = posjedniče | posedniče
+> = vještače | veštače
+> = propovjedniče | propovedniče
+> = propovjednika | propovednika
+> = vjerovnici | verovnici
+> = vjerovniče | verovniče
+> = strijelci | strelci
+> = strijelče | strelče
+> = strijelcima | strelcima
+> = ždrijela | ždrela
+> = pripovijetci | pripoveci
+> = dragocjenošću | dragocenošću
+> = lijenosti | lenjosti
+> = lijenošću | lenjošću
+> = dosjetljivosti | dosetljivosti
+> = dosjetljivošću | dosetljivošću
+> adjm dosljednij doslednij
+> adjm osjećajnij osećajnij
+> adjm bezosjećajnij bezosećajnij
+> adjm dosjetljivij dosetljivij
+> adjm čovječnij čovečnij
+> adjm savjesnij savesnij
+
+# Frizerstvo i nega
+> nj njegovanj negovanj
+> nj bijeljenj beljenj
+> adj0 bijeljen beljen
+> f sljepočic slepoočnic
+> f zdjelic zdelic
+> f pjeg peg
+> adj tjemensk temensk
+> = željeznim | železnim
+> = željeznoj | železnoj
+> = razdjeljak | razdeljak
+> = razdjeljka | razdeljka
+> = razdjeljku | razdeljku
+> = razdjeljkom | razdeljkom
+> = razdjeljke | razdeljke
+> = razdjeljci | razdeljci
+> = razdjeljcima | razdeljcima
+> = namještenik | nameštenik
+> = namještenika | nameštenika
+> = namještenici | nameštenici
+> = namještenicima | nameštenicima
+> = tjelešca | telešca
+> = tjelešaca | telešaca
+> = pospješujemo | pospešujemo
+
+# Tehnički tomovi, mediji i obrazovanje
+> f namjen namen
+> m polumjer polumer
+> adj jednosmjern jednosmern
+> = jednosmjeran | jednosmeran
+> adj dvosmjern dvosmern
+> = dvosmjeran | dvosmeran
+> adjm vjerojatnij verovatnij
+> nj izvještavanj izveštavanj
+> adj savjetovališn savetovališn
+> m svjetonazor svetonazor
+
+# Enciklopedijski izrazi
+> mj kolosijek kolosek
+> = kolosijeci | koloseci
+> = kolosijecima | kolosecima
+> adj kolosiječn kolosečn
+> = odljevak | odlivak
+> = odljevka | odlivka
+> = odljevku | odlivku
+> = odljevkom | odlivkom
+> = odljevci | odlivci
+> = odljevke | odlivke
+> = odljevcima | odlivcima
+> = odljevaka | odlivaka
+> ms grijač grejač
+> ms izmjenjivač izmenjivač
+> mj prijenosnik prenosnik
+> = prijenosnici | prenosnici
+> = prijenosnicima | prenosnicima
+> fi usmjerenost usmerenost
+
+# Kriminalistički dijalozi
+> = djelomičan | delimičan
+> adj0 predsjednikov predsednikov
+> = namještaljka | nameštaljka
+> = namještaljku | nameštaljku
+> = namještaljke | nameštaljke
+> = namještaljkom | nameštaljkom
+> adjm najvjerojatnij najverovatnij
+> = nastrijelio | nastrelio
+> = nastrijeliti | nastreliti
+> = nastrijelit | nastrelit
+> = nastrijeliš | nastreliš
+> = nastrijeli | nastreli
+> ms osvježivač osveživač
+> mj ljevak levak
+> = ljevaci | levaci
+> = ljevake | levake
+> = ljevacima | levacima
+> f ljevakinj levakinj
+> = obavještajca | obaveštajca
+> = obavještajce | obaveštajce
+> = obavještajci | obaveštajci
+> = obavještajac | obaveštajac
+
+# Pregled predloga iz dijaloga
+> adj0 onesviješten onesvešćen
+> m redoslijed redosled
+> ms razrjeđivač razređivač
+> adj0 zapovjednikov zapovednikov

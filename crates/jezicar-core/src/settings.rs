@@ -62,7 +62,7 @@ impl Settings {
         storage::save_json(path, self)
     }
 
-    /// Usklađuje niz sa transformacijama koje trenutno postoje, a redosled zadržava.
+    /// Usklađuje niz sa transformacijama koje trenutno postoje, uz prednost leksike nad ekavizacijom.
     pub fn sync_pipeline(&mut self, engine: &Engine) {
         let known: Vec<_> = engine.transforms().collect();
         self.pipeline.retain(|s| known.iter().any(|t| t.id == s.id));
@@ -71,6 +71,11 @@ impl Settings {
                 self.pipeline.push(Step { id: t.id.clone(), enabled: false });
             }
         }
+        self.order_enabled();
+    }
+
+    fn order_enabled(&mut self) {
+        crate::engine::order_steps(&mut self.pipeline, |s| if s.enabled { &s.id } else { "" });
     }
 
     pub fn active_steps(&self) -> Vec<String> {
@@ -87,12 +92,14 @@ impl Settings {
                 s.enabled = false;
             }
         }
+        self.order_enabled();
     }
 
     pub fn move_step(&mut self, index: usize, up: bool) {
         let other = if up { index.checked_sub(1) } else { Some(index + 1) };
         if let Some(other) = other.filter(|&o| o < self.pipeline.len() && index < self.pipeline.len()) {
             self.pipeline.swap(index, other);
+            self.order_enabled();
         }
     }
 }

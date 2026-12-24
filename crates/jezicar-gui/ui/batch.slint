@@ -1,10 +1,24 @@
-import { Palette, Button, ListView, ProgressIndicator } from "std-widgets.slint";
+import { Palette, Button, CheckBox, LineEdit, ListView, ProgressIndicator } from "std-widgets.slint";
 import { Look, Hint, Label, Card, Page } from "common.slint";
 
 // state: 0 čeka, 1 gotovo, 2 upozorenje, 3 greška
 export struct BatchFile { name: string, folder: string, message: string, state: int }
 
+export struct WordRow {word:string, hits:int, example:string, source:string, suggested:bool}
+
 export global Batch {
+    in property <[WordRow]> words;
+    in property <string> summary;
+    in-out property <string> query;
+    in-out property <bool> reviewing;
+    in property <bool> has-results;
+    in-out property <bool> only-suggested;
+    callback export();
+    callback analyze();
+    in property <bool> can-back;
+    in property <bool> can-next;
+    callback filter(int);
+    callback review(string);
     in property <[BatchFile]> files;
     in property <string> output-dir;
     in property <string> steps;
@@ -30,14 +44,44 @@ export component BatchPage inherits Page {
         Button { text: "Izlazni folder..."; enabled: !Batch.busy; clicked => { Batch.choose-dir(); } }
         if Batch.output-dir != "": Button { text: "Pored originala"; enabled: !Batch.busy; clicked => { Batch.reset-dir(); } }
     }
-    Hint { text: "Snima se: " + (Batch.output-dir == "" ? "pored originala, pod novim imenom" : Batch.output-dir) + ". Originali se nikad ne menjaju."; }
-    Hint { text: "Transformacije: " + Batch.steps; }
+    if !Batch.reviewing: Hint { text: "Snima se: " + (Batch.output-dir == "" ? "pored originala, pod novim imenom" : Batch.output-dir) + ". Originali se nikad ne menjaju."; }
+    if !Batch.reviewing: Hint { text: "Transformacije: " + Batch.steps; }
 
-    Card {
+    if Batch.reviewing: HorizontalLayout {
+        spacing: 8px;
+        LineEdit { placeholder-text: "Pretraži reči van baze"; text <=> Batch.query; edited(text) => { Batch.filter(0); } }
+        Button { text: "Prethodna"; enabled: Batch.can-back; clicked => { Batch.filter(-1); } }
+        Label { text: Batch.summary; }
+        Button { text: "Sledeća"; enabled: Batch.can-next; clicked => { Batch.filter(1); } }
+    }
+    if Batch.reviewing: HorizontalLayout {
+        spacing: 12px;
+        CheckBox { text: "Samo istaknute"; checked <=> Batch.only-suggested; toggled => { Batch.filter(0); } }
+        Hint { text: "Proveri kontekst pre dodavanja reči."; vertical-alignment: center; horizontal-stretch: 1; }
+        Button { text: "Izvezi TSV…"; enabled: Batch.words.length > 0; clicked => { Batch.export(); } }
+    }
+    if Batch.reviewing: Card {
+        vertical-stretch: 1;
+        clip: true;
+        ListView {
+            for item in Batch.words: HorizontalLayout {
+                height: 62px; spacing: 12px; padding-left: 10px; padding-right: 18px;
+                Text { text: item.word; color: item.suggested ? Look.good : Palette.foreground; width: 140px; overflow: elide; vertical-alignment: center; }
+                Text { text: item.hits + " ×"; color: Look.muted; width: 70px; vertical-alignment: center; }
+                VerticalLayout {
+                    horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; alignment: center;
+                    Text {text: item.example; color: Palette.foreground; overflow: elide;}
+                    Text {text: item.source; color: Look.muted; font-size: 11px; overflow: elide;}
+                }
+                VerticalLayout { alignment: center; Button { text: "U rečnik…"; clicked => { Batch.review(item.word); } } }
+            }
+        }
+    }
+    if !Batch.reviewing: Card {
         vertical-stretch: 1;
         clip: true;
         if Batch.files.length == 0: Hint {
-            text: "Dodaj .txt ili .srt fajlove";
+            text: "Dodaj SRT, TXT, ZIP ili RAR fajlove";
             horizontal-alignment: center;
             vertical-alignment: center;
         }
@@ -74,6 +118,8 @@ export component BatchPage inherits Page {
     HorizontalLayout {
         alignment: end;
         spacing: 8px;
+        if Batch.has-results: Button { text: Batch.reviewing ? "Fajlovi" : "Rezultati"; clicked => { Batch.reviewing = !Batch.reviewing; } }
+        Button { text: "Analiziraj reči"; enabled: !Batch.busy && Batch.files.length > 0; clicked => { Batch.analyze(); } }
         if Batch.busy: Button { text: "Zaustavi"; clicked => { Batch.stop(); } }
         Button {
             text: Batch.busy ? "Obrađujem..." : "Obradi sve";

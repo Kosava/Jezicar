@@ -121,6 +121,19 @@ pub fn expand(source: &str) -> Result<Vec<Entry>, String> {
         };
         let pairs: Vec<(&str, &str)> = match class {
             "jeti" => JETI.to_vec(),
+            "ati_ovati" => vec![
+                ("ati", "ovati"), ("at", "ovat"), ("am", "ujem"), ("aš", "uješ"),
+                ("a", "uje"), ("amo", "ujemo"), ("ate", "ujete"), ("aju", "uju"),
+                ("ao", "ovao"), ("ala", "ovala"), ("alo", "ovalo"), ("ali", "ovali"),
+                ("ale", "ovale"), ("aj", "uj"), ("ajmo", "ujmo"), ("ajte", "ujte"),
+                ("ajući", "ujući"), ("avši", "ovavši"), ("aću", "ovaću"),
+                ("aćeš", "ovaćeš"), ("aće", "ovaće"), ("aćemo", "ovaćemo"), ("aćete", "ovaćete"),
+            ],
+            "telj" => vec![
+                ("telj", "lac"), ("telja", "oca"), ("telju", "ocu"),
+                ("teljem", "ocem"), ("telji", "oci"), ("telje", "oce"),
+                ("teljima", "ocima"),
+            ],
             _ => endings(class)
                 .ok_or_else(|| err("nepoznata vrsta"))?
                 .split(' ')
@@ -128,6 +141,17 @@ pub fn expand(source: &str) -> Result<Vec<Entry>, String> {
                 .collect(),
         };
         for p in &prefixes {
+            // Genitiv množine ima isti izvorni oblik kao genitiv jednine.
+            // Duži izrazi imaju prednost, uz uobičajenu zaštitu razmaka i oznaka.
+            if class == "telj" {
+                for cue in ["dragi", "poštovani", "uvaženi"] {
+                    push(format!("{cue} {p}{a}telju"), format!("{cue} {p}{b}oče"));
+                }
+                for cue in ["pet", "šest", "sedam", "osam", "devet", "deset",
+                            "nekoliko", "mnogo", "malo", "više", "svih", "broj"] {
+                    push(format!("{cue} {p}{a}telja"), format!("{cue} {p}{b}laca"));
+                }
+            }
             for (ea, eb) in &pairs {
                 push(format!("{p}{a}{ea}"), format!("{p}{b}{eb}"));
             }

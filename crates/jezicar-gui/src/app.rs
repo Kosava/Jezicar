@@ -91,12 +91,14 @@ pub fn remember_dir(path: &std::path::Path) {
 pub fn text_extensions() -> Vec<String> {
     let mut all = vec!["txt".to_owned(), "srt".to_owned()];
     all.extend(with(|a| a.engine.extensions.iter().map(|e| e.0.clone()).collect::<Vec<_>>()));
+    #[cfg(target_os = "linux")]
+    all.extend(["zip".to_owned(), "rar".to_owned()]);
     all.dedup();
     all
 }
 
 pub fn open_paths(paths: Vec<PathBuf>) {
-    if paths.len() == 1 && ui().get_page() != 2 {
+    if paths.len() == 1 && ui().get_page() != 2 && !paths[0].is_dir() && !jezicar_core::archive::supported(&paths[0]) {
         ui().set_page(0);
         convert::load(paths.into_iter().next().unwrap(), None);
     } else {

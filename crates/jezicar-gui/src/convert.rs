@@ -26,6 +26,7 @@ fn page<R>(f: impl FnOnce(Convert) -> R) -> R {
 }
 
 pub fn connect(window: &AppWindow) {
+    review::connect(window);
     let c = window.global::<Convert>();
     c.set_encodings(model(Encoding::ALL.iter().map(|e| e.name().into())));
     c.on_open(open);
@@ -112,6 +113,7 @@ fn invalidate_result() {
 }
 
 fn reset_result() {
+    review::close();
     with(|a| {
         a.convert.result = None;
         a.convert.generation += 1;
@@ -139,10 +141,10 @@ fn clear() {
 
 fn open() {
     let extensions = text_extensions();
-    let dialog = dialog().set_title("Otvori fajl").add_filter("Tekst i titlovi", &extensions).add_filter("Svi fajlovi", &["*"]);
+    let dialog = dialog().set_title("Otvori fajl").add_filter("Tekst, titlovi i arhive", &extensions).add_filter("Svi fajlovi", &["*"]);
     let _ = slint::spawn_local(async move {
         if let Some(f) = dialog.pick_file().await {
-            load(f.path().into(), None);
+            open_paths(vec![f.path().into()]);
         }
     });
 }
@@ -240,6 +242,7 @@ fn finished(generation: u64, result: Result<Output, String>) {
 
 /// Redovi za uporedni prikaz fajla, uz filter i „samo izmenjeni”.
 fn show_lines() {
+    review::close();
     let (only_changed, filter) = page(|c| (c.get_only_changed(), c.get_filter().to_lowercase()));
     let Some((rows, info)) = with(|a| {
         let before = &a.convert.file.as_ref()?.doc.text;

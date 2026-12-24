@@ -2,11 +2,12 @@ import { Palette, Button, VerticalBox } from "std-widgets.slint";
 import { Look, Hint, Card, PairRow, Label } from "common.slint";
 import { ConvertPage, Convert, Step, LineRow, Uncertain } from "convert.slint";
 import { DictionaryPage, Dictionary } from "dictionary.slint";
-import { BatchPage, Batch, BatchFile } from "batch.slint";
+import { BatchPage, Batch, WordRow, BatchFile } from "batch.slint";
 import { LearningPage, Learning, CardRow } from "learning.slint";
 import { SettingsPage, Prefs, PluginRow } from "settings.slint";
 
-export { Look, Convert, Dictionary, Batch, Learning, Prefs, Step, LineRow, Uncertain, PairRow, BatchFile, CardRow, PluginRow }
+import { Review, ReviewWord } from "review.slint";
+export { Review, ReviewWord, Look, Convert, Dictionary, Batch, Learning, Prefs, Step, LineRow, Uncertain, PairRow, WordRow, BatchFile, CardRow, PluginRow }
 
 component NavItem inherits Rectangle {
     in property <string> text;

@@ -1081,7 +1081,6 @@ adj0 usredotočen usredsređen
 > n ubojstv ubistv
 > = ubojstava | ubistava
 > = tužiteljstvo | tužilaštvo
-> = tužitelji | tužioci
 > f tužiteljic tužiteljk
 > f dražb aukcij
 > = utjecajem | uticajem
@@ -1144,17 +1143,8 @@ adj0 usredotočen usredsređen
 > = redatelji | reditelji
 > = redatelje | reditelje
 > = redateljima | rediteljima
-> = počinitelj | počinilac
-> = počinitelja | počinioca
-> = počinitelju | počiniocu
-> = počinitelji | počinioci
-> = obožavatelj | obožavalac
-> = obožavatelji | obožavaoci
-> = obožavatelje | obožavaoce
-> = obožavateljima | obožavaocima
 > f obožavateljic obožavateljk
 > f snimateljic snimateljk
-> = slušateljima | slušaocima
 > = naočale | naočare
 > = naočalama | naočarima
 > = kupaonica | kupatilo
@@ -1214,8 +1204,6 @@ adj0 usredotočen usredsređen
 > = odjelu | odeljenju
 > = odjelom | odeljenjem
 > f tjeralic poternic
-> = tužitelju | tužiocu
-> = prevoditelj | prevodilac
 > = sugovornik | sagovornik
 > = suučesnik | saučesnik
 > = izvješćima | izveštajima
@@ -1235,9 +1223,6 @@ adj0 usredotočen usredsređen
 > = paraliziran | paralizovan
 > = šifrirano | šifrovano
 > = šifrirana | šifrovana
-> = riskirati | rizikovati
-> = riskiraju | rizikuju
-> = riskiramo | rizikujemo
 > = njezin laptop | njen laptop
 > = no što | no što
 > = hvala što | hvala što
@@ -1303,8 +1288,6 @@ adj0 usredotočen usredsređen
 > = velikih razmjera | velikih razmera
 > = uhićenjem | hapšenjem
 > = uhićuju | hapse
-> = tužitelj | tužilac
-> = slušatelji | slušaoci
 > = zagovaratelji | zagovornici
 > = natjecatelja | takmičara
 > = natječe | takmiči
@@ -1674,7 +1657,6 @@ adj0 usredotočen usredsređen
 > = angažirana | angažovana
 > = komplicirana | komplikovana
 > = pakirati | pakovati
-> = riskirala | rizikovala
 > = odjeni se | obuci se
 > = odjeni ovu | obuci ovu
 > = polovicu | polovinu
@@ -1831,3 +1813,583 @@ adj0 usredotočen usredsređen
 > = s zamjenskim | sa zamenskim
 > = s zamenskim | sa zamenskim
 > = spolne bolesti | polne bolesti
+
+# Elektrotehnika i materijali
+> f slitin legur
+> adj toplinsk toplotn
+> adj izolacijsk izolacion
+> adj0 vodljiv provodljiv
+> fi vodljivost provodljivost
+> = vodljivošću | provodljivošću
+> = poluvodič | poluprovodnik
+> = poluvodiča | poluprovodnika
+> = poluvodiču | poluprovodniku
+> = poluvodiče | poluprovodnike
+> = poluvodiči | poluprovodnici
+> = poluvodičima | poluprovodnicima
+> = poluvodičem | poluprovodnikom
+> adj poluvodičk poluprovodničk
+> = aluminij | aluminijum
+> = aluminija | aluminijuma
+> = aluminiju | aluminijumu
+> = aluminijem | aluminijumom
+> adj0 aluminijev aluminijumov
+> adj aluminijsk aluminijumsk
+> = silicij | silicijum
+> = silicija | silicijuma
+> = siliciju | silicijumu
+> = silicijem | silicijumom
+> adj0 silicijev silicijumov
+> adj silicijsk silicijumsk
+> = nikal | nikl
+> mj ugljik ugljenik
+> adj0 ugljikov ugljenikov
+> = ugljikovodici | ugljovodonici
+> = ugljikovodicima | ugljovodonicima
+> mj ugljikovodik ugljovodonik
+> = kisikom | kiseonikom
+> = kisiku | kiseoniku
+> = vodikom | vodonikom
+> = vodiku | vodoniku
+> adj0 vodikov vodonikov
+> mj promjer prečnik
+> = promjeri | prečnici
+> = promjerima | prečnicima
+> = tekućine | tečnosti
+> = tekućini | tečnosti
+> = tekućinu | tečnost
+> = tekućinom | tečnošću
+> = tekućinama | tečnostima
+
+# Romani i pripovetke
+> adj svibanjsk majsk
+> f kadulj žalfij
+> nj stubišt stepeništ
+> adj0 krumpirov krompirov
+> ms krumpirić krompirić
+> adj točkast tačkast
+> = lijes | kovčeg
+> = lijesa | kovčega
+> = lijesu | kovčegu
+> = lijesom | kovčegom
+> = lijesovi | kovčezi
+> = lijesova | kovčega
+> = lijesove | kovčege
+> = lijesovima | kovčezima
+> = iz lesa | iz kovčega
+
+# Publicistika i proza
+> = demokracije | demokratije
+> = demokraciji | demokratiji
+> = demokraciju | demokratiju
+> = demokracijom | demokratijom
+> = demokracijama | demokratijama
+> f historij istorij
+> adj historijsk istorijsk
+> = historijata | istorijata
+> = bezuvjetno | bezuslovno
+> = bezuvetno | bezuslovno
+> = uvjetovane | uslovljene
+> = uvjetovale | uslovile
+> = uvjetovanosti | uslovljenosti
+> = sveučilištima | univerzitetima
+> = glazbenica | muzičarka
+> = glazbenice | muzičarke
+> = glazbenicu | muzičarku
+> = glazbenicom | muzičarkom
+> = glazbenicama | muzičarkama
+> = sudjelovanjem | učestvovanjem
+> = sudjelovanju | učestvovanju
+> = natjecanje | takmičenje
+> = natjecanjem | takmičenjem
+> = natjecanju | takmičenju
+> = natjecanjima | takmičenjima
+> = natjecali | takmičili
+> = natjecao | takmičio
+> = natjecateljima | takmičarima
+> adj natjecateljsk takmičarsk
+> = proturječan | protivrečan
+> adj proturječn protivrečn
+> fi proturječnost protivrečnost
+> nj proturječj protivrečj
+> = proturječe | protivreče
+> = proturječi | protivreči
+> = proturječila | protivrečila
+> = proturječilo | protivrečilo
+> = slijedeće što | sledeće što
+
+# Enciklopedija i učenje
+> mj plin gas
+> ov plin gas
+> = plinove | gasove
+> adj plinsk gasn
+> adj0 plinovit gasovit
+> adj izmjeničn naizmeničn
+> adj bakren bakarn
+> = kositar | kalaj
+> = kositra | kalaja
+> = kositru | kalaju
+> = kositrom | kalajem
+> adj kositren kalajn
+> = dušiku | azotu
+> = dušikom | azotom
+> = tvar | supstanca
+> = tvarima | supstancama
+> adj0 amonijev amonijumov
+> adj natrijsk natrijumsk
+> adj kalijsk kalijumsk
+> = natrij | natrijum
+> = natrija | natrijuma
+> = natriju | natrijumu
+> = natrijem | natrijumom
+> adj0 natrijev natrijumov
+> = kalij | kalijum
+> = kalija | kalijuma
+> = kaliju | kalijumu
+> = kalijem | kalijumom
+> adj0 kalijev kalijumov
+> = kalcij | kalcijum
+> = kalcija | kalcijuma
+> = kalciju | kalcijumu
+> = kalcijem | kalcijumom
+> adj0 kalcijev kalcijumov
+> = magnezij | magnezijum
+> = magnezija | magnezijuma
+> = magneziju | magnezijumu
+> = magnezijem | magnezijumom
+> adj0 magnezijev magnezijumov
+> = barij | barijum
+> = barija | barijuma
+> = bariju | barijumu
+> = barijem | barijumom
+> adj0 barijev barijumov
+> = berilij | berilijum
+> = berilija | berilijuma
+> = beriliju | berilijumu
+> = berilijem | berilijumom
+> adj0 berilijev berilijumov
+> = litij | litijum
+> = litija | litijuma
+> = litiju | litijumu
+> = litijem | litijumom
+> adj0 litijev litijumov
+> = obratite pozornost | obratite pažnju
+> = obratiti pozornost | obratiti pažnju
+> = obraćajući pozornost | obraćajući pažnju
+> = posebnu pozornost | posebnu pažnju
+> = skrenite pozornost | skrenite pažnju
+> = privući pozornost | privući pažnju
+> = zaokupiti pozornost | zaokupiti pažnju
+> adj natječajn konkursn
+> = učinkovit | efikasan
+> adj učinkovit efikasn
+> fi učinkovitost efikasnost
+> adjm učinkovitij efikasnij
+
+# Rečnici i proza
+> nj zviježđ sazvežđ
+> nj zvježđ sazvežđ
+> = glazbalu | instrumentu
+> = glazbalom | instrumentom
+> = glazbalima | instrumentima
+> = djelomice | delimično
+> = diljem | širom
+> = kralješnica | kičma
+> = kralješnice | kičme
+> = kralješnicu | kičmu
+> = kralješnici | kičmi
+> = kralješnicom | kičmom
+> f kemoterapij hemoterapij
+> adj kemoterapijsk hemoterapijsk
+> adj kemoterapeutsk hemoterapeutsk
+> mj kemoterapeutik hemoterapeutik
+> = kemoterapeutici | hemoterapeutici
+> = tumorske stanice | tumorske ćelije
+> = tumorskih stanica | tumorskih ćelija
+> = tumorskim stanicama | tumorskim ćelijama
+> = krvne stanice | krvne ćelije
+> = krvnih stanica | krvnih ćelija
+> = krvnim stanicama | krvnim ćelijama
+> = matične stanice | matične ćelije
+> = matičnih stanica | matičnih ćelija
+> = matičnim stanicama | matičnim ćelijama
+> = plućnih stanica | plućnih ćelija
+> = morski tjesnac | morski moreuz
+> = mesinski tjesnac | mesinski moreuz
+> = udaraljkaško glazbalo | udarački instrument
+> = puhaće glazbalo | duvački instrument
+> = žičano glazbalo | žičani instrument
+> = gudaće glazbalo | gudački instrument
+> = trzalačko glazbalo | trzalački instrument
+> = drveno glazbalo | drveni instrument
+> = puhaća glazbala | duvački instrumenti
+> = puhaćega glazbala | duvačkog instrumenta
+> = zvuk glazbala | zvuk instrumenta
+
+# Paradigme iz rečnika
+> ov kruh hleb
+> = stropovi | plafoni
+> = stropova | plafona
+> = stropovima | plafonima
+> = stropove | plafone
+> = tlakovi | pritisci
+> = tlakova | pritisaka
+> = tlakovima | pritiscima
+> = tlakove | pritiske
+> = tlaku | pritisku
+> = križevi | krstovi
+> = križeva | krstova
+> = križeve | krstove
+> = križevima | krstovima
+> = dojmova | utisaka
+> = glazbeniče | muzičaru
+> = odvjetniče | advokate
+> = suradniče | saradniče
+> = časniče | oficire
+> = stupnjevi | stepeni
+> = stupnjeve | stepene
+> = stupnjevima | stepenima
+> = neovisnosti | nezavisnosti
+> = neovisnošću | nezavisnošću
+> adjm neovisnij nezavisnij
+> adjm sretnij srećnij
+> adjm nesretnij nesrećnij
+> adjm izravnij direktnij
+
+# Frizerstvo i nega
+> = vlasulja | perika
+> = vlasulje | perike
+> = vlasulju | periku
+> = vlasuljom | perikom
+> = vlasuljama | perikama
+> = vlasulji | perici
+> nj bojadisanj farbanj
+> adj0 bojadisan farban
+> = bojadisati | farbati
+> = bojadisali | farbali
+> = bojadišu | farbaju
+> = bojadiše | farba
+> = bojadišemo | farbamo
+> adj kemičk hemijsk
+> = kemičari | hemičari
+> m klorid hlorid
+> f duljin dužin
+> = dulji | duži
+> = duljega | dužega
+> = duljoj | dužoj
+> m preduvjet preduslov
+> = nožicama za kožu | makazicama za kožu
+> = nožicama za pokožicu | makazicama za pokožicu
+> = nožicama za nožne nokte | makazicama za nožne nokte
+> = nožice za nokte | makazice za nokte
+> = željezu | gvožđu
+> = uvet | uslov
+> = glavnih uveta | glavnih uslova
+
+# Tehnički tomovi, mediji i obrazovanje
+> adj istosmjern jednosmern
+> adj istosmern jednosmern
+> adj elektroničk elektronsk
+> n strojarstv mašinstv
+> adj strojarsk mašinsk
+> f obvez obavez
+> = tinejdžerica | tinejdžerka
+> = tinejdžerice | tinejdžerke
+> = tinejdžericu | tinejdžerku
+> = tinejdžericom | tinejdžerkom
+> = tinejdžerici | tinejdžerki
+> = tinejdžericama | tinejdžerkama
+> = savjetovatelj | savetnik
+> = savjetovatelja | savetnika
+> = savjetovatelju | savetniku
+> = savjetovateljem | savetnikom
+> = savjetovatelji | savetnici
+> = savjetovateljima | savetnicima
+> = savjetovatelje | savetnike
+> adj savjetovateljsk savetničk
+> = utjecajne | uticajne
+> = utjecale | uticale
+> = korištenje | korišćenje
+> = korištenja | korišćenja
+> = korištenju | korišćenju
+> = iznimne | izuzetne
+> = iznimnim | izuzetnim
+> = iznimnu | izuzetnu
+> = granice vjerojatnosti | granice verovatnoće
+> = vjerojatnosti ishoda | verovatnoće ishoda
+> = procenama vjerojatnosti | procenama verovatnoće
+> = procjenama vjerojatnosti | procenama verovatnoće
+> = o vjerojatnosti | o verovatnoći
+> = s vjerojatnošću | s verovatnoćom
+> = zanimljiva iznimka | zanimljiv izuzetak
+> = iznimka koja | izuzetak koji
+> = protivnici cijepljenja | protivnici vakcinacije
+> = činu cijepljenja | činu vakcinacije
+
+# Enciklopedijski izrazi
+> f toplin toplot
+> = kapljevina | tečnost
+> = kapljevine | tečnosti
+> = kapljevini | tečnosti
+> = kapljevinu | tečnost
+> = kapljevinom | tečnošću
+> = kapljevinama | tečnostima
+> = kapljevit | tečan
+> adj kapljevit tečn
+> adj kovinsk metaln
+> nj lijevanj livenj
+> adj0 lijevan liven
+> = lijevati | liti
+> = lijevaju | liju
+> mj klor hlor
+> mj klorovodik hlorovodonik
+> m klorat hlorat
+> adj kloridn hloridn
+> adj0 kloriran hlorisan
+> nj kloriranj hlorisanj
+> = klorira | hloriše
+> adj0 kisikov kiseonikov
+> = gustoća vjerojatnosti | gustina verovatnoće
+> = gustina vjerojatnosti | gustina verovatnoće
+> = mera vjerojatnosti | mera verovatnoće
+> = mjera vjerojatnosti | mera verovatnoće
+> = velike vjerojatnosti | velike verovatnoće
+> = pomoću vjerojatnosti | pomoću verovatnoće
+> = vjerojatnosti pojave | verovatnoće pojave
+
+# Kriminalistički dijalozi
+> = dosjea | dosijea
+> = dosjeu | dosijeu
+> = dosjee | dosijee
+> = dosjeom | dosijeom
+> f kralježnic kičm
+> = natjecateljica | takmičarka
+> = natjecateljice | takmičarke
+> = natjecateljicu | takmičarku
+> = natjecateljici | takmičarki
+> = natjecateljicom | takmičarkom
+> = natjecateljicama | takmičarkama
+> = umirovljen | penzionisan
+> = umirovljeni | penzionisani
+> = umirovljene | penzionisane
+> = umirovljenog | penzionisanog
+> = umirovljenom | penzionisanom
+> = zrakoplovstvo | vazduhoplovstvo
+> = zrakoplovstvu | vazduhoplovstvu
+> = kazneno gonjenje | krivično gonjenje
+> = kaznenu evidenciju | krivičnu evidenciju
+> = kazneno delo | krivično delo
+> = kazneno djelo | krivično delo
+> = iskaznica | legitimacija
+> = iskaznicu | legitimaciju
+> = iskaznice | legitimacije
+> = iskaznicom | legitimacijom
+> = iskaznicama | legitimacijama
+> = izvešća | izveštaja
+> = u izvešću | u izveštaju
+> = obdukcijskom izvešću | obdukcijskom izveštaju
+> = izvešću o dokazima | izveštaju o dokazima
+> = pisati izvješća | pisati izveštaje
+> = pisati izvešća | pisati izveštaje
+> = pročita izvješća | pročita izveštaje
+> = pročita izvešća | pročita izveštaje
+> = šaljite sva izvješća | šaljite sve izveštaje
+> = šaljite sva izvešća | šaljite sve izveštaje
+> = više izvješća za koja | više izveštaja za koje
+> = više izvešća za koja | više izveštaja za koje
+> = satova povesti | časova istorije
+> = satova povijesti | časova istorije
+> = u lesu | u kovčegu
+
+# Imenice na -telj sa promenom -lac / -oca / -oci
+> telj čita čita
+> telj sluša sluša
+> telj tuži tuži
+> telj počini počini
+> telj obožava obožava
+> telj prevodi prevodi
+
+# Razgovorni oblici i slaganje roda
+> ati_ovati riskir rizik
+> ati_ovati flert flert
+> fut flertat=flertovat
+> = tulumariti | partijati
+> = tulumare | partijaju
+> = tulumarim | partijam
+> = tulumariš | partijaš
+> = tulumari | partija
+> = tulumarimo | partijamo
+> = tulumarite | partijate
+> = tulumario | partijao
+> = tulumarila | partijala
+> = tulumarili | partijali
+> = tulumarile | partijale
+> = išuljala | iskrala
+> = išuljao | iskrao
+> = išuljalo | iskralo
+> = išuljali | iskrali
+> = išuljale | iskrale
+> = išuljati | iskrasti
+> = išuljam | iskradem
+> = išuljaš | iskradeš
+> = išulja | iskrade
+> = išuljamo | iskrademo
+> = išuljate | iskradete
+> = išuljaju | iskradu
+> = na koledžu | na fakultetu
+> = na koledž | na fakultet
+> = s koledža | s fakulteta
+> = sa koledža | sa fakulteta
+> = koledžu | fakultetu
+> = koledža | fakulteta
+> = koledž | fakultet
+> = napojnica | bakšiš
+> = napojnicu | bakšiš
+> = napojnice | bakšiše
+> = napojnicom | bakšišem
+> = napojnicama | bakšišima
+> = veliku napojnicu | veliki bakšiš
+> = dobru napojnicu | dobar bakšiš
+> = dobre napojnice | dobre bakšiše
+> = bez napojnice | bez bakšiša
+> = od napojnice | od bakšiša
+> = jedna napojnica | jedan bakšiš
+> = sućut | saučešće
+> = moja sućut | moje saučešće
+> = naša sućut | naše saučešće
+> = iskrena sućut | iskreno saučešće
+> = moju sućut | moje saučešće
+> = našu sućut | naše saučešće
+> = iskrenu sućut | iskreno saučešće
+> = izrazi sućuti | izrazi saučešća
+> = izraz sućuti | izraz saučešća
+> = zaposlenik | radnik
+> = zaposlenika | radnika
+> = zaposleniku | radniku
+> = zaposlenikom | radnikom
+> = zaposlenici | radnici
+> = zaposlenike | radnike
+> = zaposlenicima | radnicima
+> = zaposlenica | radnica
+> = zaposlenice | radnice
+> = zaposlenicu | radnicu
+> = zaposlenicom | radnicom
+> = zaposlenicama | radnicama
+> mj spremnik rezervoar
+> = spremnici | rezervoari
+> = spremnicima | rezervoarima
+> = spremnik metaka | okvir metaka
+> = spremnik za metke | okvir za metke
+> = spremnik za otpad | kontejner za otpad
+> = spremnik za smeće | kontejner za smeće
+> = jedna kupaonica | jedno kupatilo
+> = gostinsku kupaonicu | gostinsko kupatilo
+> = svoju kupaonicu | svoje kupatilo
+> = malu kupaonicu | malo kupatilo
+> = kupaonici | kupatilu
+> = kupaonicama | kupatilima
+> = kupaonicom | kupatilom
+> = iz kupaonice | iz kupatila
+> = nema kupaonice | nema kupatila
+
+# Pregled predloga iz dijaloga
+> = svaku kupaonicu | svako kupatilo
+> = tu kupaonicu | to kupatilo
+> = celu kupaonicu | celo kupatilo
+> = cijelu kupaonicu | celo kupatilo
+> = u toj kupaonici | u tom kupatilu
+> = u drugoj kupaonici | u drugom kupatilu
+> = u svojoj kupaonici | u svom kupatilu
+> = tulumarenje | partijanje
+> = tulumarenja | partijanja
+> = tulumarenju | partijanju
+> = tulumarenjem | partijanjem
+> = tulumašica | partijanerka
+> = tulumašice | partijanerke
+> = tulumašicu | partijanerku
+> = uvjetan | uslovan
+> adj uvjetn uslovn
+> = uvjetne vjerojatnosti | uslovne verovatnoće
+> = o uvjetnoj vjerojatnosti | o uslovnoj verovatnoći
+> adj poslijediplomsk postdiplomsk
+> = klijetka | komora
+> = klijetke | komore
+> = klijetku | komoru
+> = klijetki | komori
+> = pretklijetka | pretkomora
+> = pretklijetke | pretkomore
+> = pretklijetku | pretkomoru
+> = pretklijetki | pretkomori
+
+# Pozdravi, zanimanja i svakodnevni govor
+> = bok | ćao
+> = bok svima | ćao svima
+> = bok ljudi | ćao ljudi
+> = glasovati | glasati
+> = glasovao | glasao
+> = glasovala | glasala
+> = glasovalo | glasalo
+> = glasovali | glasali
+> = glasovale | glasale
+> = glasujem | glasam
+> = glasuješ | glasaš
+> = glasuje | glasa
+> = glasujemo | glasamo
+> = glasujete | glasate
+> = glasuju | glasaju
+> = glasuj | glasaj
+> = glasujmo | glasajmo
+> = glasujte | glasajte
+> = glasujući | glasajući
+> nj glasovanj glasanj
+> fut glasovat=glasat
+> f skupin grup
+> = ispričavamo se | izvinjavamo se
+> = ispričavaš se | izvinjavaš se
+> = ispričava se | izvinjava se
+> = ispričavate se | izvinjavate se
+> = ispričavaju se | izvinjavaju se
+> f pogrešk grešk
+> = pogrešci | grešci
+> = pogrešaka | grešaka
+> adj0 certificiran sertifikovan
+> = certificirati | sertifikovati
+> = certificiranje | sertifikovanje
+> f računovotkinj računovođ
+> = menadžerica | menadžerka
+> = menadžerice | menadžerke
+> = menadžerici | menadžerki
+> = menadžericu | menadžerku
+> = menadžericom | menadžerkom
+> = menadžericama | menadžerkama
+> n samoubojstv samoubistv
+> = samoubojstava | samoubistava
+> adj švicarsk švajcarsk
+> adj0 posvojen usvojen
+> vi posvoj usvoj
+> nj posvojenj usvojenj
+> vi uspored upored
+> adj0 uspoređen upoređen
+> = naglavce | naglavačke
+
+# Hronologija i slaganje uz imenice različitog roda
+> f kronologij hronologij
+> adj kronološk hronološk
+> = misterij | misterija
+> = pravi misterij | prava misterija
+> = ovaj misterij | ova misterija
+> = veliki misterij | velika misterija
+> = taj misterij | ta misterija
+> = rešiti misterij | rešiti misteriju
+> = riješiti misterij | rešiti misteriju
+> = povećava misterij | povećava misteriju
+> = misterij koji | misterija koja
+> = imigracijski ured | imigraciona kancelarija
+> = imigracijskog ureda | imigracione kancelarije
+> = imigracijskoga ureda | imigracione kancelarije
+> = imigracijskom uredu | imigracionoj kancelariji
+> = imigracijskim uredom | imigracionom kancelarijom
+> = u imigracijski ured | u imigracionu kancelariju
+> = imigracijski uredi | imigracione kancelarije
+> = imigracijskih ureda | imigracionih kancelarija
+> = imigracijskim uredima | imigracionim kancelarijama

@@ -7,6 +7,7 @@ mod convert;
 mod dictionary;
 mod learning;
 mod settings;
+mod review;
 
 slint::include_modules!();
 
@@ -17,7 +18,7 @@ const HELP: &str = "Jezicar - offline alat za rad sa srpskim jezikom
 
 Upotreba: jezicar [FAJL...]
 
-  Jedan fajl se otvara na stranici Konverzija, a više njih na stranici Više fajlova.
+  ZIP, RAR i grupe fajlova otvaraju se na stranici Više fajlova.
 
   -h, --help       ovo uputstvo
   -V, --version    verzija";
