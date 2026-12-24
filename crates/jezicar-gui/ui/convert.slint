@@ -3,10 +3,14 @@ import { Palette, Button, TextEdit, LineEdit, CheckBox, ComboBox, ListView, Scro
 import { Look, Hint, Label, Card } from "common.slint";
 
 export struct Step { id: string, name: string, enabled: bool }
+export struct MarkedPair { original: styled-text, result: styled-text }
 export struct LineRow { number: string, before: string, after: string, changed: bool }
 export struct Uncertain { word: string, used: string, others: string, count: int }
 
 export global Convert {
+    pure callback mark(LineRow, bool) -> MarkedPair;
+    in-out property <bool> compare;
+    out property <bool> preview: file-mode || compare;
     in-out property <string> input;
     in-out property <string> output;
     in property <bool> file-mode;
@@ -49,10 +53,10 @@ export global Convert {
     in property <int> clip-count;
 }
 
-component LineCell inherits Text {
-    color: Palette.foreground;
-    font-size: Look.text-size;
-    wrap: word-wrap;
+component LineCell inherits StyledText {
+    default-color: Palette.foreground;
+    default-font-size: Look.text-size;
+    selectable: true;
     vertical-alignment: top;
 }
 
@@ -82,13 +86,14 @@ component FilePreview inherits Card {
             padding-right: 12px;
             spacing: 12px;
             Label { text: "Red"; width: 48px; }
-            Label { text: "Original"; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
-            Label { text: "Rezultat"; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
+            Label { text: "Original"; color: Look.bad; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
+            Label { text: "Rezultat"; color: Look.good; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
         }
         Rectangle { height: 1px; background: Palette.border; }
         preview := ListView {
             vertical-stretch: 1;
             for line[i] in Convert.lines: Rectangle {
+                property <MarkedPair> marked: Convert.mark(line, Look.dark);
                 border-width: i == Review.row ? 1px : 0px;
                 border-color: Look.good;
                 HorizontalLayout {
@@ -109,8 +114,8 @@ component FilePreview inherits Card {
                         }
                         hit := TouchArea { mouse-cursor: pointer; clicked => { Review.inspect(i); } }
                     }
-                    LineCell { text: line.before; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
-                    LineCell { text: line.after; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
+                    LineCell { text: marked.original; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
+                    LineCell { text: marked.result; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
                 }
             }
         }
@@ -201,8 +206,13 @@ export component ConvertPage inherits Rectangle {
                 Button { text: "Uredi kao tekst"; clicked => { Convert.edit-as-text(); } }
             }
 
-            if Convert.file-mode: FilePreview { vertical-stretch: 1; }
-            if !Convert.file-mode: TextPanes { vertical-stretch: 1; }
+            if !Convert.file-mode && Convert.has-result: CheckBox {
+                text: "Označi izmene u tekstu";
+                checked <=> Convert.compare;
+                toggled => { Convert.update-lines(); }
+            }
+            if Convert.preview: FilePreview { vertical-stretch: 1; }
+            if !Convert.preview: TextPanes { vertical-stretch: 1; }
 
             HorizontalLayout {
                 spacing: 8px;
@@ -210,13 +220,13 @@ export component ConvertPage inherits Rectangle {
                     placeholder-text: "Pronađi (Ctrl+F)";
                     text <=> Convert.filter;
                     horizontal-stretch: 1;
-                    edited => { if Convert.file-mode { Convert.update-lines(); } }
-                    accepted => { if !Convert.file-mode { Convert.find-next(); } }
+                    edited => { if Convert.preview { Convert.update-lines(); } }
+                    accepted => { if !Convert.preview { Convert.find-next(); } }
                 }
-                if !Convert.file-mode: Button { text: "Sledeće"; clicked => { Convert.find-next(); } }
-                if !Convert.file-mode: LineEdit { placeholder-text: "Zameni sa"; text <=> Convert.replace-with; horizontal-stretch: 1; }
-                if !Convert.file-mode: Button { text: "Zameni sve"; clicked => { Convert.replace-all(); } }
-                if Convert.file-mode: CheckBox {
+                if !Convert.preview: Button { text: "Sledeće"; clicked => { Convert.find-next(); } }
+                if !Convert.preview: LineEdit { placeholder-text: "Zameni sa"; text <=> Convert.replace-with; horizontal-stretch: 1; }
+                if !Convert.preview: Button { text: "Zameni sve"; clicked => { Convert.replace-all(); } }
+                if Convert.preview: CheckBox {
                     text: "Samo izmenjeni redovi";
                     checked <=> Convert.only-changed;
                     toggled => { Convert.update-lines(); }
@@ -224,8 +234,8 @@ export component ConvertPage inherits Rectangle {
             }
         }
 
-        if Convert.file-mode && Review.row >= 0: ReviewPanel { }
-        if !Convert.file-mode || Review.row < 0: VerticalLayout {
+        if Convert.preview && Review.row >= 0: ReviewPanel { }
+        if !Convert.preview || Review.row < 0: VerticalLayout {
             width: 310px;
             spacing: 10px;
 

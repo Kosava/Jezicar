@@ -4,6 +4,7 @@
 mod app;
 mod batch;
 mod convert;
+mod highlight;
 mod dictionary;
 mod learning;
 mod settings;

@@ -6,8 +6,8 @@
 
 pkgname=jezicar
 url="https://github.com/Kosava/Jezicar"
-pkgver=2.4.0
-pkgrel=1
+pkgver=2.4.1
+pkgrel=2
 pkgdesc='Offline alat za srpski jezik: ijekavica/ekavica, latinica/ćirilica, titlovi i rečnici'
 arch=('x86_64' 'aarch64')
 license=('GPL-3.0-or-later')

@@ -1414,7 +1414,11 @@ fi ispovijest ispovest
 > = odsječak | odsečak
 > = predsjedati | predsedavati
 > = tjelohranitelja | telohranitelja
-> = zamjenikom | zamenikom
+mj zamjenik zamenik
+= zamjeniče | zameniče
+= zamjenici | zamenici
+= zamjenicima | zamenicima
+= zamjenike | zamenike
 > = preživjelima | preživelima
 > = vjetrušu | vetrušu
 > = zapovijedat | zapovedat

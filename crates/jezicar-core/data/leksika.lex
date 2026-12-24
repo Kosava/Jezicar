@@ -2393,3 +2393,20 @@ adj0 usredotočen usredsređen
 > = imigracijski uredi | imigracione kancelarije
 > = imigracijskih ureda | imigracionih kancelarija
 > = imigracijskim uredima | imigracionim kancelarijama
+
+> adj0 upakiran upakovan
+> adj0 spakiran spakovan
+> adj0 raspakiran raspakovan
+> adj0 zapakiran zapakovan
+> adj0 pakiran pakovan
+
+> adj0 dijagnosticiran dijagnostikovan
+> vat dijagnosticir dijagnostikov
+> nj dijagnosticiranj dijagnostikovanj
+> = dijagnosticiram | dijagnostikujem
+> = dijagnosticiraš | dijagnostikuješ
+> = dijagnosticira | dijagnostikuje
+> = dijagnosticiramo | dijagnostikujemo
+> = dijagnosticirate | dijagnostikujete
+> = dijagnosticiraju | dijagnostikuju
+> fut dijagnosticirat=dijagnostikovat

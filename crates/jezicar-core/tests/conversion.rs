@@ -573,3 +573,30 @@ fn immigration_and_chronology() {
     assert_eq!(run(s,&["hr_sr"]),want);
     assert_eq!(srt("Iz imigracijskog\r\nureda.",&["hr_sr"]),"Iz imigracione\r\nkancelarije.");
 }
+
+#[test]
+fn packaging_participles() {
+    assert_eq!(
+        srt("Upakiran poklon, upakirana kutija i upakirano pismo.\r\nBez upakiranih paketa.", &["hr_sr"]),
+        "Upakovan poklon, upakovana kutija i upakovano pismo.\r\nBez upakovanih paketa."
+    );
+    assert_eq!(run("Spakirani, raspakirani, zapakirani i pakirani.", &["hr_sr"]),
+               "Spakovani, raspakovani, zapakovani i pakovani.");
+}
+
+#[test]
+fn diagnostic_forms() {
+    assert_eq!(srt("Dijagnosticirano je. Dijagnosticirana bolest.\r\nDijagnosticiran slučaj.", &["hr_sr"]),
+               "Dijagnostikovano je. Dijagnostikovana bolest.\r\nDijagnostikovan slučaj.");
+    assert_eq!(run("Dijagnosticirati, dijagnosticiraju, dijagnosticiranje. Dijagnoza.", &["hr_sr"]),
+               "Dijagnostikovati, dijagnostikuju, dijagnostikovanje. Dijagnoza.");
+}
+
+#[test]
+fn deputy_declension() {
+    let ije = "Zamjenik, zamjenika, zamjeniku, zamjeniče, zamjenikom, zamjenici, zamjenike, zamjenicima.";
+    let eka = "Zamenik, zamenika, zameniku, zameniče, zamenikom, zamenici, zamenike, zamenicima.";
+    assert_eq!(run(ije, &["ije_eka"]), eka);
+    assert_eq!(run(eka, &["eka_ije"]), ije);
+    assert_eq!(run("Zamjenik", &["hr_sr"]), "Zamjenik");
+}

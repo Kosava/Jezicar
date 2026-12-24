@@ -13,6 +13,12 @@ Offline desktop alat za rad sa srpskim jezikom. Napisan je u Rustu, sa Slint int
 
 Obrada dokumenata radi lokalno. Program nema telemetriju.
 
+## Obeležavanje izmena u verziji 2.4.1
+
+Posle konverzije crveno su podvučene izvorne reči, a zeleno njihove zamene.
+Oznake su samo za prikaz. Za povratak na uređivanje nalepljenog teksta
+isključi **Označi izmene u tekstu**.
+
 ## Pregled reči u verziji 2.4.0
 
 U pregledu fajla klikni broj reda. Strelice ↑ ↓ biraju prikazani red, ← → biraju

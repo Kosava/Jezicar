@@ -29,6 +29,7 @@ pub fn connect(window: &AppWindow) {
     review::connect(window);
     let c = window.global::<Convert>();
     c.set_encodings(model(Encoding::ALL.iter().map(|e| e.name().into())));
+    c.on_mark(crate::highlight::pair);
     c.on_open(open);
     c.on_save(save);
     c.on_run(run);
@@ -120,6 +121,8 @@ fn reset_result() {
     });
     page(|c| {
         c.set_busy(false);
+        c.set_compare(false);
+        c.set_lines(model([]));
         c.set_has_result(false);
         c.set_output("".into());
         c.set_summary("".into());
@@ -227,6 +230,7 @@ fn finished(generation: u64, result: Result<Output, String>) {
         c.set_uncertain(model(rows));
         c.set_has_result(true);
         if !c.get_file_mode() {
+            c.set_compare(true);
             c.set_output(out.text.as_str().into());
         }
     });
@@ -244,8 +248,9 @@ fn finished(generation: u64, result: Result<Output, String>) {
 fn show_lines() {
     review::close();
     let (only_changed, filter) = page(|c| (c.get_only_changed(), c.get_filter().to_lowercase()));
+    let input = page(|c| c.get_compare().then(|| c.get_input()));
     let Some((rows, info)) = with(|a| {
-        let before = &a.convert.file.as_ref()?.doc.text;
+        let before = a.convert.file.as_ref().map(|f| f.doc.text.as_str()).or(input.as_deref())?;
         let after = a.convert.result.as_deref();
         let mut after_lines = after.unwrap_or("").lines();
         let (mut total, mut changed) = (0, 0);
