@@ -347,6 +347,8 @@ fn stays(tokens: &[Token], index: usize, key: &str) -> bool {
     let previous = index.checked_sub(2).filter(|_| tokens[index - 1].text.trim().is_empty()).map(|i| latin_lower(tokens[i].text));
     let capital = |w: &str| w.starts_with(char::is_uppercase) && w.contains(char::is_lowercase);
     match key {
+        // Ime fajla: „1080p.WEB.h264”.
+        "web" => tokens.get(index + 1).is_some_and(|t| t.text == ".") && tokens.len() > index + 2 || index > 1 && tokens[index - 1].text == ".",
         "što" if stays_conjunction(tokens, index) => true,
         "što" => next.is_some_and(|(_, w)| {
             let long = w.chars().count() > 4;
@@ -383,8 +385,8 @@ fn stays_conjunction(tokens: &[Token], index: usize) -> bool {
     const REASONS: [&str; 45] = ["lijepo", "lepo", "žalosno", "strašno", "zastrašujuće", "plemenito", "nevjerojatno", "neverovatno", "zanimljivo", "čudno",
         "drago", "žao", "super", "loše", "dobro", "šteta", "sreća", "sreće", "sreću", "hvala", "problem", "činjenica", "smeta", "čudo",
         "oprosti", "oprostite", "oprostio", "oprostila", "oprostili", "proklet", "sramota", "krivo", "boli", "boljelo", "fali", "slavim", "slavimo", "prokletstvo", "razlog", "pomoglo", "frustriralo", "frustrira", "krivica", "krivnja", "radovao"];
-    const STEMS: [&str; 27] = ["sretan", "sretn", "srećan", "srećn", "zadovolj", "zahval", "ponos", "uvrijeđ", "uvređ", "požali", "žali", "raduje", "veselim", "veselit",
-        "sramim", "začudi", "čudi", "cijenim", "cenim", "pogriješi", "zaprepašt", "razočara", "ljubomor", "oduševljen", "šokiran", "radoval", "riskira"];
+    const STEMS: [&str; 28] = ["sretan", "sretn", "srećan", "srećn", "zadovolj", "zahval", "ponos", "uvrijeđ", "uvređ", "požali", "žali", "raduje", "veselim", "veselit",
+        "sramim", "začudi", "čudi", "cijenim", "cenim", "pogriješi", "zaprepašt", "razočara", "ljubomor", "oduševljen", "iznenađen", "šokiran", "radoval", "riskira"];
     let first = before().next();
     if first.as_deref().is_some_and(|w| HEADS.split_whitespace().any(|h| h == w) || w.starts_with("naj") && (w.ends_with('e') || w.ends_with("om")) && w.chars().count() > 5) {
         return true;

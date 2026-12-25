@@ -2945,7 +2945,6 @@ kvartu
 kvit
 kviz
 kviza
-kvragu
 kćer
 kćeri
 labradora
@@ -4485,7 +4484,6 @@ odigrao
 odjava
 odjebi
 odjednom
-odjeni
 odlaska
 odlasku
 odlazak
@@ -5323,7 +5321,6 @@ plamen
 plamenovi
 plan
 plana
-planet
 planeta
 planete
 planeti
@@ -5713,10 +5710,6 @@ poludio
 pomagali
 pomagao
 pomagati
-pomakni
-pomaknite
-pomaknuo
-pomaknuti
 pomalo
 pomaže
 pomažem
@@ -8545,7 +8538,6 @@ sviđao
 sviđate
 sviđati
 sviđaš
-svladati
 svodi
 svog
 svoga

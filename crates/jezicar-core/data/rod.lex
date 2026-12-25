@@ -161,3 +161,6 @@ mf | laboratorij | laboratorij | laboratorija | laboratoriju
 mn | ovjes | ovjes | vešanje | vešanje
 fn | prilagodba | prilagodb | prilagođavanje | prilagođavanje
 fn | ovrha | ovrh | izvršenje | izvršenje
+fm | škrinja | škrinj | sanduk | sanduk | sanduci | sanduke
+mf | planet | planet | planeta | planetu
+fm | sklopka | sklopk | prekidač | prekidač | prekidači | prekidače
