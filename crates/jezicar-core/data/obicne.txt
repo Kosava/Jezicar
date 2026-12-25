@@ -2334,7 +2334,6 @@ jučerašnje
 južne
 južnoj
 južnom
-kabel
 kabine
 kabini
 kabinu
@@ -4765,7 +4764,6 @@ operite
 operu
 opet
 opeče
-ophodnje
 opirali
 opisala
 opisao
@@ -5969,7 +5967,6 @@ posvetu
 posvećena
 posvuda
 potajno
-potaknuo
 potencijal
 potencijala
 potencijalno
@@ -9706,8 +9703,6 @@ vodiča
 vodiči
 vodiš
 vodom
-vodstvo
-vodstvom
 vodu
 vojne
 vojnici

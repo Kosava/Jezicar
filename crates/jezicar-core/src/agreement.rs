@@ -71,9 +71,13 @@ fn split(word: &str, gender: char, case: Case) -> Option<(String, bool)> {
             "njegov" | "njihov" | "njen" | "njezin" | "moj" | "tvoj" | "svoj" | "naš" | "vaš" => word,
             // „ti” i „oni” su druge zamenice, a „pravi” i „puni” su i glagoli.
             "ti" | "oni" | "ovi" | "jedni" | "pravi" | "puni" => return None,
-            _ => word.strip_suffix('i')?,
+            _ => match word.strip_suffix('i') {
+                Some(stem) => stem,
+                // „Ogroman otok”, „dobar vrt”: kratki oblik.
+                None => return short_stem(word).map(|stem| { let soft = is_soft(&stem); (stem, soft) }),
+            },
         };
-        return known(stem);
+        return known(stem).or_else(|| by_ending(stem, false));
     }
     // Kraći oblici: „o njihovu okolišu”, „iz njezina ureda”.
     if gender != 'f' {
@@ -96,7 +100,64 @@ fn split(word: &str, gender: char, case: Case) -> Option<(String, bool)> {
         ('f', Instrumental) => &["om"],
         _ => return None,
     };
-    endings.iter().filter_map(|e| word.strip_suffix(e)).find_map(known)
+    if gender == 'n' && case == Base && ADVERBS.split_whitespace().any(|a| a == word) {
+        return None;
+    }
+    endings.iter().filter_map(|e| word.strip_suffix(e)).find_map(|stem| known(stem).or_else(|| by_ending(stem, true)))
+}
+
+fn is_soft(stem: &str) -> bool {
+    stem.ends_with(['ć', 'č', 'š', 'ž', 'đ', 'j'])
+}
+
+/// Prilozi koji liče na prideve srednjeg roda: „vjerojatno razdoblje…”.
+const ADVERBS: &str = " stvarno vjerojatno vjerovatno verovatno navodno trenutno konačno sigurno potpuno ponovno ponovo posebno izravno redovno redovito \
+    obično uobičajeno slično istodobno istovremeno naravno nužno zasebno normalno službeno osobno očajno stalno normalno zajedno ";
+
+/// Pridevi po završetku osnove, kojih nema u spiskovima. Osnove na koje se završavaju
+/// i glagoli („pritisni”, „padne”) nisu ovde.
+fn by_ending(stem: &str, inflected: bool) -> Option<(String, bool)> {
+    const ENDINGS: [&str; 45] = ["ln", "jn", "vn", "šn", "žn", "čn", "arn", "ern", "orn", "turn", "otn", "atn", "odn", "redn", "bn", "usn", "asn", "osn",
+        "azn", "ezn", "ozn", "zdan", "ljen", "šen", "žen", "čen", "ćen", "đen", "šten", "tven", "zden", "aren", "oren", "ovan", "isan", "iran", "azan", "ovit",
+        "ljiv", "ajuć", "ujuć", "teć", "vruć", "ahn", "ast"];
+    let long = stem.chars().count();
+    let verb = matches!(stem, "počn" | "začn" | "otpočn" | "započn" | "ubodn" | "probodn" | "pokaren" | "otvoren");
+    let comparative = long > 6 && ["nij", "tij", "vij", "čij"].iter().any(|e| stem.ends_with(e));
+    let participle = inflected && long > 5 && stem.ends_with("nut");
+    (long > 4 && !verb && ENDINGS.iter().any(|e| stem.ends_with(e)) || comparative || participle
+        || matches!(stem, "otvoren" | "tešk" | "žensk" | "mušk" | "božićn" | "vražj"))
+        .then(|| (stem.to_owned(), is_soft(stem)))
+}
+
+/// „Ogroman” → „ogromn”, „plodan” → „plodn”, „zatvoren” → „zatvoren”.
+fn short_stem(word: &str) -> Option<String> {
+    if let Some(form) = adjective(word, 'm', 'f') {
+        return form.strip_suffix('a').map(str::to_owned);
+    }
+    if matches!(word, "kapetan" | "ocean" | "okean" | "divan" | "orman" | "roman" | "šaman" | "organ" | "plan" | "ekran") {
+        return None;
+    }
+    if let Some(stem) = word.strip_suffix("an").map(|s| format!("{s}n")).filter(|s| by_ending(s, true).is_some()) {
+        return Some(stem);
+    }
+    if word.chars().count() > 5 && ["ovit", "ljiv", "ast", "čen", "šen", "žen", "ljen", "đen"].iter().any(|e| word.ends_with(e)) || word == "čitav" {
+        return Some(word.to_owned());
+    }
+    None
+}
+
+/// Opisni pridevi u muškom rodu bez „ovaj”, „moj”: „dobar izgovor”, a ne „dobri izgovor”.
+fn indefinite(stem: &str) -> Option<&'static str> {
+    // „Novi put”, „crni džemper”, „javni čas”: ovde je i dugi oblik običan.
+    if matches!(stem, "nov" | "star" | "velik" | "mal" | "cijel" | "cel" | "crn" | "bijel" | "bel" | "plav" | "crven" | "zelen" | "žut" | "siv" | "javn" | "privatn" | "poznat" | "brz" | "pun") {
+        return None;
+    }
+    SHORT.split_whitespace().filter_map(|p| p.split_once(':')).find(|(_, s)| *s == stem).map(|(m, _)| m)
+}
+
+/// Određen je pridev iza pokazne ili prisvojne zamenice.
+fn definite(stem: &str) -> bool {
+    matches!(stem, "ov" | "t" | "on" | "moj" | "tvoj" | "svoj" | "naš" | "vaš" | "njegov" | "njihov" | "njen" | "njezin" | "prv" | "drug" | "jedin")
 }
 
 fn known(stem: &str) -> Option<(String, bool)> {
@@ -165,6 +226,7 @@ fn possessive(raw: &str, latin: &str, gender: char, case: Case) -> Option<(Strin
         ('m', Case::Base) => latin,
         ('m', Case::Genitive) => latin.strip_suffix("og")?,
         ('m', Case::Dative) => latin.strip_suffix("om").or_else(|| latin.strip_suffix('u'))?,
+        ('n', Case::Base) => latin.strip_suffix('o')?,
         ('f', Case::Nominative) => latin.strip_suffix('a')?,
         ('f', Case::Accusative) => latin.strip_suffix('u')?,
         _ => return None,
@@ -227,7 +289,7 @@ fn takes_object(words: &[String], gender: char) -> bool {
         return false;
     }
     matches!(last, "rezerviši" | "naruči" | "napravi" | "dam" | "daš" | "daj" | "dajte" | "dodaj" | "dodajte" | "uzmi" | "uzmite" | "otvori" | "zatvori" | "zovi" | "nazovi" | "nazovite"
-        | "provjeri" | "proveri" | "pogledaj" | "gledaj" | "pokaži" | "pošalji" | "drži" | "donesi" | "stavi" | "kupi" | "zalij"
+        | "provjeri" | "proveri" | "pogledaj" | "naći" | "steći" | "gledaj" | "pokaži" | "pošalji" | "drži" | "donesi" | "stavi" | "kupi" | "zalij"
         | "čuvaj" | "pritisni" | "pusti" | "traži" | "ima" | "voli" | "želi" | "hoće" | "hoću" | "neće" | "neću" | "vidi" | "otvara"
         | "pravi" | "odvlači" | "odvlače" | "privlači" | "privlače" | "skreću" | "skreće" | "imaju" | "vole" | "žele" | "vide")
         || last.chars().count() > 3 && ends(last, &["am", "em", "im", "amo", "emo", "imo", "aš", "eš", "iš", "ate", "ete", "ite"])
@@ -341,6 +403,14 @@ fn reshape(noun: &Noun, out: &mut String, link_case: &mut Case) -> Option<String
             return Some(if cluster { format!("{stem}i") } else { noun.nominative.clone() });
         }
     }
+    // „Mnogo razina” → „mnogo nivoa”, „nekoliko snimaka” → „nekoliko snimaka”.
+    if noun.from == 'f' && noun.base && QUANTITY.split_whitespace().any(|q| q == before && !matches!(q, "više" | "manje")) {
+        return Some(match (noun.nominative.as_str(), noun.plural) {
+            ("snimak", _) => "snimaka".to_owned(),
+            (_, Some((plural, _))) if plural.ends_with("vi") || plural.ends_with("oi") => format!("{}a", &plural[..plural.len() - 1]),
+            (nominative, _) => format!("{}a", nominative.trim_end_matches(['o', 'e'])),
+        });
+    }
     // „Ove razine” je i množina, pa se jednina uzima samo iza predloga.
     if noun.from == 'f' && case == Case::Genitive && !lower.get(found.len()).is_some_and(|w| matches!(w.as_str(),
         "do" | "od" | "iz" | "s" | "sa" | "bez" | "zbog" | "nakon" | "poslije" | "posle" | "kod" | "oko" | "preko" | "protiv" | "uslijed" | "usled"
@@ -404,9 +474,12 @@ fn reshape(noun: &Noun, out: &mut String, link_case: &mut Case) -> Option<String
             return result;
         }
     }
+    let singular = noun.to == 'm' && from != 'm' && matches!(case, Case::Nominative | Case::Accusative | Case::Base);
+    let fixed = found.iter().any(|(stem, _)| definite(stem));
     for ((start, raw), (stem, soft)) in tail.iter().zip(&found) {
         let end = *start + out[*start..].find(char::is_whitespace)?;
-        replace(out, *start, end, raw, &join(stem, *soft, noun.to, case));
+        let short = if singular && !fixed { indefinite(stem) } else { None };
+        replace(out, *start, end, raw, &short.map_or_else(|| join(stem, *soft, noun.to, case), str::to_owned));
     }
     result
 }
@@ -662,7 +735,7 @@ fn relative_object(out: &str, mut at: usize, from: char) -> bool {
 }
 
 fn transitive(w: &str) -> bool {
-    const STEMS: [&str; 30] = ["hti", "hte", "zali", "sredi", "ugradi", "otvori", "zatvori", "kupi", "napravi", "dobi", "vidi", "naša", "uze", "nazva", "priredi", "organizova", "organizira",
+    const STEMS: [&str; 31] = ["napusti", "hti", "hte", "zali", "sredi", "ugradi", "otvori", "zatvori", "kupi", "napravi", "dobi", "vidi", "naša", "uze", "nazva", "priredi", "organizova", "organizira",
         "ima", "pogleda", "popravi", "slomi", "razbi", "izgubi", "doni", "done", "proda", "voli", "vole", "pokaza", "zatraži"];
     STEMS.iter().any(|stem| w.strip_suffix('o') == Some(stem))
 }

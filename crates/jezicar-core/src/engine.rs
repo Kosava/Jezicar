@@ -272,6 +272,7 @@ fn stays(tokens: &[Token], index: usize, key: &str) -> bool {
     let previous = index.checked_sub(2).filter(|_| tokens[index - 1].text.trim().is_empty()).map(|i| latin_lower(tokens[i].text));
     let capital = |w: &str| w.starts_with(char::is_uppercase) && w.contains(char::is_lowercase);
     match key {
+        "što" if stays_conjunction(tokens, index) => true,
         "što" => next.is_some_and(|(_, w)| {
             let long = w.chars().count() > 4;
             matches!(w.as_str(), "više" | "manje" | "bolje" | "gore" | "brže" | "bliže" | "dalje" | "duže" | "dulje" | "dublje" | "kraće" | "jače" | "tiše"
@@ -288,6 +289,40 @@ fn stays(tokens: &[Token], index: usize, key: &str) -> bool {
         "band" | "stanka" | "stanke" | "stanku" | "stanki" | "vesta" | "veste" | "vestu" | "vestom" => capital(tokens[index].text) && !sentence_start(tokens, index),
         _ => false,
     }
+}
+
+/// „Drago mi je što si tu”, „onaj što jede”, „što se mene tiče”, „što sam brže mogao”:
+/// veznik i odnosna zamenica ostaju „što” i u srpskom.
+fn stays_conjunction(tokens: &[Token], index: usize) -> bool {
+    // Reči ispred i iza, dok ih razdvaja samo razmak (i prelom reda).
+    let before = || (1..=5).map_while(|n| {
+        let gap = index.checked_sub(2 * n - 1)?;
+        (gap > 0 && tokens[gap].text.trim().is_empty()).then(|| latin_lower(tokens[gap - 1].text))
+    });
+    let after = |n: usize| (0..n).map_while(|k| {
+        tokens.get(index + 2 * k + 1).filter(|gap| gap.text.trim().is_empty())?;
+        tokens.get(index + 2 * k + 2).map(|t| latin_lower(t.text))
+    }).last().filter(|_| tokens.len() > index + 2 * n);
+    const HEADS: &str = " onaj oni onih onima one onim onime svim svima nečem nečemu nečeg nečega svemu svega mnogi ";
+    const FILLERS: &str = " me te ga nas vas ih se je si sam smo ste su mi ti nam vam mu joj im bio bila bilo to jako tako vrlo baš njena njegova imamo ";
+    const REASONS: [&str; 34] = ["lijepo", "lepo", "žalosno", "strašno", "zastrašujuće", "plemenito", "nevjerojatno", "neverovatno", "zanimljivo", "čudno",
+        "drago", "žao", "super", "loše", "dobro", "šteta", "sreća", "sreće", "sreću", "hvala", "problem", "činjenica", "smeta", "čudo",
+        "oprosti", "oprostite", "oprostio", "oprostila", "oprostili", "proklet", "sramota", "krivo", "boli", "boljelo"];
+    const STEMS: [&str; 22] = ["sretan", "sretn", "srećan", "srećn", "zadovolj", "zahval", "ponos", "uvrijeđ", "uvređ", "požali", "žali", "raduje", "veselim", "veselit",
+        "sramim", "začudi", "čudi", "cijenim", "cenim", "pogriješi", "zaprepašt", "razočara"];
+    let first = before().next();
+    if first.as_deref().is_some_and(|w| HEADS.split_whitespace().any(|h| h == w) || w.starts_with("naj") && w.ends_with('e') && w.chars().count() > 5) {
+        return true;
+    }
+    if before().find(|w| !FILLERS.split_whitespace().any(|f| f == w))
+        .is_some_and(|w| REASONS.contains(&w.as_str()) || STEMS.iter().any(|s| w.starts_with(s)))
+    {
+        return true;
+    }
+    let comparative = |w: &str| matches!(w, "brže" | "bolje" | "više" | "prije" | "pre" | "duže" | "dalje" | "jače" | "manje") || w.chars().count() > 5 && w.ends_with("niji");
+    after(1).is_some_and(|w| w.chars().count() > 5 && w.ends_with("niji"))
+        || after(1).is_some_and(|w| matches!(w.as_str(), "sam" | "si" | "smo" | "ste" | "se")) && after(2).is_some_and(|w| comparative(&w) && w != "više")
+        || after(1).as_deref() == Some("se") && after(2).as_deref() != Some("to") && (after(3).as_deref() == Some("tiče") || after(4).as_deref() == Some("tiče"))
 }
 
 pub(crate) fn latin_lower(word: &str) -> String {
@@ -497,6 +532,12 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
         // Zamena drugog roda: „taj gumb” → „to dugme”, „daj ubrus” → „daj salvetu”.
         let (agreed, link) = if db.id == "leksika" && matches!(dir, Direction::LeftToRight) { agreement::agree(key, target, out) } else { (None, None) };
         let mut new = match_case(&source, agreed.as_deref().unwrap_or(target));
+        // „Protiv Imperija”: veliko slovo ostaje i na sledećim rečima izraza.
+        if n > 0 && !cyrillic && new.split(' ').count() == n + 1 {
+            new = new.split(' ').zip(source.split_whitespace()).map(|(word, old)| {
+                if old.starts_with(char::is_uppercase) && word.starts_with(char::is_lowercase) { match_case(old, word) } else { word.to_owned() }
+            }).collect::<Vec<_>>().join(" ");
+        }
         if cyrillic {
             new = new
                 .split(' ')

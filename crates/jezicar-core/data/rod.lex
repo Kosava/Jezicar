@@ -154,3 +154,6 @@ fn | ispričnica | ispričnic | opravdanje | opravdanje
 fn | naobrazba | naobrazb | obrazovanje | obrazovanje
 if | kupelj | kupelj | kupka | kupku
 mf | vjeronauk | vjeronauk | veronauka | veronauku
+mf | imperij | imperij | imperija | imperiju
+nf | poljodjelstvo | poljodjelstv | poljoprivreda | poljoprivredu
+nf | ugibalište | ugibališt | okretnica | okretnicu

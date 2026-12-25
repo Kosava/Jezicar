@@ -924,3 +924,45 @@ fn second_benchmark() {
         assert_eq!(run(input, &steps), expected);
     }
 }
+
+#[test]
+fn adjectives_agree_with_replaced_nouns() {
+    for (input, expected) in [
+        ("Imaš dobru izliku. To je dobra izlika.", "Imaš dobar izgovor. To je dobar izgovor."),
+        ("Tvoja dobra izlika. Želim puno izvješće.", "Tvoj dobri izgovor. Želim puni izveštaj."),
+        ("Imao je lijep sprovod.", "Imao je lepu sahranu."),
+        ("Pritisnite narančasti gumb.", "Pritisnite narandžasto dugme."),
+        ("Prođem kroz teško razdoblje.", "Prođem kroz težak period."),
+        ("Prodajem žensko rublje. Božićni otok.", "Prodajem ženski veš. Božićno ostrvo."),
+        ("Već je napustio ured.", "Već je napustio kancelariju."),
+        // Prilog ispred imenice nije pridev; iza količine stoji genitiv množine.
+        ("Vjerojatno razdoblje mira. Mnogo razina.", "Verovatno period mira. Mnogo nivoa."),
+        ("Čitav tjedan. Novi put.", "Čitavu nedelju. Novi put."),
+    ] {
+        assert_eq!(run(input, &["hr_sr", "ije_eka"]), expected);
+    }
+    // Pridev i imenica u dva reda istog titla.
+    let cue = |t: &str| format!("1\n00:00:01,000 --> 00:00:02,000\n{t}\n");
+    let out = srt(&cue("Nova Gvineja je ogroman\notok i raj."), &["hr_sr", "ije_eka"]);
+    assert!(out.contains("je ogromno\nostrvo i raj."), "{out}");
+}
+
+#[test]
+fn third_benchmark() {
+    for (input, expected) in [
+        // Veznik i odnosna zamenica „što” ostaju, upitno „što” postaje „šta”.
+        ("Drago mi je što si tu. Žalosno je što ga nije ubio.", "Drago mi je što si tu. Žalosno je što ga nije ubio."),
+        ("Onaj što jede. Trčao sam što sam brže mogao.", "Onaj što jede. Trčao sam što sam brže mogao."),
+        ("Što se mene tiče, idemo.", "Što se mene tiče, idemo."),
+        ("Reci mi što si vidio. Nije me briga što kaže.", "Reci mi šta si video. Nije me briga šta kaže."),
+        ("Susrest ćemo se sutra. Odrast ćeš.", "Susrešćemo se sutra. Odrašćeš."),
+        ("Želim se ispričati. Moram ti ispričati priču.", "Želim se izviniti. Moram ti ispričati priču."),
+        ("Temelji se moraju srušiti. Na tome se temelji sve.", "Temelji se moraju srušiti. Na tome se zasniva sve."),
+        ("Imperij je preuzeo grad. Bojna postaja.", "Imperija je preuzela grad. Borbena stanica."),
+        ("Bježe od Imperija. Osloboditi Imperija.", "Beže od Imperija. Osloboditi Imperije."),
+        ("Imaju ograničene ovlasti. Mnogo organskih tvari.", "Imaju ograničena ovlašćenja. Mnogo organskih supstanci."),
+        ("Koordinate su unijete. Zovite zaštitare.", "Koordinate su unete. Zovite čuvare."),
+    ] {
+        assert_eq!(run(input, &["hr_sr", "ije_eka"]), expected);
+    }
+}
