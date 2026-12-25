@@ -2,6 +2,7 @@
 //!
 //! Ulaz u biblioteku je [`Engine`]: drži rečnike i izvršava niz transformacija.
 
+mod agreement;
 pub mod analysis;
 pub mod archive;
 pub mod batch;

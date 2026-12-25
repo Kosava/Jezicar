@@ -1552,8 +1552,6 @@ adj0 usredotočen usredsređen
 > = spilji | pećini
 > = spilju | pećinu
 > = širok teritorij | široku teritoriju
-> = svoj teritorij | svoju teritoriju
-> = njihov teritorij | njihovu teritoriju
 > = zauzeti teritorij | zauzeti teritoriju
 > = teritorijem | teritorijom
 > = unutarnje | unutrašnje
@@ -1659,7 +1657,6 @@ adj0 usredotočen usredsređen
 > = sledeći tjedan | sledeće nedelje
 > = imala sam težak tjedan | imala sam tešku nedelju
 > = imao sam težak tjedan | imao sam tešku nedelju
-> = težak tjedan | teška nedelja
 > = završavam tjedan | završavam nedelju
 > = puta na tjedan | puta nedeljno
 > = uvet za | uslov za
@@ -2421,6 +2418,7 @@ adj0 usredotočen usredsređen
 > = cijelog tjedna | cele nedelje
 > = celog tjedna | cele nedelje
 > = tulum | žurka
+> = tulumi | žurke
 > = dobar tulum | dobra žurka
 > = na svoj tulum | na svoju žurku
 > = na tulum | na žurku
@@ -2726,7 +2724,6 @@ f općin opštin
 > f dvojb nedoumic
 > f hrenovk viršl
 > f oporb opozicij
-> f staj štal
 > f staklenk tegl
 > f vezic pertl
 > f drvarnic drvar
@@ -3747,7 +3744,7 @@ f općin opštin
 = imaju putovnicu | imaju pasoš
 = nemam putovnicu | nemam pasoš
 = nemaš putovnicu | nemaš pasoš
-= u zračnu luku | u aerodrom
+> = u zračnu luku | na aerodrom
 = na zračnu luku | na aerodrom
 = za zračnu luku | za aerodrom
 = kroz zračnu luku | kroz aerodrom
@@ -4276,9 +4273,6 @@ f općin opštin
 > = otkupninama | otkupima
 > = bojna | bataljon
 > = bojnu | bataljon
-> = bojne | bataljona
-> = bojni | bataljonu
-> = bojnom | bataljonom
 > = bojnama | bataljonima
 > = deva | kamila
 > = devu | kamilu
@@ -5623,7 +5617,6 @@ f općin opštin
 > = do postaje | do stanice
 > = kod postaje | kod stanice
 > = ispred postaje | ispred stanice
-> = u zavoju | u krivini
 > = iza zavoja | iza krivine
 > = oštar zavoj | oštra krivina
 > = oštri zavoj | oštra krivina
@@ -5631,7 +5624,6 @@ f općin opštin
 > = na zavoju | na krivini
 > = prije zavoja | prije krivine
 > = u zavoj | u krivinu
-> = zavojima | krivinama
 > = tekući dušik | tečni azot
 > = tekućeg dušika | tečnog azota
 > = tekućim dušikom | tečnim azotom
@@ -5858,3 +5850,1052 @@ f općin opštin
 > va sanjk sank
 > vi izum izmisl
 > telj brani brani
+
+# Reči koje su falile u titlovima (Modern Family, 6. sezona).
+> f puric ćurk
+> adj pureć ćureć
+> = purici | ćurci
+> = purica | ćurka
+> = gradu purica | gradu ćurki
+> = stolac | stolica
+> = stolca | stolice
+> = stolcu | stolici
+> = stolcem | stolicom
+> = stolci | stolice
+> = stolce | stolice
+> = stolaca | stolica
+> = stolcima | stolicama
+> = kuhanja | kuvanja
+> = kuhanju | kuvanju
+> = kuhanjem | kuvanjem
+> adj kuharsk kuvarsk
+> = mobitela | mobilnog
+> = mobiteli | mobilni
+> = mobitele | mobilne
+> = mobitelima | mobilnim telefonima
+> = rabi | koristi
+> = rabe | koriste
+> = rabe se | koriste se
+> = rabite | koristite
+> = rezervira | rezerviše
+> = rezervirati | rezervisati
+> = rezerviram | rezervišem
+> = rezerviraš | rezervišeš
+> = rezerviramo | rezervišemo
+> = rezervirate | rezervišete
+> = rezerviraju | rezervišu
+> adj0 rezerviran rezervisan
+> = inzistira | insistira
+> = inspirirati | inspirisati
+> = inspirira | inspiriše
+> = inspirirao | inspirisao
+> = inspirirala | inspirisala
+> = inspirirali | inspirisali
+> adj0 inspiriran inspirisan
+> = kategorizirati | kategorisati
+> = kategorizira | kategoriše
+> = eksperimentirati | eksperimentisati
+> = eksperimentiram | eksperimentišem
+> = eksperimentira | eksperimentiše
+> = eksperimentiramo | eksperimentišemo
+> = eksperimentiraju | eksperimentišu
+> = eksperimentirao | eksperimentisao
+> = diskvalificirati | diskvalifikovati
+> = diskvalificirao | diskvalifikovao
+> = diskvalificirali | diskvalifikovali
+> adj0 diskvalificiran diskvalifikovan
+> = deportirati | deportovati
+> = deportiraju | deportuju
+> = deportirali | deportovali
+> adj0 deportiran deportovan
+> adj0 civiliziran civilizovan
+> = modificirati | modifikovati
+> = modificirao | modifikovao
+> = modificirala | modifikovala
+> adj0 modificiran modifikovan
+> adj0 traumatiziran traumatizovan
+> adj0 istraumatiziran istraumatizovan
+> adj0 koordiniran koordinisan
+> adj0 nekoordiniran nekoordinisan
+> = promoviranje | promovisanje
+> = promoviranja | promovisanja
+> = promovirati | promovisati
+> = promovira | promoviše
+> = preformulirati | preformulisati
+> = preformulirat ću | preformulisaću
+> adj0 hakiran hakovan
+> = isprintaj | odštampaj
+> = isprintati | odštampati
+> = isprintao | odštampao
+> = isprintala | odštampala
+> = kihnuti | kinuti
+> = kihnem | kinem
+> = kihneš | kineš
+> = kihne | kine
+> = kihnuo | kinuo
+> = kihnula | kinula
+> = kihati | kijati
+> = kihanje | kijanje
+> = kihanja | kijanja
+> = kiham | kijam
+> = puhanje | duvanje
+> = puhanja | duvanja
+> = puhati | duvati
+> = puše vjetar | duva vetar
+> = zapuhala | zadihala
+> = odgajati | vaspitavati
+> = odgajam | vaspitavam
+> = odgajaš | vaspitavaš
+> = odgaja | vaspitava
+> = odgajaju | vaspitavaju
+> = odgajao | vaspitavao
+> = odgajala | vaspitavala
+> = odgajali | vaspitavali
+> = odgajanje | vaspitavanje
+> = odgajanja | vaspitavanja
+> = odgajanju | vaspitavanju
+> = odgajanjem | vaspitavanjem
+> = poduzeti | preduzeti
+> = poduzeo | preduzeo
+> = poduzela | preduzela
+> = poduzeli | preduzeli
+> = poduzmemo | preduzmemo
+> = poduzme | preduzme
+> = poticati | podsticati
+> = poticao | podsticao
+> = poticala | podsticala
+> = poticali | podsticali
+> = potičem | podstičem
+> = potiču | podstiču
+> adj poticajn podsticajn
+> = samoobrana | samoodbrana
+> = samoobrane | samoodbrane
+> = samoobrani | samoodbrani
+> = samoobranu | samoodbranu
+> f samoubojic samoubic
+> = zločest | nevaljao
+> = unatrag | unazad
+> = kupnja | kupovina
+> = kupnje | kupovine
+> = kupnji | kupovini
+> = kupnju | kupovinu
+> = kupnjom | kupovinom
+> adj športsk sportsk
+> f lubanj lobanj
+> = umirovio se | penzionisao se
+> = umirovila se | penzionisala se
+> = se umirovio | se penzionisao
+> = se umirovila | se penzionisala
+> = umiroviti se | penzionisati se
+> = skrbim | brinem
+> = skrbiš | brineš
+> = skrbi se | brine se
+> = se skrbi | se brine
+> = skrbiš za | brineš za
+> = skrbi za | brine za
+> = dječje skrbi | brige o deci
+> adj presretn presrećn
+> = presretan | presrećan
+> adj narančast narandžast
+> = narančast | narandžast
+> = zapreka | prepreka
+> = zapreke | prepreke
+> = zapreku | prepreku
+> = prisega | zakletva
+> = prisege | zakletve
+> = prisezi | zakletvi
+> = prisegu | zakletvu
+> = prisegom | zakletvom
+> = pothodnik | podzemni prolaz
+> = pothodnika | podzemnog prolaza
+> = pothodniku | podzemnom prolazu
+> = pothodnikom | podzemnim prolazom
+> adj mikrovaln mikrotalasn
+> f kemikalij hemikalij
+> = posjet | poseta
+> = u posjet | u posetu
+> = u posjetu | u poseti
+> = posjetom | posetom
+> = fešta | žurka
+> = fešte | žurke
+> = fešti | žurci
+> = feštu | žurku
+> = tulumu | žurci
+> = tuluma | žurke
+> = maturantica | maturantkinja
+> = maturanticu | maturantkinju
+> = maturanticom | maturantkinjom
+> = štreberica | štreberka
+> = lončarstvo | grnčarstvo
+> = lončarstvom | grnčarstvom
+> = proturječiti | protivrečiti
+> adj zaručničk vereničk
+> adj prapovijesn praistorijsk
+> = pucačina | pucnjava
+> = pucačine | pucnjave
+> = pucačinu | pucnjavu
+> = tisućiti | hiljaditi
+> = suosjećajan | saosećajan
+> adj suosjećajn saosećajn
+> = trampolin | trambolina
+> = na trampolinu | na trambolini
+> = u bijeloj kuti | u belom mantilu
+> = bijelu kutu | beli mantil
+> = bijela kuta | beli mantil
+> = imam kutu | imam mantil
+> = rezerviraj | rezerviši
+> = rezervirajte | rezervišite
+> = za zapešća | za ručne zglobove
+> = drugi tjedan | druge nedelje
+> = usporedno | uporedo
+> = na snimci | na snimku
+> = dodatni zgoditak | dodatni gol
+> = komentirati | komentarisati
+> = komentiram | komentarišem
+> = komentiraš | komentarišeš
+> = komentira | komentariše
+> = komentiramo | komentarišemo
+> = komentirate | komentarišete
+> = komentiraju | komentarišu
+> = komentirao | komentarisao
+> = komentirala | komentarisala
+> = komentirali | komentarisali
+> = inzistiraš | insistiraš
+> = inzistiramo | insistiramo
+> = inzistirate | insistirate
+> = inzistiraju | insistiraju
+> = inzistirao | insistirao
+> = inzistirala | insistirala
+> = inzistirali | insistirali
+> = lončarstva | grnčarstva
+> = lončarstvu | grnčarstvu
+> = našem dnevnom boravku | našoj dnevnoj sobi
+> = mom dnevnom boravku | mojoj dnevnoj sobi
+> = svom dnevnom boravku | svojoj dnevnoj sobi
+> = tvom dnevnom boravku | tvojoj dnevnoj sobi
+> = vašem dnevnom boravku | vašoj dnevnoj sobi
+> = njihovom dnevnom boravku | njihovoj dnevnoj sobi
+> = ovom dnevnom boravku | ovoj dnevnoj sobi
+> = tom dnevnom boravku | toj dnevnoj sobi
+> = njegovom dnevnom boravku | njegovoj dnevnoj sobi
+
+# Reči koje su falile u titlovima (Modern Family, 10. sezona).
+> = u oštrom zavoju | u oštroj krivini
+> = težak tjedan | teška nedelja
+> = imao je težak tjedan | imao je tešku nedelju
+> = imala je težak tjedan | imala je tešku nedelju
+> = moja iskrena sućut | moje iskreno saučešće
+> = od rajčica | od paradajza
+> = plastičnih purica | plastičnih ćurki
+> = električnih deka | električne ćebadi
+> = blagovaona | trpezarija
+> = blagovaone | trpezarije
+> = blagovaoni | trpezariji
+> = blagovaonu | trpezariju
+> = kupaona | kupatilo
+> = kupaone | kupatila
+> = kupaoni | kupatilu
+> = kupaonu | kupatilo
+> = hrvač | rvač
+> = hrvačica | rvačica
+> = hrvačicu | rvačicu
+> = hrđati | rđati
+> = hrđa | rđa
+> = kosilica | kosačica
+> = kosilice | kosačice
+> = kosilici | kosačici
+> = kosilicu | kosačicu
+> = kosilicom | kosačicom
+> = kriterij | kriterijum
+> = kriterija | kriterijuma
+> = kriteriju | kriterijumu
+> = kriterijem | kriterijumom
+> = kriteriji | kriterijumi
+> = kriterije | kriterijume
+> = kriterijima | kriterijumima
+> = štampani medij | štampani mediji
+> f predodžb predstav
+> m pothvat poduhvat
+> = pustolov | avanturista
+> = pustolova | avanturiste
+> = pustolovi | avanturisti
+> f pustolovin avantur
+> adj pustolovn avanturističk
+> = razdoblje | period
+> = razdoblja | perioda
+> = razdoblju | periodu
+> = razdobljem | periodom
+> = razdobljima | periodima
+> = teritorij | teritorija
+> = teritorija | teritorije
+> = teritoriju | teritoriji
+> f scijentologij sajentologij
+> f shem šem
+> = pripravak | preparat
+> = pripravka | preparata
+> = prehrana | ishrana
+> = prehrane | ishrane
+> = prehrani | ishrani
+> = prehranu | ishranu
+> = prehranom | ishranom
+> = iz zaklade | iz fondacije
+> = mjed | mesing
+> = mjedi | mesinga
+> = brušenog mjeda | brušenog mesinga
+> = okovratnik | kragna
+> = okovratnika | kragne
+> = okovratniku | kragni
+> = snjegović | Sneško Belić
+> = snjegovića | Sneška Belića
+> = mjesečnica | menstruacija
+> = mjesečnice | menstruacije
+> = mjesečnici | menstruaciji
+> = mjesečnicu | menstruaciju
+> = mjesečnicom | menstruacijom
+> = užitak | uživanje
+> = užitka | uživanja
+> = užitku | uživanju
+> = užitkom | uživanjem
+> = globalno zatopljenje | globalno zagrevanje
+> = globalnog zatopljenja | globalnog zagrevanja
+> = zatopljenje | zagrevanje
+> = tužiteljstva | tužilaštva
+> = tužiteljstvu | tužilaštvu
+> = tužiteljstvom | tužilaštvom
+> = osobnosti | ličnosti
+> = točnosti | tačnosti
+> = znanošću | naukom
+> = ovisnici | zavisnici
+> = tulumom | žurkom
+> = tisućitom | hiljaditom
+> = utrka | trka
+> = utrke | trke
+> = utrci | trci
+> = utrku | trku
+> = utrkom | trkom
+> = utrkama | trkama
+> = češer | šišarka
+> = češera | šišarke
+> = češerom | šišarkom
+> = podigne češer | podigne šišarku
+> = zanijekati | poreći
+> = izričaj | izraz
+> = izričaja | izraza
+> adj emocijsk emotivn
+> adj tradicijsk tradicionaln
+> = općeniti | uopšteni
+> = općenita | uopštena
+> adj sramežljiv stidljiv
+> = sramežljiv | stidljiv
+> adj bešćutn bezosećajn
+> = bešćutan | bezosećajan
+> = izniman | izuzetan
+> adj suh suv
+> adj mirovinsk penzion
+> adj0 privilegiran privilegovan
+> adj0 marginaliziran marginalizovan
+> adj0 izoliran izolovan
+> adj0 automatiziran automatizovan
+> adj0 klimatiziran klimatizovan
+> adj0 kvalificiran kvalifikovan
+> adj0 zagarantiran zagarantovan
+> adj0 garantiran garantovan
+> adj najkompliciranij najkomplikovanij
+> = najsretnijeg | najsrećnijeg
+> = najsretnijem | najsrećnijem
+> = ispričavati | izvinjavati
+> = ispričavaj | izvinjavaj
+> = ispričavajte | izvinjavajte
+> = ispričava | izvinjava
+> = ispričavaš | izvinjavaš
+> = hakirati | hakovati
+> = hakirao | hakovao
+> = hakirala | hakovala
+> = hakirali | hakovali
+> = hakirale | hakovale
+> = educirati | edukovati
+> = educira | edukuje
+> = educiramo | edukujemo
+> = inspiriralo | inspirisalo
+> = inspiriranje | inspirisanje
+> = inspiriranja | inspirisanja
+> = izmanipulirati | izmanipulisati
+> = izmanipulira | izmanipuliše
+> = izmanipulirao | izmanipulisao
+> = terorizirati | terorisati
+> = teroriziram | terorišem
+> = terorizira | teroriše
+> = teroriziraju | terorišu
+> = regrutirati | regrutovati
+> = regrutiraju | regrutuju
+> = regrutira | regrutuje
+> = vizualizirati | vizuelizovati
+> = vizualizira | vizuelizuje
+> = vizualizacija | vizuelizacija
+> = iskorištavaju | iskorišćavaju
+> = iskorištavati | iskorišćavati
+> = iskorištavam | iskorišćavam
+> = iskorištavaš | iskorišćavaš
+> = iskorištava | iskorišćava
+> = napuhavanje | naduvavanje
+> = napuhne | naduva
+> = napuhnuo | naduvao
+> = napuhnula | naduvala
+> = otpuhati | oduvati
+> = puhač lišća | duvač lišća
+> = nepoštivanje | nepoštovanje
+> = nepoštivanja | nepoštovanja
+> = nepoštivanjem | nepoštovanjem
+> adj obramben odbramben
+> = pakiranje | pakovanje
+> = pakiranja | pakovanja
+> = pakiranju | pakovanju
+> = pakiranjem | pakovanjem
+> = parkirališta | parkinga
+> adj pasj pseć
+> = pasji | pseći
+> = popločiti | popločati
+> = poduzmi | preduzmi
+> = poduzmite | preduzmite
+> = printanje | štampanje
+> = printanja | štampanja
+> = printati | štampati
+> = prosvjedima | protestima
+> = prouzročiti | prouzrokovati
+> = prouzročio | prouzrokovao
+> = prouzročuje | prouzrokuje
+> = prouzročuju | prouzrokuju
+> adj0 prouzročen prouzrokovan
+> = protuotrov | protivotrov
+> = protuotrova | protivotrova
+> adj protupožarn protivpožarn
+> = pesimist | pesimista
+> = optimist | optimista
+> = optometrist | optometrista
+> = rukovoditelji | rukovodioci
+> = ugljikohidrati | ugljeni hidrati
+> = ugljikohidrata | ugljenih hidrata
+> = ugljični dioksid | ugljen-dioksid
+> = četverostruki | četvorostruki
+> = četverostruko | četvorostruko
+> = željezničke postaje | železničke stanice
+> = željeznička postaja | železnička stanica
+> = željezara | gvožđara
+> = željezare | gvožđare
+> = željezari | gvožđari
+> = željezaru | gvožđaru
+> = vrtne stolice | baštenske stolice
+> = križaljci | ukrštenim rečima
+> adj koraljn koraln
+
+> = golfaš | golfer
+> = golfaša | golfera
+> = golfašu | golferu
+> = golfašem | golferom
+> = golfaši | golferi
+> = golfaše | golfere
+> = golfašima | golferima
+> = sportaš | sportista
+> = sportaša | sportiste
+> = sportašu | sportisti
+> = sportašem | sportistom
+> = sportaši | sportisti
+> = sportaše | sportiste
+> = sportašima | sportistima
+> = sportašica | sportistkinja
+> = sportašice | sportistkinje
+> = sportašicu | sportistkinju
+> = drugih sportaša | drugih sportista
+> = kolibrić | kolibri
+> = kolibrića | kolibrija
+> = kolibriću | kolibriju
+> = kolibrićem | kolibrijem
+> = kolibrići | kolibriji
+> = plahta | čaršav
+> = plahte | čaršava
+> = plahti | čaršavu
+> = plahtu | čaršav
+> = plahtom | čaršavom
+> = plahtama | čaršavima
+> = pisaći stroj | pisaća mašina
+> = na pisaći stroj | na pisaću mašinu
+> = pisaćeg stroja | pisaće mašine
+> = pisaćem stroju | pisaćoj mašini
+> = pisaćim strojem | pisaćom mašinom
+
+# Reči i popravke iz filmskih titlova.
+> = u zračnoj luci | na aerodromu
+> = iz zračne luke | sa aerodroma
+> = iz staje | iz štale
+> = u staji | u štali
+> = u staju | u štalu
+> = staja | štala
+> = stajom | štalom
+> = stajama | štalama
+> = do staje | do štale
+> = kod staje | kod štale
+> = ispred staje | ispred štale
+> = vrata staje | vrata štale
+> = u bojni | u bataljonu
+> = iz bojne | iz bataljona
+> = kina su zvučno izolirana | bioskopi su zvučno izolovani
+> = u kina | u bioskope
+> = naša kina | naši bioskopi
+> = svih zaposlenika | svih zaposlenih
+> = nekoliko zaposlenika | nekoliko zaposlenih
+> = mnogo zaposlenika | mnogo zaposlenih
+> = broj zaposlenika | broj zaposlenih
+> = prve bojne | prvog bataljona
+> = prvoj bojni | prvom bataljonu
+> = druge bojne | drugog bataljona
+> = drugoj bojni | drugom bataljonu
+> = treće bojne | trećeg bataljona
+> = trećoj bojni | trećem bataljonu
+> = četvrte bojne | četvrtog bataljona
+> = četvrtoj bojni | četvrtom bataljonu
+> = pete bojne | petog bataljona
+> = petoj bojni | petom bataljonu
+> = ove bojne | ovog bataljona
+> = ovoj bojni | ovom bataljonu
+> = te bojne | tog bataljona
+> = toj bojni | tom bataljonu
+> = naše bojne | našeg bataljona
+> = našoj bojni | našem bataljonu
+> = cijele bojne | cijelog bataljona
+> = cijeloj bojni | cijelom bataljonu
+> = arhitekt | arhitekta
+> = arhitektom | arhitektom
+> = birokracija | birokratija
+> = birokracije | birokratije
+> = birokraciji | birokratiji
+> = birokraciju | birokratiju
+> = birokracijom | birokratijom
+> = birokracijama | birokratijama
+> = diplomacija | diplomatija
+> = diplomacije | diplomatije
+> = diplomaciji | diplomatiji
+> = diplomaciju | diplomatiju
+> = diplomacijom | diplomatijom
+> = diplomacijama | diplomatijama
+> = guvernerica | guvernerka
+> = guvernerice | guvernerke
+> = guvernericu | guvernerku
+> = guvernericom | guvernerkom
+> = guvernerici | guvernerki
+> = draguljarnica | zlatara
+> = draguljarnice | zlatare
+> = draguljarnici | zlatari
+> = draguljarnicu | zlataru
+> = draguljarnicom | zlatarom
+> = draguljarnicama | zlatarama
+> = izvanzemaljac | vanzemaljac
+> = izvanzemaljca | vanzemaljca
+> = izvanzemaljcu | vanzemaljcu
+> = izvanzemaljcem | vanzemaljcem
+> = izvanzemaljci | vanzemaljci
+> = izvanzemaljce | vanzemaljce
+> = izvanzemaljcima | vanzemaljcima
+> adj izvanzemaljsk vanzemaljsk
+> adj komunikacijsk komunikacion
+> adj navigacijsk navigacion
+> adj gravitacijsk gravitacion
+> adj ventilacijsk ventilacion
+> adj okupacijsk okupacion
+> adj organizacijsk organizacion
+> adj informacijsk informacion
+> adj investicijsk investicion
+> adj akcijsk akcion
+> adj konstrukcijsk konstrukcion
+> adj operacijsk operacion
+> adj edukacijsk edukativn
+> adj nadnaravn natprirodn
+> adj obvezn obavezn
+> adj osjetiln čuln
+> adj papirnat papirn
+> adj protuzakonit protivzakonit
+> adj slastičarsk poslastičarsk
+> adj opsežn obimn
+> = opsežan | obiman
+> = obvezan | obavezan
+> = nadnaravan | natprirodan
+> adj0 deformiran deformisan
+> adj0 improviziran improvizovan
+> adj0 kontroliran kontrolisan
+> adj0 korupiran korumpiran
+> adj0 zainteresiran zainteresovan
+> adj0 promatran posmatran
+> adj0 produljen produžen
+> adj0 neutraliziran neutralisan
+> adj0 metaboliziran metabolisan
+> adj0 zabrtvljen zaptiven
+> adj0 raspakiran raspakovan
+> = detektirati | detektovati
+> = detektiram | detektujem
+> = detektiraš | detektuješ
+> = detektira | detektuje
+> = detektiramo | detektujemo
+> = detektirate | detektujete
+> = detektiraju | detektuju
+> = detektirao | detektovao
+> = detektirala | detektovala
+> = detektiralo | detektovalo
+> = detektirali | detektovali
+> = detektirale | detektovale
+> = detektiraj | detektuj
+> = diskutirati | diskutovati
+> = diskutiram | diskutujem
+> = diskutiraš | diskutuješ
+> = diskutira | diskutuje
+> = diskutiramo | diskutujemo
+> = diskutirate | diskutujete
+> = diskutiraju | diskutuju
+> = diskutirao | diskutovao
+> = diskutirala | diskutovala
+> = diskutiralo | diskutovalo
+> = diskutirali | diskutovali
+> = diskutirale | diskutovale
+> = diskutiraj | diskutuj
+> = prodiskutirati | prodiskutovati
+> = prodiskutiram | prodiskutujem
+> = prodiskutiraš | prodiskutuješ
+> = prodiskutira | prodiskutuje
+> = prodiskutiramo | prodiskutujemo
+> = prodiskutirate | prodiskutujete
+> = prodiskutiraju | prodiskutuju
+> = prodiskutirao | prodiskutovao
+> = prodiskutirala | prodiskutovala
+> = prodiskutiralo | prodiskutovalo
+> = prodiskutirali | prodiskutovali
+> = prodiskutirale | prodiskutovale
+> = prodiskutiraj | prodiskutuj
+> = favorizirati | favorizovati
+> = favoriziram | favorizujem
+> = favoriziraš | favorizuješ
+> = favorizira | favorizuje
+> = favoriziramo | favorizujemo
+> = favorizirate | favorizujete
+> = favoriziraju | favorizuju
+> = favorizirao | favorizovao
+> = favorizirala | favorizovala
+> = favoriziralo | favorizovalo
+> = favorizirali | favorizovali
+> = favorizirale | favorizovale
+> = favoriziraj | favorizuj
+> = idealizirati | idealizovati
+> = idealiziram | idealizujem
+> = idealiziraš | idealizuješ
+> = idealizira | idealizuje
+> = idealiziramo | idealizujemo
+> = idealizirate | idealizujete
+> = idealiziraju | idealizuju
+> = idealizirao | idealizovao
+> = idealizirala | idealizovala
+> = idealiziralo | idealizovalo
+> = idealizirali | idealizovali
+> = idealizirale | idealizovale
+> = idealiziraj | idealizuj
+> = improvizirati | improvizovati
+> = improviziram | improvizujem
+> = improviziraš | improvizuješ
+> = improvizira | improvizuje
+> = improviziramo | improvizujemo
+> = improvizirate | improvizujete
+> = improviziraju | improvizuju
+> = improvizirao | improvizovao
+> = improvizirala | improvizovala
+> = improviziralo | improvizovalo
+> = improvizirali | improvizovali
+> = improvizirale | improvizovale
+> = improviziraj | improvizuj
+> = izolirati | izolovati
+> = izoliram | izolujem
+> = izoliraš | izoluješ
+> = izolira | izoluje
+> = izoliramo | izolujemo
+> = izolirate | izolujete
+> = izoliraju | izoluju
+> = izolirao | izolovao
+> = izolirala | izolovala
+> = izoliralo | izolovalo
+> = izolirali | izolovali
+> = izolirale | izolovale
+> = izoliraj | izoluj
+> = konvertirati | konvertovati
+> = konvertiram | konvertujem
+> = konvertiraš | konvertuješ
+> = konvertira | konvertuje
+> = konvertiramo | konvertujemo
+> = konvertirate | konvertujete
+> = konvertiraju | konvertuju
+> = konvertirao | konvertovao
+> = konvertirala | konvertovala
+> = konvertiralo | konvertovalo
+> = konvertirali | konvertovali
+> = konvertirale | konvertovale
+> = konvertiraj | konvertuj
+> = prezentirati | prezentovati
+> = prezentiram | prezentujem
+> = prezentiraš | prezentuješ
+> = prezentira | prezentuje
+> = prezentiramo | prezentujemo
+> = prezentirate | prezentujete
+> = prezentiraju | prezentuju
+> = prezentirao | prezentovao
+> = prezentirala | prezentovala
+> = prezentiralo | prezentovalo
+> = prezentirali | prezentovali
+> = prezentirale | prezentovale
+> = prezentiraj | prezentuj
+> = resetirati | resetovati
+> = resetiram | resetujem
+> = resetiraš | resetuješ
+> = resetira | resetuje
+> = resetiramo | resetujemo
+> = resetirate | resetujete
+> = resetiraju | resetuju
+> = resetirao | resetovao
+> = resetirala | resetovala
+> = resetiralo | resetovalo
+> = resetirali | resetovali
+> = resetirale | resetovale
+> = resetiraj | resetuj
+> = respektirati | respektovati
+> = respektiram | respektujem
+> = respektiraš | respektuješ
+> = respektira | respektuje
+> = respektiramo | respektujemo
+> = respektirate | respektujete
+> = respektiraju | respektuju
+> = respektirao | respektovao
+> = respektirala | respektovala
+> = respektiralo | respektovalo
+> = respektirali | respektovali
+> = respektirale | respektovale
+> = respektiraj | respektuj
+> = stabilizirati | stabilizovati
+> = stabiliziram | stabilizujem
+> = stabiliziraš | stabilizuješ
+> = stabilizira | stabilizuje
+> = stabiliziramo | stabilizujemo
+> = stabilizirate | stabilizujete
+> = stabiliziraju | stabilizuju
+> = stabilizirao | stabilizovao
+> = stabilizirala | stabilizovala
+> = stabiliziralo | stabilizovalo
+> = stabilizirali | stabilizovali
+> = stabilizirale | stabilizovale
+> = stabiliziraj | stabilizuj
+> = destabilizirati | destabilizovati
+> = destabiliziram | destabilizujem
+> = destabiliziraš | destabilizuješ
+> = destabilizira | destabilizuje
+> = destabiliziramo | destabilizujemo
+> = destabilizirate | destabilizujete
+> = destabiliziraju | destabilizuju
+> = destabilizirao | destabilizovao
+> = destabilizirala | destabilizovala
+> = destabiliziralo | destabilizovalo
+> = destabilizirali | destabilizovali
+> = destabilizirale | destabilizovale
+> = destabiliziraj | destabilizuj
+> = zakomplicirati | zakomplikovati
+> = zakompliciram | zakomplikujem
+> = zakompliciraš | zakomplikuješ
+> = zakomplicira | zakomplikuje
+> = zakompliciramo | zakomplikujemo
+> = zakomplicirate | zakomplikujete
+> = zakompliciraju | zakomplikuju
+> = zakomplicirao | zakomplikovao
+> = zakomplicirala | zakomplikovala
+> = zakompliciralo | zakomplikovalo
+> = zakomplicirali | zakomplikovali
+> = zakomplicirale | zakomplikovale
+> = zakompliciraj | zakomplikuj
+> = funkcionirati | funkcionisati
+> = funkcioniram | funkcionišem
+> = funkcioniraš | funkcionišeš
+> = funkcioniramo | funkcionišemo
+> = funkcionirate | funkcionišete
+> = funkcionirao | funkcionisao
+> = funkcionirala | funkcionisala
+> = funkcionirali | funkcionisali
+> = funkcionirale | funkcionisale
+> = karakterizirati | karakterisati
+> = karakteriziram | karakterišem
+> = karakteriziraš | karakterišeš
+> = karakterizira | karakteriše
+> = karakteriziramo | karakterišemo
+> = karakterizirate | karakterišete
+> = karakteriziraju | karakterišu
+> = karakterizirao | karakterisao
+> = karakterizirala | karakterisala
+> = karakteriziralo | karakterisalo
+> = karakterizirali | karakterisali
+> = karakterizirale | karakterisale
+> = mobilizirati | mobilisati
+> = mobiliziram | mobilišem
+> = mobiliziraš | mobilišeš
+> = mobilizira | mobiliše
+> = mobiliziramo | mobilišemo
+> = mobilizirate | mobilišete
+> = mobiliziraju | mobilišu
+> = mobilizirao | mobilisao
+> = mobilizirala | mobilisala
+> = mobiliziralo | mobilisalo
+> = mobilizirali | mobilisali
+> = mobilizirale | mobilisale
+> = neutralizirati | neutralisati
+> = neutraliziram | neutrališem
+> = neutraliziraš | neutrališeš
+> = neutralizira | neutrališe
+> = neutraliziramo | neutrališemo
+> = neutralizirate | neutrališete
+> = neutraliziraju | neutrališu
+> = neutralizirao | neutralisao
+> = neutralizirala | neutralisala
+> = neutraliziralo | neutralisalo
+> = neutralizirali | neutralisali
+> = neutralizirale | neutralisale
+> = pregrupirati | pregrupisati
+> = pregrupiram | pregrupišem
+> = pregrupiraš | pregrupišeš
+> = pregrupira | pregrupiše
+> = pregrupiramo | pregrupišemo
+> = pregrupirate | pregrupišete
+> = pregrupiraju | pregrupišu
+> = pregrupirao | pregrupisao
+> = pregrupirala | pregrupisala
+> = pregrupiralo | pregrupisalo
+> = pregrupirali | pregrupisali
+> = pregrupirale | pregrupisale
+> = reafirmirati | reafirmisati
+> = reafirmiram | reafirmišem
+> = reafirmiraš | reafirmišeš
+> = reafirmira | reafirmiše
+> = reafirmiramo | reafirmišemo
+> = reafirmirate | reafirmišete
+> = reafirmiraju | reafirmišu
+> = reafirmirao | reafirmisao
+> = reafirmirala | reafirmisala
+> = reafirmiralo | reafirmisalo
+> = reafirmirali | reafirmisali
+> = reafirmirale | reafirmisale
+> = sintetizirati | sintetisati
+> = sintetiziram | sintetišem
+> = sintetiziraš | sintetišeš
+> = sintetizira | sintetiše
+> = sintetiziramo | sintetišemo
+> = sintetizirate | sintetišete
+> = sintetiziraju | sintetišu
+> = sintetizirao | sintetisao
+> = sintetizirala | sintetisala
+> = sintetiziralo | sintetisalo
+> = sintetizirali | sintetisali
+> = sintetizirale | sintetisale
+> = inkriminirati | inkriminisati
+> = inkriminiram | inkriminišem
+> = inkriminiraš | inkriminišeš
+> = inkriminira | inkriminiše
+> = inkriminiramo | inkriminišemo
+> = inkriminirate | inkriminišete
+> = inkriminiraju | inkriminišu
+> = inkriminirao | inkriminisao
+> = inkriminirala | inkriminisala
+> = inkriminiralo | inkriminisalo
+> = inkriminirali | inkriminisali
+> = inkriminirale | inkriminisale
+> = angažirati | angažovati
+> = angažiram | angažujem
+> = angažiraš | angažuješ
+> = angažira | angažuje
+> = angažiramo | angažujemo
+> = angažirate | angažujete
+> = angažiraju | angažuju
+> = angažirao | angažovao
+> = angažirala | angažovala
+> = angažiralo | angažovalo
+> = angažirali | angažovali
+> = angažirale | angažovale
+> = angažiraj | angažuj
+> = pregrupiranje | pregrupisanje
+> = kvalificiraniji | kvalifikovaniji
+> = raspakirati | raspakovati
+> = raspakirali | raspakovali
+> = raspakirao | raspakovao
+> = raspakirala | raspakovala
+> = raspakiranjem | raspakivanjem
+> = raspakiranje | raspakivanje
+> = dopeljati | dovesti
+> = dopeljao | doveo
+> = dopeljala | dovela
+> = dopeljali | doveli
+> = dopeljale | dovele
+> = otpeljati | odvesti
+> = otpeljao | odveo
+> = dosegnuti | dostići
+> = doimaju se | čine se
+> = doima se | čini se
+> = se doima | se čini
+> = se doimaju | se čine
+> = doimaš se | činiš se
+> = hospicij | hospis
+> = hospiciju | hospisu
+> = hospicija | hospisa
+> = euro | evro
+> = eura | evra
+> = eure | evre
+> = eurima | evrima
+> = eurom | evrom
+> = koturaljke | rolšue
+> = koturaljkama | rolšuama
+> = krivotvoriti | falsifikovati
+> = krivotvorio | falsifikovao
+> = krivotvorila | falsifikovala
+> = krivotvorili | falsifikovali
+> = krivotvorina | falsifikat
+> = krivotvorine | falsifikati
+> = križar | krstaš
+> = križari | krstaši
+> = križara | krstaša
+> = onečišćenje | zagađenje
+> = onečišćenja | zagađenja
+> = oporuka | testament
+> = oporuke | testamenta
+> = oporuci | testamentu
+> = oporuku | testament
+> = oporukom | testamentom
+> = obvezati | obavezati
+> = obvezali | obavezali
+> = obvezao | obavezao
+> = ovisila | zavisila
+> = ovisio | zavisio
+> = ovisiš | zavisiš
+> = ovisili | zavisili
+> = otraga | otpozadi
+> = straga | pozadi
+> = ozlijeda | povreda
+> = ozlijede | povrede
+> = ozlijedu | povredu
+> = ozlijedio | povredio
+> = pacifist | pacifista
+> = plinare | gasare
+> = plinara | gasara
+> = pukovnija | puk
+> = pukovnije | puka
+> = pukovniju | puk
+> = pukovniji | puku
+> = pronevjeritelj | proneverilac
+> = protunapad | protivnapad
+> = protunapada | protivnapada
+> = promatrač | posmatrač
+> = promatrača | posmatrača
+> = promatrači | posmatrači
+> = promatranje | posmatranje
+> = promatranja | posmatranja
+> = produljiti | produžiti
+> = produljenje | produženje
+> = protječe | protiče
+> = protjecati | proticati
+> = potječemo | potičemo
+> = potječem | potičem
+> = potječeš | potičeš
+> = snajperist | snajperista
+> = strojnica | mitraljez
+> = strojnice | mitraljeza
+> = strojnicu | mitraljez
+> = strojnicom | mitraljezom
+> = strojnici | mitraljezu
+> = surađivanje | sarađivanje
+> = surađuješ | sarađuješ
+> = tipkati | kucati
+> = tipkam | kucam
+> = tipkaš | kucaš
+> = tipka mi | kuca mi
+> = uhićenik | uhapšenik
+> = uhićenika | uhapšenika
+> = uhićenici | uhapšenici
+> = uhićenikom | uhapšenikom
+> = uposliti | zaposliti
+> = uposlili | zaposlili
+> = uposlio | zaposlio
+> = upravitelj | upravnik
+> = upravitelja | upravnika
+> = upravitelju | upravniku
+> = upraviteljem | upravnikom
+> = upraviteljica | upravnica
+> = usredotočite | usredsredite
+> = usredotoči | usredsredi
+> = usredotočimo | usredsredimo
+> = zahrđati | zarđati
+> = zahrđao | zarđao
+> = zahrđala | zarđala
+> = zahrđale | zarđale
+> = zahrđalo | zarđalo
+> = čimbenik | faktor
+> = čimbenika | faktora
+> = čimbenici | faktori
+> = čimbenike | faktore
+> = šesteroznamenkasta | šestocifrena
+> = šesteroznamenkasti | šestocifreni
+> = troznamenkasti | trocifreni
+> = dvoznamenkasti | dvocifreni
+> = šesterokanalnom | šestokanalnom
+> = špilja | pećina
+> = špilje | pećine
+> = špilji | pećini
+> = špilju | pećinu
+> = špiljom | pećinom
+> = špiljama | pećinama
+> = najutjecajniji | najuticajniji
+> = utjecajan | uticajan
+> = opskrba | snabdevanje
+> = opskrbe | snabdevanja
+> = opskrbi | snabdevanju
+> = opskrbom | snabdevanjem
+> = opskrbiti | snabdeti
+> = opskrbili | snabdeli
+> = opskrbljavati | snabdevati
+> = tisuću morskih pasa | hiljadu ajkula
+> = snimke | snimka
+> = prvom bojnom | prvim bataljonom
+> = drugom bojnom | drugim bataljonom
+> = trećom bojnom | trećim bataljonom
+> = četvrtom bojnom | četvrtim bataljonom
+> = petom bojnom | petim bataljonom
+> = ovom bojnom | ovim bataljonom
+> = tom bojnom | tim bataljonom
+> = našom bojnom | našim bataljonom
+> = cijelom bojnom | cijelim bataljonom
+> fut ukrcat ometat usisat kompenzirat=kompenzovat kontaktirat reskirat rasturit pritiskat probat oslobodit izvršit poslušat odgovorit ozdravit
+> fut menjat mijenjat dokazat izazvat naredit raznet raznijet pojavit napast istrenirat isterat istjerat doživet doživjet
+> fut trenirat štopat zažalit srušit proganjat pojačat obožavat poduzet=preduzet otpuhat=oduvat postavljat zaglavit razbit smočit popiškit
+> fut smestit smjestit brojit nahranit spremit unajmit iskrcat otkinut ispraznit pljuvat pretvarat nabit propustit obrijat
+> fut zamolit uradit nabacit odradit poduprijet podupret odspavat pregrist očistit služit izmamit provalit pregrupirat=pregrupisat isčupat
+> fut obesit objesit napisat zadavit začepit setit sjetit prognat pevat pjevat rezultirat odustat odenut podnet
+> fut podnijet očerupat nabavit popravit pogledat puhat=duvat igrat pospremit davat pripazit pokisnut izrezat oderat koristit
+> fut skočit zatvorit koštat prebolet preboljet lovit stajat izbrisat navijat pomešat pomiješat spalit ugušit bacat
+> fut poginut prevrnut otrgnut kretat obratit organizirat=organizovat oborit rastrgat napalit pozlit oduševit zapalit razvalit planirat
+> fut odvratit suočit napadat zabit priznat zacementirat uvest sest sjest pozdravit vrištat osetit osjetit plakat
+> fut lupat ležat aktivirat
+> = postrojbom | jedinicom
+
+# „Staje” je obično glagol, pa se štala prepoznaje samo u ovim izrazima.
+> = krov staje | krov štale
+> = krova staje | krova štale
+> = krovu staje | krovu štale
+> = dvije staje | dvije štale
+> = dve staje | dve štale
+> = tri staje | tri štale
+> = četiri staje | četiri štale
+> = obje staje | obje štale
+> = obe staje | obe štale
+> = čistim staje | čistim štale
+> = čisti staje | čisti štale
+> = čistiti staje | čistiti štale
+> = očisti staje | očisti štale
+> = očistiti staje | očistiti štale
+> = iza staje | iza štale
+> = pored staje | pored štale
+> = pokraj staje | pokraj štale
+> = iznad staje | iznad štale
+> = oko staje | oko štale

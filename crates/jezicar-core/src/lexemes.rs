@@ -40,7 +40,7 @@ const JETI: [(&str, &str); 18] = [
 ];
 
 /// Glasovna promena k, g, h → c, z, s na kraju osnove.
-fn sibilant(stem: &str) -> String {
+pub(crate) fn sibilant(stem: &str) -> String {
     for (from, to) in [('k', 'c'), ('g', 'z'), ('h', 's')] {
         if let Some(s) = stem.strip_suffix(from) {
             return format!("{s}{to}");

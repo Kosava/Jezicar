@@ -6,6 +6,7 @@
 | `dijalekat.provereno.tsv` | Dopunski parovi koje potvrđuju srpski i hrvatski pravopisni rečnik |
 | `dijalekat.dvosmisleno` | Ekavske reči sa više ijekavskih oblika; prvi se koristi |
 | `leksika.lex` | Hrvatski ⇄ srpski (razlike u rečima) |
+| `rod.lex` | Imenice kojima zamena menja rod, da se prilagode reči oko nje („taj gumb je bio” → „to dugme je bilo”); poslednje dve kolone su množina („putovnice” → „pasoši/pasoše”) |
 | `leksika.dvosmisleno` | Srpske reči sa više hrvatskih prevoda |
 
 ## Format `.lex`

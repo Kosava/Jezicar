@@ -1,6 +1,7 @@
 //! Izvršavanje niza transformacija nad tekstom.
 
 use crate::{
+    agreement,
     dictionary::{Database, Direction},
     lexemes, plugins, script,
     storage::Paths,
@@ -212,6 +213,8 @@ pub(crate) fn order_steps<T>(steps: &mut [T], id: impl Fn(&T) -> &str) {
 fn apply(line: &str, db: &Database, op: Operation, stats: &mut Stats) -> String {
     let tokens = tokenize(line);
     let mut out = String::with_capacity(line.len() + 16);
+    // Imenice promenjenog roda; reči posle njih se slažu kad je ceo tekst gotov.
+    let mut links = Vec::new();
     let mut i = 0;
     while i < tokens.len() {
         let t = tokens[i];
@@ -237,7 +240,7 @@ fn apply(line: &str, db: &Database, op: Operation, stats: &mut Stats) -> String 
             }
         }
         i += match op {
-            Operation::Words(dir) => replace_words(&tokens, i, db, dir, &mut out, stats),
+            Operation::Words(dir) => replace_words(&tokens, i, db, dir, &mut out, stats, &mut links),
             Operation::ToCyrillic | Operation::ToLatin => {
                 let new = if matches!(op, Operation::ToCyrillic) { script::to_cyrillic(t.text) } else { script::to_latin(t.text) };
                 match new.filter(|n| n != t.text) {
@@ -255,6 +258,9 @@ fn apply(line: &str, db: &Database, op: Operation, stats: &mut Stats) -> String 
             }
         };
     }
+    for link in links.iter().rev() {
+        agreement::follow(&mut out, link);
+    }
     out
 }
 
@@ -265,7 +271,7 @@ pub(crate) fn latin_lower(word: &str) -> String {
 /// Traži najduži izraz iz rečnika koji počinje prvom rečju. Vraća broj potrošenih tokena.
 // Broj ostaje u netaknutom delu teksta. Decimalni brojevi i redni brojevi
 // nisu pouzdan signal za genitiv množine.
-fn plural_count(separator: &str) -> bool {
+pub(crate) fn plural_count(separator: &str) -> bool {
     if !separator.ends_with(char::is_whitespace) {
         return false;
     }
@@ -297,7 +303,7 @@ fn sentence_start(tokens: &[Token], index: usize) -> bool {
         || before.contains(['.', '!', '?', '…']) && before.contains(['<', '{'])
 }
 
-fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out: &mut String, stats: &mut Stats) -> usize {
+fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out: &mut String, stats: &mut Stats, links: &mut Vec<agreement::Link>) -> usize {
     let tokens = &all[index..];
     let previous = index.checked_sub(1).map(|j| all[j].text);
     let first = tokens[0].text;
@@ -341,6 +347,13 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
             out.push_str(first);
             return 1;
         }
+        // Kate je ime, a „kate” su spratovi.
+        if n == 0 && db.id == "leksika" && matches!(dir, Direction::LeftToRight) && matches!(key.as_str(), "kat" | "kata" | "kate")
+            && first.starts_with(char::is_uppercase) && first.contains(char::is_lowercase)
+        {
+            out.push_str(first);
+            return 1;
+        }
         let used = 2 * n + 1;
         let source: String = tokens[..used].iter().map(|t| t.text).collect();
         let chosen = &options[0];
@@ -379,6 +392,27 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
         // Koristi isti množinski oblik kao za „nekoliko”, samo za poznate
         // parove na -telja/-oca. Ne diraj korisničke prevode drugih oblika.
         let mut target = chosen.as_str();
+        // „u Španjolskoj” je država, a „španjolskoj kući” pridev.
+        if n == 0 && db.id == "leksika" && matches!(dir, Direction::LeftToRight)
+            && first.starts_with(char::is_uppercase) && first.contains(char::is_lowercase) && !sentence_start(all, index)
+        {
+            target = match key.as_str() {
+                "španjolska" => "Španija",
+                "španjolske" => "Španije",
+                "španjolskoj" => "Španiji",
+                "španjolsku" => "Španiju",
+                "španjolskom" => "Španijom",
+                _ => target,
+            };
+        }
+        // „30 zaposlenika” → „30 zaposlenih”.
+        let mut counted = String::new();
+        if n == 0 && db.id == "leksika" && key.ends_with("enika") && target.ends_with("nog") && previous.is_some_and(plural_count) {
+            counted = format!("{}ih", &target[..target.len() - 2]);
+        }
+        if !counted.is_empty() {
+            target = &counted;
+        }
         if n == 0 && db.id == "leksika" && matches!(dir, Direction::LeftToRight)
             && key.ends_with("telja") && target.ends_with("oca")
             && previous.is_some_and(plural_count)
@@ -391,7 +425,9 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
                 target = plural;
             }
         }
-        let mut new = match_case(&source, target);
+        // Zamena drugog roda: „taj gumb” → „to dugme”, „daj ubrus” → „daj salvetu”.
+        let (agreed, link) = if db.id == "leksika" && matches!(dir, Direction::LeftToRight) { agreement::agree(key, target, out) } else { (None, None) };
+        let mut new = match_case(&source, agreed.as_deref().unwrap_or(target));
         if cyrillic {
             new = new
                 .split(' ')
@@ -417,6 +453,10 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
             stats.replaced += 1;
         }
         out.push_str(&new);
+        if let Some(mut link) = link {
+            link.after = out.len();
+            links.push(link);
+        }
         return used;
     }
     out.push_str(first);
@@ -424,7 +464,7 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
 }
 
 /// Prenosi velika slova: VRIJEME → VREME, Vrijeme → Vreme, vrijeme → vreme.
-fn match_case(source: &str, target: &str) -> String {
+pub(crate) fn match_case(source: &str, target: &str) -> String {
     let mut letters = source.chars().filter(|c| c.is_alphabetic());
     let first_upper = letters.next().is_some_and(char::is_uppercase);
     let mut rest = letters.peekable();

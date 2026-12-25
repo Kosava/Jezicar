@@ -1,14 +1,20 @@
 use jezicar_core::{batch, encoding, settings::Settings, storage::Paths, Document, Encoding, Engine, Format};
 use std::fs;
 
+/// Jedno učitavanje baza za sve testove.
+fn engine() -> &'static Engine {
+    static ENGINE: std::sync::OnceLock<Engine> = std::sync::OnceLock::new();
+    ENGINE.get_or_init(Engine::builtin)
+}
+
 fn run(text: &str, ids: &[&str]) -> String {
     let ids: Vec<String> = ids.iter().map(|s| s.to_string()).collect();
-    Engine::builtin().run(text, Format::Text, &ids).unwrap().text
+    engine().run(text, Format::Text, &ids).unwrap().text
 }
 
 fn srt(text: &str, ids: &[&str]) -> String {
     let ids: Vec<String> = ids.iter().map(|s| s.to_string()).collect();
-    Engine::builtin().run(text, Format::Subtitles, &ids).unwrap().text
+    engine().run(text, Format::Subtitles, &ids).unwrap().text
 }
 
 #[test]
@@ -762,5 +768,103 @@ fn approved_words_respect_context() {
         "Postaje hladno. Oni postaju ljuti.", "Uputi ga tamo. Rastavi pušku.",
     ] {
         assert_eq!(run(text, &["hr_sr"]), text);
+    }
+}
+
+#[test]
+fn gender_and_case_follow_the_replacement() {
+    for (from, to) in [
+        ("Pritisni taj gumb. Ovaj gumb!", "Pritisni to dugme. Ovo dugme!"),
+        ("Dodaj mi čisti ubrus. Evo ti ubrus.", "Dodaj mi čistu salvetu. Evo ti salveta."),
+        ("Luke, zalij vrt. Usred mog vrta.", "Luke, zalij baštu. Usred moje bašte."),
+        ("Priredio sam tulum. Busterov tulum. Na Ronninom tulumu.", "Priredio sam žurku. Busterova žurka. Na Ronninoj žurci."),
+        ("Uđem u tatin ured. Moj ured je gore.", "Uđem u tatinu kancelariju. Moja kancelarija je gore."),
+        ("Razorila si obitelj. Volim svoju ludu obitelj.", "Razorila si porodicu. Volim svoju ludu porodicu."),
+        ("U drugoj obitelji. Moja obitelj.", "U drugoj porodici. Moja porodica."),
+        ("To je nikakva isprika. Do opasne razine.", "To je nikakvo izvinjenje. Do opasnog nivoa."),
+        ("Nisam obraćala pozornost na tebe. Naša momčad.", "Nisam obraćala pažnju na tebe. Naš tim."),
+        ("Ovo ljepilo. Novi odjel. Dobit ću i stolac.", "Ovaj lepak. Novo odeljenje. Dobiću i stolicu."),
+        ("Притисни тај гумб. Залиј врт.", "Притисни то дугме. Залиј башту."),
+        ("NAŠ VRT. Taj, gumb.", "NAŠA BAŠTA. Taj, dugme."),
+    ] {
+        assert_eq!(run(from, &["hr_sr", "ije_eka"]), to);
+    }
+}
+
+#[test]
+fn words_found_in_subtitles() {
+    for (from, to) in [
+        ("Tajna purica je u pećnici.", "Tajna ćurka je u rerni."),
+        ("Rezerviraj stolac, inzistiram.", "Rezerviši stolicu, insistiram."),
+        ("Kihnuo si na tortu. Odgajaju djecu.", "Kinuo si na tortu. Vaspitavaju decu."),
+        ("Skupocjena letjelica cjelodnevnog kampa.", "Skupocena letelica celodnevnog kampa."),
+        ("Imam kutu u ormaru. Sjedi u kutu.", "Imam mantil u ormanu. Sedi u uglu."),
+    ] {
+        assert_eq!(run(from, &["hr_sr", "ije_eka"]), to);
+    }
+}
+
+#[test]
+fn words_found_in_season_ten() {
+    for (from, to) in [
+        ("Golman druge momčadi. Viša razina.", "Golman drugog tima. Viši nivo."),
+        ("Ide na državnu razinu. Donesi još jednu deku.", "Ide na državni nivo. Donesi još jedno ćebe."),
+        ("Ugradio stolac. Otvorio je vrt.", "Ugradio stolicu. Otvorio je baštu."),
+        ("Uzurpirali su moj teritorij.", "Uzurpirali su moju teritoriju."),
+        ("Zašto je lutka u zavojima? Ruka u zavoju.", "Zašto je lutka u zavojima? Ruka u zavoju."),
+        ("Imao je težak tjedan. Moja iskrena sućut.", "Imao je tešku nedelju. Moje iskreno saučešće."),
+        ("Bjelkinju i djedov ladanjski klub.", "Belkinju i dedov ladanjski klub."),
+        ("Ne moraš se ispričavati. Suhi laktovi.", "Ne moraš se izvinjavati. Suvi laktovi."),
+        ("Baka je suha. Hakirali su nas.", "Baka je suva. Hakovali su nas."),
+    ] {
+        assert_eq!(run(from, &["hr_sr", "ije_eka"]), to);
+    }
+}
+
+#[test]
+fn words_after_the_noun_follow_its_new_gender() {
+    for (from, to) in [
+        ("Busterov tulum je bio super. Tulumi su bili super.", "Busterova žurka je bila super. Žurke su bile super."),
+        ("Moj vrt je lijep. Ured nije otvoren.", "Moja bašta je lepa. Kancelarija nije otvorena."),
+        ("Taj tjedan je bio dug i dosadan.", "Ta nedelja je bila duga i dosadna."),
+        ("Kako ti je prošao prvi tjedan?", "Kako ti je prošla prva nedelja?"),
+        ("Snimka na kojoj plešem. Snimka je dobra.", "Snimak na kojem plešem. Snimak je dobar."),
+        ("Imam ured koji volim. Ured koji radi.", "Imam kancelariju koju volim. Kancelarija koja radi."),
+        ("Naša momčad je pobijedila. Momčad je umorna.", "Naš tim je pobedio. Tim je umoran."),
+        ("Računalo se pokvarilo. Moje računalo je sporo.", "Računar se pokvario. Moj računar je spor."),
+        ("Otok koji je nestao. Gumb je crven.", "Ostrvo koje je nestalo. Dugme je crveno."),
+        ("Moja putovnica je istekla.", "Moj pasoš je istekao."),
+        ("Врт је био леп.", "Башта је била лепа."),
+        // Ovo ne pripada imenici i mora ostati isto.
+        ("Snimka je dobra ideja. Ured je dobar znak.", "Snimak je dobra ideja. Kancelarija je dobar znak."),
+        ("Treba mu stroj da bi disao.", "Treba mu mašina da bi disao."),
+        ("Vrt. Bio je umoran.", "Bašta. Bio je umoran."),
+    ] {
+        assert_eq!(run(from, &["hr_sr", "ije_eka"]), to);
+    }
+    let srt_text = "1\n00:00:01,000 --> 00:00:02,000\nTvoj tulum je bio\nodličan.\n-Bio sam umoran.\n";
+    assert!(srt(srt_text, &["hr_sr", "ije_eka"]).ends_with("Tvoja žurka je bila\nodlična.\n-Bio sam umoran.\n"));
+}
+
+#[test]
+fn words_found_in_films() {
+    for (from, to) in [
+        ("Maknimo putovnice. Gdje su putovnice i karte?", "Maknimo pasoše. Gde su pasoši i karte?"),
+        ("Ceste su bile zatvorene. Snimke koje su nestale.", "Putevi su bili zatvoreni. Snimci koji su nestali."),
+        ("Dva desetljeća kasnije. Pet desetljeća.", "Dve decenije kasnije. Pet decenija."),
+        ("Svaka minuta koju ste potrošili.", "Svaki minut koji ste potrošili."),
+        ("Kontaktirat ću taj odvjetnički ured.", "Kontaktiraću tu advokatsku kancelariju."),
+        ("Je li se javio ured?", "Je li se javila kancelarija?"),
+        ("Bio je u Španjolskoj. Živi u španjolskoj kući.", "Bio je u Španiji. Živi u španskoj kući."),
+        ("Kate, jesi li tamo? Pet katova niže.", "Kate, jesi li tamo? Pet spratova niže."),
+        ("Ostani u zračnoj luci. Idem u zračnu luku.", "Ostani na aerodromu. Idem na aerodrom."),
+        ("Bojni čekić. Zec ne staje. Konj je u staji.", "Bojni čekić. Zec ne staje. Konj je u štali."),
+        ("Tigar ne staje. Tigar je iza staje. Krov staje.", "Tigar ne staje. Tigar je iza štale. Krov štale."),
+        ("Dvije staje. Čistim staje. Autobus staje ovdje.", "Dve štale. Čistim štale. Autobus staje ovde."),
+        ("Svih 30 zaposlenika. Raznijet će nas. Sjest ćeš.", "Svih 30 zaposlenih. Razneće nas. Sešćeš."),
+        ("Detektirali smo izvanzemaljce.", "Detektovali smo vanzemaljce."),
+        ("Uvjek ću podjeliti sve. Slijedeći put.", "Uvek ću podeliti sve. Sledeći put."),
+    ] {
+        assert_eq!(run(from, &["hr_sr", "ije_eka"]), to);
     }
 }

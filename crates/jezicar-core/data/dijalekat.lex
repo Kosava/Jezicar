@@ -1816,3 +1816,192 @@ adj0 uljepšan ulepšan
 = mjesečnici | mesečnici
 = mjesečnike | mesečnike
 = mjesečnicima | mesečnicima
+
+# Reči koje su falile u titlovima.
+adj cjelodnevn celodnevn
+adj skupocjen skupocen
+adj necijenjen necenjen
+> = dragocjenu | dragocenu
+= letjelica | letelica
+= letjelicu | letelicu
+= letjelicom | letelicom
+= letjelice | letelice
+= drvosječa | drvoseča
+= drijemnuo | dremnuo
+> = dopredsjednica | potpredsednica
+> = dopredsjedniče | potpredsedniče
+> = dopredsjednik | potpredsednik
+adj osviješten osvešćen
+= oslijepiš | oslepiš
+= oslijepiti | oslepiti
+= povrjeđivati | povređivati
+= izbjeljivač | izbeljivač
+= izbjeljivačem | izbeljivačem
+= svrbjeti | svrbeti
+= presmiješno | presmešno
+= sljez | slez
+= mjesečar | mesečar
+= mjesečario | mesečario
+= obmjesečnicu | obmesečnicu
+= najosjećajnija | najosećajnija
+= preosjećajan | preosećajan
+= smijuljite | smejuljite
+= smijuljko | smejuljko
+= prapraprapradjed | prapraprapraded
+
+# Reči koje su falile u titlovima (10. sezona).
+adj bjelačk belačk
+adj bjeloglav beloglav
+= bjelkinju | belkinju
+adj cjeloživotn celoživotn
+= djedov | dedov
+= djedova | dedova
+= grijalica | grejalica
+= grijalici | grejalici
+= grijalicu | grejalicu
+= lakovjernik | lakovernik
+f ljestvic lestvic
+= mjesečarim | mesečarim
+adj mjesečev mesečev
+= nasjednete | nasednete
+= nasjesti | nasesti
+= oslijepio | oslepeo
+= predjel | predeo
+adj predjetinjast predetinjast
+= presjedanje | presedanje
+= presjedanja | presedanja
+= suživjeti | saživeti
+adj višenamjensk višenamensk
+= zastarjeli | zastareli
+= smijajući | smejući
+= smijanjem | smejanjem
+
+# Reči koje su falile u filmskim titlovima.
+= bescjenje | bescenje
+= naslijepo | naslepo
+adj neizbježn neizbežn
+adj neprocjenjiv neprocenjiv
+= neprocijenjiva | neprocenjiva
+adj nepobjediv nepobediv
+adj neuvjerljiv neuverljiv
+= najvjernijeg | najvernijeg
+= najvjerniji | najverniji
+= iscjelitelj | iscelitelj
+= iscjelitelja | iscelitelja
+= iscjeliteljima | isceliteljima
+= iskorjenjivanje | iskorenjivanje
+= iskorjenjivanju | iskorenjivanju
+= otjerati | oterati
+= otjeraju | oteraju
+= otjeraj | oteraj
+= odijevati | odevati
+= odijevao | odevao
+= odijevala | odevala
+= prijestoljem | prestolom
+= prijestolonasljednik | prestolonaslednik
+= prijestolonasljednika | prestolonaslednika
+= presjecite | presecite
+= rasjeći | raseći
+= rasječenu | rasečenu
+= rješavanje | rešavanje
+= rješavanja | rešavanja
+adj0 prosvijetljen prosvetljen
+= procjenitelj | procenitelj
+= procjenitelja | procenitelja
+adj rasvjetn rasvetn
+= svijetova | svetova
+= svjetova | svetova
+= smjeraju | smeraju
+= sniježi | sneži
+f superzvijezd superzvezd
+= u cijelosti | u celosti
+= ustrijeliti | ustreliti
+= ustrijeli | ustreli
+= ustrijelio | ustrelio
+= ustrijelili | ustrelili
+adj vještičj veštičj
+adj zamjeničin zameničin
+adj0 zaslijepljen zaslepljen
+= zasljepljujućem | zaslepljujućem
+= zapovijedati | zapovedati
+= zapovijedaš | zapovedaš
+= zapovijedajući | zapovedajući
+adj zahtjevn zahtevn
+= zahtjevan | zahtevan
+= mješine | mešine
+
+# Česte pravopisne greške u titlovima: samo ka ekavici.
+> = uvjek | uvek
+> = rješiti | rešiti
+> = rješio | rešio
+> = rješila | rešila
+> = rješili | rešili
+> = rješimo | rešimo
+> = podjeliti | podeliti
+> = podjelimo | podelimo
+> = podjelili | podelili
+> = djeliti | deliti
+> = djelimo | delimo
+> = primjetio | primetio
+> = primjetila | primetila
+> = primjetili | primetili
+> = promjeniti | promeniti
+> = promjenio | promenio
+> = promjenila | promenila
+> = promjenili | promenili
+> = promjenimo | promenimo
+> = zahtjevao | zahtevao
+> = zahtjevala | zahtevala
+> = zahtjevali | zahtevali
+> = donjeti | doneti
+> = podnjeti | podneti
+> = uspijeti | uspeti
+> = uspijela | uspela
+> = uspijeli | uspeli
+> = uspijelo | uspelo
+> = slijedeća | sledeća
+> = slijedeću | sledeću
+> = djete | dete
+> = tjelo | telo
+> = zapovjedate | zapovedate
+> = zapovjedati | zapovedati
+> = zapovjedaš | zapovedaš
+> = sječam | sećam
+> = osječamo | osećamo
+= zapovijeda | zapoveda
+= zapovijedam | zapovedam
+= zapovijedamo | zapovedamo
+= zapovijedate | zapovedate
+= zapovijedaju | zapovedaju
+= zapovijedao | zapovedao
+= zapovijedala | zapovedala
+= zapovijedalo | zapovedalo
+= zapovijedali | zapovedali
+= zapovijedale | zapovedale
+= raznijeću | razneću
+= raznijećeš | raznećeš
+= raznijeće | razneće
+= raznijećemo | raznećemo
+= raznijećete | raznećete
+= podnijeću | podneću
+= podnijećeš | podnećeš
+= podnijeće | podneće
+= podnijećemo | podnećemo
+= podnijećete | podnećete
+= donijećeš | donećeš
+= donijećete | donećete
+= iznijeću | izneću
+= iznijećeš | iznećeš
+= iznijeće | izneće
+= iznijećemo | iznećemo
+= iznijećete | iznećete
+= sješću | sešću
+= sješćeš | sešćeš
+= sješće | sešće
+= sješćemo | sešćemo
+= sješćete | sešćete
+= poduprijeću | podupreću
+= poduprijećeš | poduprećeš
+= poduprijeće | podupreće
+= poduprijećemo | poduprećemo
+= poduprijećete | poduprećete
