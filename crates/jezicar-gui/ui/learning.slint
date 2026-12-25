@@ -1,5 +1,5 @@
 import { Palette, Button, LineEdit, ComboBox, ListView } from "std-widgets.slint";
-import { Look, Hint, Label, Card, Page } from "common.slint";
+import { Look, Hint, Label, Card, Page, WideScrollBar } from "common.slint";
 
 export struct CardRow { word: string, translation: string, extra: string, level: string }
 
@@ -104,24 +104,28 @@ export component LearningPage inherits Page {
                     horizontal-alignment: center;
                     vertical-alignment: center;
                 }
-                ListView {
-                    for card[i] in Learning.cards: HorizontalLayout {
-                        height: 48px;
-                        padding-left: 12px;
-                        padding-right: 20px;
-                        spacing: 12px;
-                        VerticalLayout {
-                            alignment: center;
-                            horizontal-stretch: 1;
-                            Text { text: card.word + " — " + card.translation; color: Palette.foreground; overflow: elide; }
-                            if card.extra != "": Text { text: card.extra; color: Look.muted; font-size: 11px; overflow: elide; }
-                        }
-                        Text { text: card.level; color: Look.muted; vertical-alignment: center; }
-                        VerticalLayout {
-                            alignment: center;
-                            Button { text: "Ukloni"; clicked => { Learning.remove-card(i); } }
+                HorizontalLayout {
+                    card-list := ListView {
+                        vertical-scrollbar-policy: always-off;
+                        for card[i] in Learning.cards: HorizontalLayout {
+                            height: 48px;
+                            padding-left: 12px;
+                            padding-right: 20px;
+                            spacing: 12px;
+                            VerticalLayout {
+                                alignment: center;
+                                horizontal-stretch: 1;
+                                Text { text: card.word + " — " + card.translation; color: Palette.foreground; overflow: elide; }
+                                if card.extra != "": Text { text: card.extra; color: Look.muted; font-size: 11px; overflow: elide; }
+                            }
+                            Text { text: card.level; color: Look.muted; vertical-alignment: center; }
+                            VerticalLayout {
+                                alignment: center;
+                                Button { text: "Ukloni"; clicked => { Learning.remove-card(i); } }
+                            }
                         }
                     }
+                    WideScrollBar { value <=> card-list.content-y; content: card-list.content-height; page: card-list.visible-height; }
                 }
             }
         }

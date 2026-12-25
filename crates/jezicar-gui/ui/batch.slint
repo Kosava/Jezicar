@@ -1,5 +1,5 @@
 import { Palette, Button, CheckBox, LineEdit, ListView, ProgressIndicator } from "std-widgets.slint";
-import { Look, Hint, Label, Card, Page } from "common.slint";
+import { Look, Hint, Label, Card, Page, WideScrollBar } from "common.slint";
 
 // state: 0 čeka, 1 gotovo, 2 upozorenje, 3 greška
 export struct BatchFile { name: string, folder: string, message: string, state: int }
@@ -63,18 +63,22 @@ export component BatchPage inherits Page {
     if Batch.reviewing: Card {
         vertical-stretch: 1;
         clip: true;
-        ListView {
-            for item in Batch.words: HorizontalLayout {
-                height: 62px; spacing: 12px; padding-left: 10px; padding-right: 18px;
-                Text { text: item.word; color: item.suggested ? Look.good : Palette.foreground; width: 140px; overflow: elide; vertical-alignment: center; }
-                Text { text: item.hits + " ×"; color: Look.muted; width: 70px; vertical-alignment: center; }
-                VerticalLayout {
-                    horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; alignment: center;
-                    Text {text: item.example; color: Palette.foreground; overflow: elide;}
-                    Text {text: item.source; color: Look.muted; font-size: 11px; overflow: elide;}
+        HorizontalLayout {
+            word-list := ListView {
+                vertical-scrollbar-policy: always-off;
+                for item in Batch.words: HorizontalLayout {
+                    height: 62px; spacing: 12px; padding-left: 10px; padding-right: 18px;
+                    Text { text: item.word; color: item.suggested ? Look.good : Palette.foreground; width: 140px; overflow: elide; vertical-alignment: center; }
+                    Text { text: item.hits + " ×"; color: Look.muted; width: 70px; vertical-alignment: center; }
+                    VerticalLayout {
+                        horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; alignment: center;
+                        Text {text: item.example; color: Palette.foreground; overflow: elide;}
+                        Text {text: item.source; color: Look.muted; font-size: 11px; overflow: elide;}
+                    }
+                    VerticalLayout { alignment: center; Button { text: "U rečnik…"; clicked => { Batch.review(item.word); } } }
                 }
-                VerticalLayout { alignment: center; Button { text: "U rečnik…"; clicked => { Batch.review(item.word); } } }
             }
+            WideScrollBar { value <=> word-list.content-y; content: word-list.content-height; page: word-list.visible-height; }
         }
     }
     if !Batch.reviewing: Card {
@@ -85,33 +89,37 @@ export component BatchPage inherits Page {
             horizontal-alignment: center;
             vertical-alignment: center;
         }
-        ListView {
-            for file[i] in Batch.files: HorizontalLayout {
-                height: 48px;
-                padding-left: 12px;
-                padding-right: 20px;
-                spacing: 12px;
-                VerticalLayout {
-                    alignment: center;
-                    horizontal-stretch: 1;
-                    min-width: 1px;
-                    preferred-width: 1px;
-                    Text { text: file.name; color: Palette.foreground; overflow: elide; }
-                    Text { text: file.folder; color: Look.muted; font-size: 11px; overflow: elide; }
-                }
-                Text {
-                    horizontal-stretch: 1; min-width: 1px; preferred-width: 1px;
-                    text: file.message;
-                    vertical-alignment: center;
-                    overflow: elide;
-                    color: file.state == 1 ? Look.good : file.state == 2 ? Look.warning : file.state == 3 ? Look.bad : Look.muted;
-                }
-                VerticalLayout {
-                    alignment: center;
-                    width: 90px;
-                    Button { text: "Ukloni"; enabled: !Batch.busy; clicked => { Batch.remove(i); } }
+        HorizontalLayout {
+            file-list := ListView {
+                vertical-scrollbar-policy: always-off;
+                for file[i] in Batch.files: HorizontalLayout {
+                    height: 48px;
+                    padding-left: 12px;
+                    padding-right: 20px;
+                    spacing: 12px;
+                    VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 1;
+                        min-width: 1px;
+                        preferred-width: 1px;
+                        Text { text: file.name; color: Palette.foreground; overflow: elide; }
+                        Text { text: file.folder; color: Look.muted; font-size: 11px; overflow: elide; }
+                    }
+                    Text {
+                        horizontal-stretch: 1; min-width: 1px; preferred-width: 1px;
+                        text: file.message;
+                        vertical-alignment: center;
+                        overflow: elide;
+                        color: file.state == 1 ? Look.good : file.state == 2 ? Look.warning : file.state == 3 ? Look.bad : Look.muted;
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        width: 90px;
+                        Button { text: "Ukloni"; enabled: !Batch.busy; clicked => { Batch.remove(i); } }
+                    }
                 }
             }
+            WideScrollBar { value <=> file-list.content-y; content: file-list.content-height; page: file-list.visible-height; }
         }
     }
     if Batch.busy: ProgressIndicator { progress: Batch.progress; }

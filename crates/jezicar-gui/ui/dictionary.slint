@@ -1,5 +1,5 @@
 import { Palette, Button, LineEdit, ComboBox, ListView } from "std-widgets.slint";
-import { Look, Hint, Label, Card, Page, PairRow } from "common.slint";
+import { Look, Hint, Label, Card, Page, PairRow, WideScrollBar } from "common.slint";
 
 export global Dictionary {
     in property <[string]> names;
@@ -67,21 +67,25 @@ export component DictionaryPage inherits Page {
             if Dictionary.has-pairs: Card {
                 vertical-stretch: 1;
                 clip: true;
-                ListView {
-                    for row in Dictionary.rows: HorizontalLayout {
-                        height: 38px;
-                        padding-left: 12px;
-                        padding-right: 20px;
-                        spacing: 12px;
-                        Text { text: row.left; color: Palette.foreground; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; vertical-alignment: center; overflow: elide; }
-                        Text { text: row.right; color: Palette.foreground; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; vertical-alignment: center; overflow: elide; }
-                        Text { text: row.user ? "moja" : ""; color: Look.good; width: 40px; vertical-alignment: center; }
-                        VerticalLayout {
-                            alignment: center;
-                            width: 90px;
-                            Button { text: "Ukloni"; clicked => { Dictionary.remove(row.left, row.right); } }
+                HorizontalLayout {
+                    pair-list := ListView {
+                        vertical-scrollbar-policy: always-off;
+                        for row in Dictionary.rows: HorizontalLayout {
+                            height: 38px;
+                            padding-left: 12px;
+                            padding-right: 20px;
+                            spacing: 12px;
+                            Text { text: row.left; color: Palette.foreground; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; vertical-alignment: center; overflow: elide; }
+                            Text { text: row.right; color: Palette.foreground; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; vertical-alignment: center; overflow: elide; }
+                            Text { text: row.user ? "moja" : ""; color: Look.good; width: 40px; vertical-alignment: center; }
+                            VerticalLayout {
+                                alignment: center;
+                                width: 90px;
+                                Button { text: "Ukloni"; clicked => { Dictionary.remove(row.left, row.right); } }
+                            }
                         }
                     }
+                    WideScrollBar { value <=> pair-list.content-y; content: pair-list.content-height; page: pair-list.visible-height; }
                 }
             }
             if Dictionary.has-pairs: Hint { text: Dictionary.rows-info; }
@@ -100,17 +104,21 @@ export component DictionaryPage inherits Page {
             Card {
                 vertical-stretch: 1;
                 clip: true;
-                ListView {
-                    for word in Dictionary.blacklist: HorizontalLayout {
-                        height: 38px;
-                        padding-left: 12px;
-                        padding-right: 20px;
-                        Text { text: word; color: Palette.foreground; horizontal-stretch: 1; vertical-alignment: center; overflow: elide; }
-                        VerticalLayout {
-                            alignment: center;
-                            Button { text: "Ukloni"; clicked => { Dictionary.unblock(word); } }
+                HorizontalLayout {
+                    blocked-list := ListView {
+                        vertical-scrollbar-policy: always-off;
+                        for word in Dictionary.blacklist: HorizontalLayout {
+                            height: 38px;
+                            padding-left: 12px;
+                            padding-right: 20px;
+                            Text { text: word; color: Palette.foreground; horizontal-stretch: 1; vertical-alignment: center; overflow: elide; }
+                            VerticalLayout {
+                                alignment: center;
+                                Button { text: "Ukloni"; clicked => { Dictionary.unblock(word); } }
+                            }
                         }
                     }
+                    WideScrollBar { value <=> blocked-list.content-y; content: blocked-list.content-height; page: blocked-list.visible-height; }
                 }
             }
         }

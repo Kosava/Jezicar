@@ -1,6 +1,6 @@
 import { Review, ReviewPanel } from "review.slint";
 import { Palette, Button, TextEdit, LineEdit, CheckBox, ComboBox, ListView, ScrollView } from "std-widgets.slint";
-import { Look, Hint, Label, Card } from "common.slint";
+import { Look, Hint, Label, Card, WideScrollBar } from "common.slint";
 
 export struct Step { id: string, name: string, enabled: bool }
 export struct MarkedPair { original: styled-text, result: styled-text }
@@ -66,12 +66,29 @@ component FilePreview inherits Card {
         if Review.row >= 0 {
             keys.focus();
             preview.ensure-row-visible(Review.row, ScrollBehavior.instant);
+            if root.by-keyboard {
+                root.by-keyboard = false;
+                settle.running = true;
+            }
         }
+    }
+    // Strelice drže izabrani red na sredini. Klik mišem ne pomera listu.
+    property <bool> by-keyboard;
+    property <int> center-request;
+    // Red van prikaza dobija poziciju tek posle iscrtavanja, pa se centrira u sledećem koraku.
+    settle := Timer {
+        interval: 1ms;
+        running: false;
+        triggered => { self.running = false; root.center-request += 1; }
+    }
+    function step(row: int) {
+        root.by-keyboard = true;
+        Review.inspect(row);
     }
     keys := FocusScope {
         key-pressed(e) => {
-            if e.text == Key.UpArrow { Review.inspect(max(0, Review.row - 1)); return accept; }
-            if e.text == Key.DownArrow { Review.inspect(min(Convert.lines.length - 1, Review.row + 1)); return accept; }
+            if e.text == Key.UpArrow { root.step(max(0, Review.row - 1)); return accept; }
+            if e.text == Key.DownArrow { root.step(min(Convert.lines.length - 1, Review.row + 1)); return accept; }
             if e.text == Key.LeftArrow { Review.choose(max(0, Review.current - 1)); return accept; }
             if e.text == Key.RightArrow { Review.choose(min(Review.words.length - 1, Review.current + 1)); return accept; }
             if e.text == Key.Escape { Review.inspect(-1); return accept; }
@@ -83,41 +100,52 @@ component FilePreview inherits Card {
         HorizontalLayout {
             padding: 8px;
             padding-left: 12px;
-            padding-right: 12px;
+            padding-right: 30px; // 12px i širina klizača
             spacing: 12px;
             Label { text: "Red"; width: 48px; }
             Label { text: "Original"; color: Look.bad; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
             Label { text: "Rezultat"; color: Look.good; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
         }
         Rectangle { height: 1px; background: Palette.border; }
-        preview := ListView {
-            vertical-stretch: 1;
-            for line[i] in Convert.lines: Rectangle {
-                property <MarkedPair> marked: Convert.mark(line, Look.dark);
-                border-width: i == Review.row ? 1px : 0px;
-                border-color: Look.good;
-                HorizontalLayout {
-                    padding: 3px;
-                    padding-left: 12px;
-                    padding-right: 12px;
-                    spacing: 12px;
-                    Rectangle {
-                        width: 48px; min-height: 21px;
-                        background: i == Review.row || hit.has-hover ? Look.changed : transparent;
-                        Text {
-                            text: line.number;
-                            color: line.changed || hit.has-hover ? Look.good : Look.muted;
-                            font-weight: line.changed ? 700 : 400;
-                            font-size: 12px;
-                            horizontal-alignment: center;
-                            vertical-alignment: top;
+        HorizontalLayout {
+            preview := ListView {
+                vertical-scrollbar-policy: always-off;
+                vertical-stretch: 1;
+                for line[i] in Convert.lines: Rectangle {
+                    property <MarkedPair> marked: Convert.mark(line, Look.dark);
+                    property <int> center-tick: root.center-request;
+                    changed center-tick => {
+                        if i == Review.row {
+                            // Na početku i kraju liste red prirodno odlazi ka ivici.
+                            preview.content-y = min(0px, max(preview.visible-height - preview.content-height, (preview.visible-height - self.height) / 2 - self.y));
                         }
-                        hit := TouchArea { mouse-cursor: pointer; clicked => { Review.inspect(i); } }
                     }
-                    LineCell { text: marked.original; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
-                    LineCell { text: marked.result; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
+                    border-width: i == Review.row ? 1px : 0px;
+                    border-color: Look.good;
+                    HorizontalLayout {
+                        padding: 3px;
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        spacing: 12px;
+                        Rectangle {
+                            width: 48px; min-height: 21px;
+                            background: i == Review.row || hit.has-hover ? Look.changed : transparent;
+                            Text {
+                                text: line.number;
+                                color: line.changed || hit.has-hover ? Look.good : Look.muted;
+                                font-weight: line.changed ? 700 : 400;
+                                font-size: 12px;
+                                horizontal-alignment: center;
+                                vertical-alignment: top;
+                            }
+                            hit := TouchArea { mouse-cursor: pointer; clicked => { Review.inspect(i); } }
+                        }
+                        LineCell { text: marked.original; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
+                        LineCell { text: marked.result; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; }
+                    }
                 }
             }
+            WideScrollBar { value <=> preview.content-y; content: preview.content-height; page: preview.visible-height; }
         }
         Hint {
             text: "   " + Convert.lines-info + "  ·  Klikni na broj reda";
@@ -294,17 +322,21 @@ export component ConvertPage inherits Rectangle {
                 vertical-stretch: 1;
                 min-height: 80px;
                 clip: true;
-                ListView {
-                    for u in Convert.uncertain: VerticalLayout {
-                        padding: 8px;
-                        padding-bottom: 4px;
-                        Text {
-                            text: u.word + " → " + u.used + (u.count > 1 ? "  (" + u.count + "×)" : "");
-                            color: Palette.foreground;
-                            overflow: elide;
+                HorizontalLayout {
+                    uncertain-list := ListView {
+                        vertical-scrollbar-policy: always-off;
+                        for u in Convert.uncertain: VerticalLayout {
+                            padding: 8px;
+                            padding-bottom: 4px;
+                            Text {
+                                text: u.word + " → " + u.used + (u.count > 1 ? "  (" + u.count + "×)" : "");
+                                color: Palette.foreground;
+                                overflow: elide;
+                            }
+                            Text { text: "ili: " + u.others; color: Look.muted; font-size: 12px; overflow: elide; }
                         }
-                        Text { text: "ili: " + u.others; color: Look.muted; font-size: 12px; overflow: elide; }
                     }
+                    WideScrollBar { value <=> uncertain-list.content-y; content: uncertain-list.content-height; page: uncertain-list.visible-height; }
                 }
             }
             if Convert.uncertain.length == 0: Rectangle { vertical-stretch: 1; }

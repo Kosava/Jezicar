@@ -39,6 +39,16 @@ const JETI: [(&str, &str); 18] = [
     ("jeh", "eh"), ("jesmo", "esmo"), ("jeste", "este"), ("ješe", "eše"), ("jen", "en"),
 ];
 
+/// Glasovna promena k, g, h → c, z, s na kraju osnove.
+fn sibilant(stem: &str) -> String {
+    for (from, to) in [('k', 'c'), ('g', 'z'), ('h', 's')] {
+        if let Some(s) = stem.strip_suffix(from) {
+            return format!("{s}{to}");
+        }
+    }
+    stem.to_owned()
+}
+
 pub type Pair = (String, String);
 
 /// Par iz ugrađene baze. `one_way` znači da važi samo sleva nadesno.
@@ -153,6 +163,11 @@ pub fn expand(source: &str) -> Result<Vec<Entry>, String> {
                 }
             }
             for (ea, eb) in &pairs {
+                // Ispred „i” u množini: liječnik → liječnici, svaka strana po svojoj osnovi.
+                if matches!(class, "m" | "ms") && matches!(*ea, "i" | "ima") {
+                    push(format!("{p}{}{ea}", sibilant(a)), format!("{p}{}{eb}", sibilant(b)));
+                    continue;
+                }
                 push(format!("{p}{a}{ea}"), format!("{p}{b}{eb}"));
             }
         }

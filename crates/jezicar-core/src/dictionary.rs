@@ -37,7 +37,7 @@ impl Index {
         // Reč koju je uneo korisnik potpuno zamenjuje ugrađene prevode te reči.
         let mut replaced = HashSet::new();
         for (k, v) in user {
-            let key = k.to_lowercase();
+            let key = search_key(k);
             if replaced.insert(key.clone()) {
                 index.map.remove(&key);
             }
@@ -48,7 +48,7 @@ impl Index {
 
     fn push(&mut self, key: &str, value: &str) {
         self.max_words = self.max_words.max(key.split(' ').count());
-        let options = self.map.entry(key.to_lowercase()).or_default();
+        let options = self.map.entry(search_key(key)).or_default();
         if !options.iter().any(|o| o.to_lowercase() == value.to_lowercase()) {
             options.push(value.to_owned());
         }
@@ -126,12 +126,16 @@ impl Database {
     fn rebuild(&mut self) {
         let removed: HashSet<&Pair> = self.user.removed.iter().collect();
         let base: Vec<&Entry> = self.base.iter().filter(|e| !removed.contains(&e.pair)).collect();
-        let added = &self.user.added;
+        // Ugrađene baze čuvaju latinicu, a pismo rezultata prati tekst. Kod dodataka
+        // ćirilica može biti drugi jezik, pa njihovi prevodi ostaju kako su upisani.
+        let latin = matches!(self.id.as_str(), "leksika" | "dijalekat");
+        let script = |s: &str| if latin { latin_words(s) } else { s.to_owned() };
+        let added: Vec<Pair> = self.user.added.iter().map(|p| (script(&p.0), script(&p.1))).collect();
         self.forward =
             Index::build(base.iter().map(|e| (&*e.pair.0, &*e.pair.1)), added.iter().map(|p| (&*p.0, &*p.1)));
         self.backward =
             Index::build(base.iter().filter(|e| !e.one_way).map(|e| (&*e.pair.1, &*e.pair.0)), added.iter().map(|p| (&*p.1, &*p.0)));
-        let by_user: HashSet<String> = added.iter().map(|p| p.1.to_lowercase()).collect();
+        let by_user: HashSet<String> = added.iter().map(|p| search_key(&p.1)).collect();
         for (word, options) in &self.preferred {
             // Ako je korisnik obrisao sve parove te reči, ni pravilo o redosledu ne važi.
             if !by_user.contains(word) && self.backward.map.contains_key(word) {
@@ -269,6 +273,19 @@ impl Database {
     }
 }
 
+/// Prebacuje reč po reč; reči koje nisu na srpskoj ćirilici ostaju iste.
+fn latin_words(text: &str) -> String {
+    text.split(' ')
+        .map(|w| crate::script::to_latin(w).unwrap_or_else(|| w.to_owned()))
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// Tekst se uvek traži latinicom i malim slovima, pa i ključevi moraju biti takvi.
+fn search_key(text: &str) -> String {
+    latin_words(text).to_lowercase()
+}
+
 fn clean(word: &str) -> Result<String, String> {
     let word = word.split_whitespace().collect::<Vec<_>>().join(" ");
     if word.is_empty() {
@@ -306,6 +323,14 @@ mod tests {
         assert!(again.lookup("vazduh", Direction::RightToLeft).is_none());
         assert!(again.is_blacklisted("onlajn"));
         std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn plugin_translations_keep_their_script() {
+        let mut d = db();
+        d.add("кућа", "дом").unwrap();
+        assert_eq!(d.lookup("kuća", Direction::LeftToRight).unwrap(), ["дом"]);
+        assert_eq!(d.lookup("dom", Direction::RightToLeft).unwrap(), ["кућа"]);
     }
 
     #[test]

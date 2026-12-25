@@ -287,6 +287,16 @@ fn greeting(tokens: &[Token], index: usize) -> bool {
         || index + 2 >= tokens.len() && (next.is_empty() || next.starts_with("</")))
 }
 
+/// Da li reč stoji na početku rečenice, replike ili reda običnog teksta.
+/// Prelom unutar titla sam po sebi nije početak rečenice.
+fn sentence_start(tokens: &[Token], index: usize) -> bool {
+    let Some(before) = index.checked_sub(1).map(|i| tokens[i].text) else { return true };
+    let mark = before.trim_end_matches(|c: char| c.is_whitespace() || matches!(c, '„' | '“' | '"' | '(' | '>' | '}'));
+    // Oznaka ili razmak na samom početku reda.
+    index == 1 || mark.ends_with(['.', '!', '?', '…', ':', '-', '–', '—'])
+        || before.contains(['.', '!', '?', '…']) && before.contains(['<', '{'])
+}
+
 fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out: &mut String, stats: &mut Stats) -> usize {
     let tokens = &all[index..];
     let previous = index.checked_sub(1).map(|j| all[j].text);
@@ -323,6 +333,14 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
 
     for (n, key) in keys.iter().enumerate().rev() {
         let Some(options) = db.lookup(key, dir) else { continue };
+        // „Kinu” je Kina, a „kinu” bioskop. „Kopar” je grad, a „kopar” mirođija.
+        if n == 0 && db.id == "leksika" && matches!(dir, Direction::LeftToRight)
+            && matches!(key.as_str(), "kina" | "kinu" | "kinom" | "kopar" | "kopra" | "kopru" | "koprom")
+            && first.starts_with(char::is_uppercase)
+        {
+            out.push_str(first);
+            return 1;
+        }
         let used = 2 * n + 1;
         let source: String = tokens[..used].iter().map(|t| t.text).collect();
         let chosen = &options[0];
@@ -338,7 +356,21 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
         if custom_spacing && chosen.split(' ').count() != n + 1 {
             continue;
         }
-        if options.len() > 1 {
+        // Grad Rijeka ostaje isti i u ekavici. Na početku rečenice veliko slovo
+        // ne razlikuje grad od reke, pa se reč prijavljuje kao nesigurna.
+        if n == 0 && db.id == "dijalekat" && matches!(dir, Direction::LeftToRight)
+            && matches!(key.as_str(), "rijeka" | "rijeke" | "rijeci" | "rijeku" | "rijeko" | "rijekom")
+            && first.starts_with(char::is_uppercase) && first.contains(char::is_lowercase)
+        {
+            if !sentence_start(all, index) {
+                out.push_str(first);
+                return 1;
+            }
+            let entry = stats.ambiguous.entry(key.clone()).or_insert_with(|| Ambiguous {
+                word: key.clone(), used: chosen.clone(), options: vec![chosen.clone(), match_case(first, key)], count: 0,
+            });
+            entry.count += 1;
+        } else if options.len() > 1 {
             let entry = stats.ambiguous.entry(key.clone()).or_insert_with(|| Ambiguous {
                 word: key.clone(), used: chosen.clone(), options: options.to_vec(), count: 0,
             });
@@ -363,7 +395,11 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
         if cyrillic {
             new = new
                 .split(' ')
-                .map(|w| script::to_cyrillic(w).unwrap_or_else(|| w.to_owned()))
+                .map(|w| {
+                    // Crtica nije slovo: „veš-mašina” se prebacuje deo po deo.
+                    let parts = w.split('-').map(|p| script::to_cyrillic(p).unwrap_or_else(|| p.to_owned()));
+                    parts.collect::<Vec<_>>().join("-")
+                })
                 .collect::<Vec<_>>()
                 .join(" ");
         }

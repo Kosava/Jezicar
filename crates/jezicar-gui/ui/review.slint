@@ -1,5 +1,5 @@
 import { Palette, Button, LineEdit, CheckBox, ListView } from "std-widgets.slint";
-import { Look, Hint, Label } from "common.slint";
+import { Look, Hint, Label, WideScrollBar } from "common.slint";
 
 export struct ReviewWord { original: string, result: string, changed: bool, known: bool }
 export global Review {
@@ -39,23 +39,27 @@ export component ReviewPanel inherits VerticalLayout {
         if Review.words.length == 0: Text { text: "Nema reči za prikaz"; color: Look.muted; horizontal-alignment: center; vertical-alignment: center; }
         property <int> active: Review.current;
         changed active => { if self.active >= 0 { list.ensure-row-visible(self.active, ScrollBehavior.instant); } }
-        list := ListView {
-            for w[i] in Review.words: Rectangle {
-                height: 32px;
-                background: i == Review.current ? Palette.selection-background : w.changed ? Look.changed : transparent;
-                HorizontalLayout {
-                    padding-left: 7px; padding-right: 12px; spacing: 6px;
-                    Text {
-                        text: w.original + (w.changed ? " → " + w.result : "");
-                        color: i == Review.current ? Palette.selection-foreground : Palette.foreground;
-                        vertical-alignment: center;
-                        overflow: elide;
-                        horizontal-stretch: 1;
+        HorizontalLayout {
+            list := ListView {
+                vertical-scrollbar-policy: always-off;
+                for w[i] in Review.words: Rectangle {
+                    height: 32px;
+                    background: i == Review.current ? Palette.selection-background : w.changed ? Look.changed : transparent;
+                    HorizontalLayout {
+                        padding-left: 7px; padding-right: 12px; spacing: 6px;
+                        Text {
+                            text: w.original + (w.changed ? " → " + w.result : "");
+                            color: i == Review.current ? Palette.selection-foreground : Palette.foreground;
+                            vertical-alignment: center;
+                            overflow: elide;
+                            horizontal-stretch: 1;
+                        }
+                        if !w.known: Text { text: "?"; color: i == Review.current ? Palette.selection-foreground : Look.muted; vertical-alignment: center; }
                     }
-                    if !w.known: Text { text: "?"; color: i == Review.current ? Palette.selection-foreground : Look.muted; vertical-alignment: center; }
+                    TouchArea { mouse-cursor: pointer; clicked => { Review.choose(i); } }
                 }
-                TouchArea { mouse-cursor: pointer; clicked => { Review.choose(i); } }
             }
+            WideScrollBar { value <=> list.content-y; content: list.content-height; page: list.visible-height; }
         }
     }
     Hint { text: "?  nema u bazi   ·   Rečnik otvara HJP"; }

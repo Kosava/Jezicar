@@ -38,6 +38,55 @@ export component Card inherits Rectangle {
     border-color: Palette.border;
 }
 
+/// Širok klizač koji je lako uhvatiti mišem. Klik pored ručke pomera listu na to mesto.
+export component WideScrollBar inherits Rectangle {
+    in-out property <length> value;
+    in property <length> content;
+    in property <length> page;
+    property <length> maximum: max(0px, root.content - root.page);
+    property <length> thumb-height: min(root.height, max(44px, root.height * (root.page / max(1px, root.content))));
+    property <length> travel: root.height - root.thumb-height;
+    property <length> grab;
+
+    function move-to(top: length) {
+        if root.travel > 0px {
+            root.value = -root.maximum * (min(root.travel, max(0px, top)) / root.travel);
+        }
+    }
+
+    width: 18px;
+    horizontal-stretch: 0;
+
+    if root.maximum > 0px: Rectangle {
+        background: Palette.foreground.with-alpha(6%);
+        thumb := Rectangle {
+            x: 3px;
+            y: root.travel * min(1, max(0, -root.value / root.maximum));
+            width: parent.width - 6px;
+            height: root.thumb-height;
+            border-radius: 6px;
+            background: Palette.foreground.with-alpha(touch.pressed ? 65% : touch.has-hover ? 50% : 35%);
+        }
+        touch := TouchArea {
+            pointer-event(e) => {
+                if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                    if self.mouse-y >= thumb.y && self.mouse-y <= thumb.y + thumb.height {
+                        root.grab = self.mouse-y - thumb.y;
+                    } else {
+                        root.grab = root.thumb-height / 2;
+                        root.move-to(self.mouse-y - root.grab);
+                    }
+                }
+            }
+            moved => { root.move-to(self.mouse-y - root.grab); }
+            scroll-event(e) => {
+                root.value = min(0px, max(-root.maximum, root.value + e.delta-y));
+                return accept;
+            }
+        }
+    }
+}
+
 export component Page inherits Rectangle {
     in property <string> title;
     VerticalLayout {

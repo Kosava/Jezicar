@@ -338,7 +338,7 @@ fn documentary_rays_air_and_homonyms() {
 #[test]
 fn documentary_history_and_future() {
     let input = "U rimskoj povijesti. Stiglo prvo izvješće. Postrojbe i pješaštvo.\nJest ćemo. Rat će završiti. Brat će doći. Zapovijedat će.";
-    let expected = "U rimskoj istoriji. Stigao prvi izveštaj. Jedinice i pešaštvo.\nJešćemo. Rat će završiti. Brat će doći. Zapovedaće.";
+    let expected = "U rimskoj istoriji. Stigao prvi izveštaj. Jedinice i pešadija.\nJešćemo. Rat će završiti. Brat će doći. Zapovedaće.";
     for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
         assert_eq!(srt(input, &steps), expected);
     }
@@ -452,7 +452,7 @@ fn hair_and_nail_care() {
 #[test]
 fn engineering_and_school_terms() {
     let input = "Istosmjerna struja. Polumjer i namjena. Elektronički uređaj. Vjerojatnost. O vjerojatnosti. Tinejdžerice i obveze.";
-    let expected = "Jednosmerna struja. Polumer i namena. Elektronski uređaj. Verovatnoća. O verovatnoći. Tinejdžerke i obaveze.";
+    let expected = "Jednosmerna struja. Poluprečnik i namena. Elektronski uređaj. Verovatnoća. O verovatnoći. Tinejdžerke i obaveze.";
     for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
         assert_eq!(run(input, &steps), expected);
     }
@@ -523,7 +523,7 @@ fn distinguish_address_from_dative() {
 #[test]
 fn subtitle_vocabulary_and_gender() {
     let input = "Na koledžu tulumare. Diljem zemlje. Veliku napojnicu i dobre napojnice. Moram riskirati. Spremnik goriva i spremnik metaka. Jednog zaposlenika. Moja sućut. Flertate? Išuljala se u gostinsku kupaonicu.";
-    let expected = "Na fakultetu partijaju. Širom zemlje. Veliki bakšiš i dobre bakšiše. Moram rizikovati. Rezervoar goriva i okvir metaka. Jednog radnika. Moje saučešće. Flertujete? Iskrala se u gostinsko kupatilo.";
+    let expected = "Na fakultetu partijaju. Širom zemlje. Veliki bakšiš i dobre bakšiše. Moram rizikovati. Rezervoar goriva i okvir metaka. Jednog zaposlenog. Moje saučešće. Flertujete? Iskrala se u gostinsko kupatilo.";
     for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
         assert_eq!(srt(input, &steps), expected);
     }
@@ -599,4 +599,168 @@ fn deputy_declension() {
     assert_eq!(run(ije, &["ije_eka"]), eka);
     assert_eq!(run(eka, &["eka_ije"]), ije);
     assert_eq!(run("Zamjenik", &["hr_sr"]), "Zamjenik");
+}
+
+#[test]
+fn scientific_terms_and_party_agreement() {
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(srt("Znanstvenica proučava biokemiju. Povjerljivost. Službeni prosvjed.", &steps),
+                   "Naučnica proučava biohemiju. Poverljivost. Službeni prigovor.");
+        assert_eq!(srt("Cijeloga tjedna. Na tome\r\ntulumu. Dobar tulum. Prije tuluma.", &steps),
+                   "Cele nedelje. Na toj\r\nžurci. Dobra žurka. Pre žurke.");
+    }
+}
+
+#[test]
+fn science_and_time_expressions() {
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        assert_eq!(srt("<i>Zvjezdane staze</i>. Svakoga\r\ntjedna. U istom tjednu.", &steps),
+                   "<i>Zvezdane staze</i>. Svake\r\nnedelje. U istoj nedelji.");
+        assert_eq!(srt("Znanost. Za znanost. O znanosti. Grane znanosti. Sjedit ćemo.", &steps),
+                   "Nauka. Za nauku. O nauci. Grane nauke. Sedećemo.");
+        assert_eq!(srt("Prošloga tjedna. Rabim njihovo superračunalo.", &steps),
+                   "Prošle nedelje. Koristim njihov superračunar.");
+    }
+}
+
+#[test]
+fn user_words_in_cyrillic_work_for_both_scripts() {
+    let dir = std::env::temp_dir().join(format!("jezicar-cirilica-{}", std::process::id()));
+    let paths = Paths::at(&dir);
+    let (mut engine, _) = Engine::load(&paths, &[]);
+    let db = engine.database_mut("leksika").unwrap();
+    db.add("бицикл", "точак").unwrap();
+    db.add("брзи влак", "експрес").unwrap();
+    let ids = ["hr_sr".to_string()];
+    // Drugo učitavanje proverava i ranije sačuvane parove.
+    for engine in [engine, Engine::load(&paths, &[]).0] {
+        let out = engine.run("Мој бицикл. Moj bicikl. Брзи влак, brzi vlak.", Format::Text, &ids).unwrap();
+        assert_eq!(out.text, "Мој точак. Moj točak. Експрес, ekspres.");
+    }
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn city_of_rijeka_is_not_a_river() {
+    for (from, to) in [
+        ("Lijep pozdrav iz Rijeke.", "Lep pozdrav iz Rijeke."),
+        ("Živim u Rijeci, na obali rijeke.", "Živim u Rijeci, na obali reke."),
+        ("Поздрав из Ријеке, лијепа ријека.", "Поздрав из Ријеке, лепа река."),
+        ("DUBOKA RIJEKA", "DUBOKA REKA"),
+        ("Stani. Rijeka je duboka.", "Stani. Reka je duboka."),
+    ] {
+        assert_eq!(run(from, &["ije_eka"]), to);
+    }
+    assert_eq!(srt("Putujemo do\r\nRijeke.", &["ije_eka"]), "Putujemo do\r\nRijeke.");
+    assert_eq!(srt("Stani.\r\n<i>Rijeka je duboka.</i>", &["ije_eka"]), "Stani.\r\n<i>Reka je duboka.</i>");
+    let out = Engine::builtin().run("Rijeka je lijepa.", Format::Text, &["ije_eka".to_string()]).unwrap();
+    assert_eq!(out.text, "Reka je lepa.");
+    assert_eq!(out.stats.ambiguous()[0].options, ["reka", "Rijeka"]);
+}
+
+#[test]
+fn family_cases_and_island_gender() {
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        for (from, to) in [
+            ("Idem s obitelji. Iz moje obitelji.", "Idem s porodicom. Iz moje porodice."),
+            ("Sa svojom obitelji, u njezinoj obitelji.", "Sa svojom porodicom, u njenoj porodici."),
+            ("S cijelom obitelji.", "S celom porodicom."),
+            ("Otok je lijep. Vidim ovaj mali otok.", "Ostrvo je lepo. Vidim ovo malo ostrvo."),
+            ("Taj otok je opasan. Cijeli otok spava.", "To ostrvo je opasno. Celo ostrvo spava."),
+            ("Obala otoka. Na otoku.", "Obala ostrva. Na ostrvu."),
+        ] {
+            assert_eq!(run(from, &steps), to);
+        }
+    }
+}
+
+#[test]
+fn words_from_user_list() {
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        for (from, to) in [
+            ("Popravi ladicu. U ladici. U knjižnici.", "Popravi fioku. U fioci. U biblioteci."),
+            ("Svećenici i duhan. Tipkovnica i zaslon.", "Sveštenici i duvan. Tastatura i ekran."),
+            ("Francusko veleposlanstvo. Ministarstvo vanjskih poslova.", "Francuska ambasada. Ministarstvo spoljnih poslova."),
+            ("Otišla sam u odvjetnički ured koji je dao oglas.", "Otišla sam u advokatsku kancelariju koja je dao oglas."),
+            ("U malom općinskom uredu.", "U maloj opštinskoj kancelariji."),
+            ("Moja susjeda i moj susjed. U susjedstvu.", "Moja komšinica i moj komšija. U susedstvu."),
+            ("Ozlijedio je koljeno. Zamijetit ćeš.", "Povredio je koleno. Primetićeš."),
+            ("Umjetna inteligencija i umjetnost.", "Veštačka inteligencija i umetnost."),
+            ("Mama se želi ispričati za sve. Ispričat ću priču.", "Mama se želi izviniti za sve. Ispričaću priču."),
+            ("Pokrij se dekom. Kod Cipra i Libanona. New York.", "Pokrij se ćebetom. Kod Kipra i Libana. Njujork."),
+            ("Švicarska i Rumunjska.", "Švajcarska i Rumunija."),
+            ("Njegovala ga je njegova majka. Osmjeh.", "Negovala ga je njegova majka. Osmeh."),
+        ] {
+            assert_eq!(run(from, &steps), to);
+        }
+    }
+}
+
+#[test]
+fn new_words_leave_homographs_alone() {
+    for (from, to) in [
+        ("Putujem u Kinu. Film je u kinu.", "Putujem u Kinu. Film je u bioskopu."),
+        ("Bio sam u Kopru. Malo kopra.", "Bio sam u Kopru. Malo mirođije."),
+        ("Moram leći. Uredi sobu. Oni puše.", "Moram leći. Uredi sobu. Oni puše."),
+        ("Na snimku se vidi. Imam snimku.", "Na snimku se vidi. Imam snimak."),
+    ] {
+        assert_eq!(run(from, &["hr_sr"]), to);
+    }
+}
+
+#[test]
+fn serbian_to_croatian_uses_real_forms() {
+    for (from, to) in [
+        ("Advokati i lekari čekaju.", "Odvjetnici i liječnici čekaju."),
+        ("Rekao je lekarima i sekretarima.", "Rekao je liječnicima i tajnicima."),
+        ("Kupio sam pasoš. Pasoš je nov.", "Kupio sam putovnicu. Putovnica je nov."),
+        ("Sudije su ovde. Kod sudije.", "Suci su ovdje. Kod suca."),
+        ("On vozi brzo.", "On vozi brzo."),
+        ("Cvet cveta.", "Cvijet cvjeta."),
+    ] {
+        assert_eq!(run(from, &["sr_hr", "eka_ije"]), to);
+    }
+}
+
+#[test]
+fn stations_cards_and_missing_words() {
+    for (from, to) in [
+        ("Autobusni kolodvor. Na autobusnom kolodvoru.", "Autobuska stanica. Na autobuskoj stanici."),
+        ("Pokaži osobnu iskaznicu.", "Pokaži ličnu kartu."),
+        ("Liječniče, pomozite!", "Lekare, pomozite!"),
+        ("Šalica riže. Proračun i promidžba.", "Šolja pirinča. Budžet i reklama."),
+        ("Policijska postaja. Postaje hladno.", "Policijska stanica. Postaje hladno."),
+        ("Kršćani i liječnici.", "Hrišćani i lekari."),
+    ] {
+        assert_eq!(run(from, &["hr_sr", "ije_eka"]), to);
+    }
+}
+
+#[test]
+fn approved_words_with_all_forms() {
+    for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
+        for (from, to) in [
+            ("Stavi tanjure u perilicu posuđa.", "Stavi tanjire u mašinu za sudove."),
+            ("Državni odvjetnik i zaposlenici.", "Javni tužilac i zaposleni."),
+            ("Vidio sam osumnjičenika i morskog psa.", "Video sam osumnjičenog i ajkulu."),
+            ("Vilica i bilježnica. Zapiši u bilježnicu.", "Viljuška i sveska. Zapiši u svesku."),
+            ("Ljetnog dana. Jesenska kiša. Šišmiši.", "Letnjeg dana. Jesenja kiša. Slepi miševi."),
+            ("Moja plaća je mala. Idem u vrt.", "Moja plata je mala. Idem u baštu."),
+            ("Prva bojna. Naša momčad.", "Prvi bataljon. Naš tim."),
+            ("Перилица је покварена.", "Веш-машина је покварена."),
+        ] {
+            assert_eq!(run(from, &steps), to);
+        }
+    }
+}
+
+#[test]
+fn approved_words_respect_context() {
+    for text in [
+        "On plaća račun.", "Pusti tekuću vodu. Tekući račun.", "Čekaj pet minuta i deset sekundi.",
+        "Bojni brod. Bojna glava.", "U zoološkom vrtu.", "Hrvatski sabor.", "Zavoj na ruci.",
+        "Postaje hladno. Oni postaju ljuti.", "Uputi ga tamo. Rastavi pušku.",
+    ] {
+        assert_eq!(run(text, &["hr_sr"]), text);
+    }
 }

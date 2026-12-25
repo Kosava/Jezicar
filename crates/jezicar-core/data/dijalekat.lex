@@ -1714,3 +1714,105 @@ mj zamjenik zamenik
 > m redoslijed redosled
 > ms razrjeđivač razređivač
 > adj0 zapovjednikov zapovednikov
+
+> fi povjerljivost poverljivost
+> adj0 povjerljiv poverljiv
+> adjm svjetleć svetleć
+> adjm osvježavajuć osvežavajuć
+> nj nedjelovanj nedelovanj
+> va oklijev oklev
+> vi nastrijel nastrel
+> vi bliješt blešt
+> f tjeskob teskob
+> m samostrijel samostrel
+> m svjetioničar svetioničar
+> = ugriješ | ugreješ
+> = čovječuljaka | čovečuljaka
+
+> adj zvjezdan zvezdan
+> adj međuzvjezdan međuzvezdan
+> = nezahtjevan | nezahtevan
+> adj nezahtjevn nezahtevn
+> adj utješn utešn
+> adj promjenjiv promenljiv
+> adj provjerljiv proverljiv
+> adj dvodijeln dvodeln
+> adj sjevernokorejsk severnokorejsk
+> adj sjeverozapadn severozapadn
+> adj srednjevjekovn srednjovekovn
+> adj praznovjern praznovern
+> f naljepnic nalepnic
+> f cvjećarnic cvećarnic
+> f mjesečnic mesečnic
+> = slijeva | sleva
+> = zastarjela | zastarela
+> = ostarjet | ostaret
+> = sjedit | sedet
+> = onesvijestit | onesvestit
+> = preusmjerite | preusmerite
+> = prelijevam | prelivam
+> = uvježbavajući | uvežbavajući
+> = precjenjuješ | precenjuješ
+> = podcjenjuješ | potcenjuješ
+> = podcjenjujete | potcenjujete
+> = vjetriću | vetriću
+> = stječeš | stičeš
+> = prosvjetljenja | prosvetljenja
+
+# Dopuna iz spiska korisnika.
+vuj njeg neg
+adj0 njegovan negovan
+nj njegovanj negovanj
+= bijednik | bednik
+= bijednika | bednika
+= bijedniku | bedniku
+= bijednikom | bednikom
+= bijednike | bednike
+= bijedniče | bedniče
+= bijednici | bednici
+= bijednicima | bednicima
+= bilježnik | beležnik
+= bilježnika | beležnika
+= bilježniku | beležniku
+= bilježnikom | beležnikom
+= bilježniče | beležniče
+= bilježnici | beležnici
+= bilježnike | beležnike
+= bilježnicima | beležnicima
+> mj osmjeh osmeh
+> = osmjesi | osmesi
+> = osmjehe | osmehe
+> = osmjesima | osmesima
+n bjesnil besnil
+= cjelishodan | celishodan
+adj cjelishodn celishodn
+> = grješan | grešan
+> adj grješn grešn
+> = grješnik | grešnik
+> = grješnika | grešnika
+> = grješniku | grešniku
+> = grješnikom | grešnikom
+> = grješnici | grešnici
+> = grješnicima | grešnicima
+n namjesništv namesništv
+vi vjetr vetr
+mj vjetropark vetropark
+= vjetroparkovi | vetroparkovi
+= vjetroparkove | vetroparkove
+= vjetroparkova | vetroparkova
+= vjetroparkovima | vetroparkovima
+adj vjetrobransk vetrobransk
+ms tjelohranitelj telohranitelj
+f tjelohraniteljic telohraniteljic
+va uljepš ulepš
+va uljepšav ulepšav
+adj0 uljepšan ulepšan
+
+# Iz odobrenog spiska: mjesečnik.
+= mjesečnik | mesečnik
+= mjesečnika | mesečnika
+= mjesečniku | mesečniku
+= mjesečnikom | mesečnikom
+= mjesečnici | mesečnici
+= mjesečnike | mesečnike
+= mjesečnicima | mesečnicima

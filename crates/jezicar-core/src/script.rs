@@ -8,9 +8,9 @@ const PAIRS: [(char, char); 27] = [
 ];
 
 /// Reči u kojima su n+j ili d+ž dva glasa: deo reči i mesto prvog slova para u njemu.
-const SPLIT: [(&str, usize); 13] = [
+const SPLIT: [(&str, usize); 14] = [
     ("injekc", 1), ("injekt", 1), ("konjug", 2), ("konjunk", 2), ("tanjug", 2), ("vanjezi", 2), ("nadživ", 2),
-    ("nadžnj", 2), ("nadžup", 2), ("podžanr", 2), ("podžar", 2), ("odžal", 1), ("odživ", 1),
+    ("nadžnj", 2), ("nadžup", 2), ("podžup", 2), ("podžanr", 2), ("podžar", 2), ("odžal", 1), ("odživ", 1),
 ];
 
 pub fn is_cyrillic(c: char) -> bool {
@@ -30,10 +30,15 @@ fn is_roman(word: &str) -> bool {
     word.len() >= 2 && word != "VI" && word.chars().all(|c| matches!(c, 'I' | 'V' | 'X'))
 }
 
-/// Vraća `None` ako reč ne treba prebacivati: strana slova (q, w, x, y), rimski broj
+/// Nazivi poput iPhone, iPad i eBay: malo početno slovo, pa veliko.
+fn is_brand(word: &str) -> bool {
+    word.starts_with(char::is_lowercase) && word.contains(char::is_uppercase)
+}
+
+/// Vraća `None` ako reč ne treba prebacivati: strana slova (q, w, x, y), rimski broj, naziv poput iPhone
 /// ili reč koja je već na ćirilici.
 pub fn to_cyrillic(word: &str) -> Option<String> {
-    if is_roman(word) {
+    if is_roman(word) || is_brand(word) {
         return None;
     }
     let chars: Vec<char> = word.chars().collect();
@@ -138,6 +143,9 @@ mod tests {
         assert_eq!(to_cyrillic("nadživeti").unwrap(), "надживети");
         assert_eq!(to_cyrillic("Injekcija").unwrap(), "Инјекција");
         assert_eq!(to_cyrillic("đak").unwrap(), "ђак");
+        assert_eq!(to_cyrillic("podžupan").unwrap(), "поджупан");
+        assert_eq!(to_cyrillic("NjEGOŠ").unwrap(), "ЊЕГОШ");
+        assert!(to_cyrillic("iPhone").is_none());
         assert!(to_cyrillic("Windows").is_none());
         assert!(to_cyrillic("XIV").is_none());
     }
