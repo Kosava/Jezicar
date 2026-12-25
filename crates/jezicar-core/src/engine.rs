@@ -240,6 +240,16 @@ fn apply(line: &str, db: &Database, op: Operation, stats: &mut Stats) -> String 
                 continue;
             }
         }
+        if db.id == "leksika" && matches!(op, Operation::Words(Direction::LeftToRight)) {
+            if let Some(new) = by_context(&tokens, i) {
+                let new = match_case(t.text, new);
+                let cyrillic = t.text.chars().next().is_some_and(script::is_cyrillic);
+                out.push_str(&if cyrillic { script::to_cyrillic(&new).unwrap_or(new) } else { new });
+                stats.replaced += 1;
+                i += 1;
+                continue;
+            }
+        }
         i += match op {
             Operation::Words(dir) => replace_words(&tokens, i, db, dir, &mut out, stats, &mut links),
             Operation::ToCyrillic | Operation::ToLatin => {
@@ -263,6 +273,71 @@ fn apply(line: &str, db: &Database, op: Operation, stats: &mut Stats) -> String 
         agreement::follow(&mut out, link);
     }
     out
+}
+
+/// Reči koje su iste u oba jezika, a menjaju se samo u određenom okruženju.
+fn by_context(tokens: &[Token], index: usize) -> Option<&'static str> {
+    let raw = tokens[index].text;
+    let key = latin_lower(raw);
+    let joined = |i: usize| tokens.get(i).is_some_and(|t| t.text.trim().is_empty());
+    let next = |n: usize| (0..n).all(|k| joined(index + 2 * k + 1)).then(|| tokens.get(index + 2 * n).map(|t| latin_lower(t.text))).flatten();
+    let before: Vec<String> = (1..=5).map_while(|n| {
+        let gap = index.checked_sub(2 * n - 1)?;
+        (gap > 0 && joined(gap)).then(|| latin_lower(tokens[gap - 1].text))
+    }).collect();
+    let previous = before.first().map_or("", String::as_str);
+    match key.as_str() {
+        // „Vidio sam ju” → „video sam je”, ali „vidio ju je” i „nije ju vidio” ostaje.
+        "ju" => (raw.chars().all(char::is_lowercase) && next(1).as_deref() != Some("je") && !matches!(previous, "" | "je" | "nije")).then_some("je"),
+        "sekunda" => {
+            let number = index.checked_sub(1).is_some_and(|i| plural_count(tokens[i].text));
+            let word = matches!(previous, "pet" | "šest" | "sedam" | "osam" | "devet" | "dvanaest" | "petnaest" | "dvadeset" | "trideset" | "četrdeset" | "pedeset");
+            (number || word).then_some("sekundi")
+        }
+        // „Minuta i 12 sekundi”, a ne „šest minuta i 47 sekundi”.
+        "minuta" if sentence_start(tokens, index) => {
+            let and_number = next(1).as_deref() == Some("i") && tokens.get(index + 3).is_some_and(|t| t.text.trim_start().starts_with(|c: char| c.is_ascii_digit()));
+            let number = index.checked_sub(1).is_some_and(|i| tokens[i].text.trim_end().ends_with(|c: char| c.is_ascii_digit()));
+            (!number && (and_number || matches!(next(1).as_deref(), Some("odmora" | "šutnje")))).then_some("minut")
+        }
+        "doma" => home(&before, next(1).as_deref()),
+        _ => None,
+    }
+}
+
+/// „Idem doma” → „idem kući”, „bio je doma” → „bio je kod kuće”. Genitiv imenice
+/// dom („iz doma”, „vrata doma”) ostaje isti.
+fn home(before: &[String], next: Option<&str>) -> Option<&'static str> {
+    const GO: &str = " ići ide idem ideš idemo idete idu idi idite idući ić ";
+    const GO_STEMS: [&str; 44] = ["otiš", "otić", "odlaz", "odlaž", "dođ", "doć", "došl", "došao", "dolaz", "vrati", "vrać", "vodi", "vodim", "odved", "odves", "odvod",
+        "odvez", "odvoz", "dovest", "doved", "poš", "poć", "pođ", "polaz", "krenu", "kreće", "krećem", "stig", "stić", "stiž", "trči", "trčim", "žuri", "nosi", "ponesi", "donesi", "odnes",
+        "otprati", "prati", "pošalj", "bježi", "vozi", "vozim", "poveo"];
+    const BE: &str = " sam si smo ste su je nisam nisi nije nismo niste nisu bio bila bilo bili bile biti budem budeš bude budi budite budemo se \
+        ostani ostanite ostao ostala ostali ostati ostajem ostaje ostajemo sjedi sjedim sjediš sjediti opet već još tek ";
+    const AFTER: &str = " sam si smo ste je su ću ćeš će ćemo ćete nema imam imamo ";
+    let has = |list: &str, w: &str| list.split_whitespace().any(|x| x == w);
+    let previous = before.first().map_or("", String::as_str);
+    if next.is_some_and(|w| matches!(w, "kulture" | "zdravlja" | "naroda" | "za" | "umirovljenika" | "armije" | "omladine" | "sindikata")) {
+        return None;
+    }
+    if previous == "do" {
+        return Some("kuće");
+    }
+    if previous.chars().count() > 3 && ["og", "eg", "oga", "ega"].iter().any(|e| previous.ends_with(e)) || matches!(previous, "mog" | "tog"
+        | "iz" | "od" | "bez" | "kraj" | "kod" | "oko" | "blizu" | "ispred" | "iza" | "izvan" | "van" | "pored" | "pokraj" | "zbog" | "protiv" | "unutar" | "između" | "preko" | "vrata")
+    {
+        return None;
+    }
+    // Najbliži glagol odlučuje.
+    for w in before {
+        if has(GO, w) || w != "voditelj" && GO_STEMS.iter().any(|s| w.starts_with(s)) {
+            return Some("kući");
+        }
+        if w.starts_with("osta") {
+            return Some("kod kuće");
+        }
+    }
+    (has(BE, previous) || before.is_empty() && next.is_some_and(|w| has(AFTER, w))).then_some("kod kuće")
 }
 
 /// Reč koja u ovom okruženju nije ona iz rečnika: „što bliže”, „van našeg grada”,
@@ -303,15 +378,15 @@ fn stays_conjunction(tokens: &[Token], index: usize) -> bool {
         tokens.get(index + 2 * k + 1).filter(|gap| gap.text.trim().is_empty())?;
         tokens.get(index + 2 * k + 2).map(|t| latin_lower(t.text))
     }).last().filter(|_| tokens.len() > index + 2 * n);
-    const HEADS: &str = " onaj oni onih onima one onim onime svim svima nečem nečemu nečeg nečega svemu svega mnogi ";
+    const HEADS: &str = " onaj oni onih onima one onim onime ovaj ovi ovih ovim ovima svim svima nečem nečemu nečeg nečega svemu svega mnogi ";
     const FILLERS: &str = " me te ga nas vas ih se je si sam smo ste su mi ti nam vam mu joj im bio bila bilo to jako tako vrlo baš njena njegova imamo ";
-    const REASONS: [&str; 34] = ["lijepo", "lepo", "žalosno", "strašno", "zastrašujuće", "plemenito", "nevjerojatno", "neverovatno", "zanimljivo", "čudno",
+    const REASONS: [&str; 45] = ["lijepo", "lepo", "žalosno", "strašno", "zastrašujuće", "plemenito", "nevjerojatno", "neverovatno", "zanimljivo", "čudno",
         "drago", "žao", "super", "loše", "dobro", "šteta", "sreća", "sreće", "sreću", "hvala", "problem", "činjenica", "smeta", "čudo",
-        "oprosti", "oprostite", "oprostio", "oprostila", "oprostili", "proklet", "sramota", "krivo", "boli", "boljelo"];
-    const STEMS: [&str; 22] = ["sretan", "sretn", "srećan", "srećn", "zadovolj", "zahval", "ponos", "uvrijeđ", "uvređ", "požali", "žali", "raduje", "veselim", "veselit",
-        "sramim", "začudi", "čudi", "cijenim", "cenim", "pogriješi", "zaprepašt", "razočara"];
+        "oprosti", "oprostite", "oprostio", "oprostila", "oprostili", "proklet", "sramota", "krivo", "boli", "boljelo", "fali", "slavim", "slavimo", "prokletstvo", "razlog", "pomoglo", "frustriralo", "frustrira", "krivica", "krivnja", "radovao"];
+    const STEMS: [&str; 27] = ["sretan", "sretn", "srećan", "srećn", "zadovolj", "zahval", "ponos", "uvrijeđ", "uvređ", "požali", "žali", "raduje", "veselim", "veselit",
+        "sramim", "začudi", "čudi", "cijenim", "cenim", "pogriješi", "zaprepašt", "razočara", "ljubomor", "oduševljen", "šokiran", "radoval", "riskira"];
     let first = before().next();
-    if first.as_deref().is_some_and(|w| HEADS.split_whitespace().any(|h| h == w) || w.starts_with("naj") && w.ends_with('e') && w.chars().count() > 5) {
+    if first.as_deref().is_some_and(|w| HEADS.split_whitespace().any(|h| h == w) || w.starts_with("naj") && (w.ends_with('e') || w.ends_with("om")) && w.chars().count() > 5) {
         return true;
     }
     if before().find(|w| !FILLERS.split_whitespace().any(|f| f == w))
@@ -319,10 +394,95 @@ fn stays_conjunction(tokens: &[Token], index: usize) -> bool {
     {
         return true;
     }
+    // „Razlog je taj što”, „najtužnije je što se rastajemo”.
+    if before().find(|w| !matches!(w.as_str(), "je" | "bilo" | "taj")).is_some_and(|w| w == "razlog" || w.starts_with("naj") && w.ends_with('e') && w.chars().count() > 6) {
+        return true;
+    }
+    if opens_clause(tokens, index) || the_more(tokens, index) {
+        return true;
+    }
     let comparative = |w: &str| matches!(w, "brže" | "bolje" | "više" | "prije" | "pre" | "duže" | "dalje" | "jače" | "manje") || w.chars().count() > 5 && w.ends_with("niji");
     after(1).is_some_and(|w| w.chars().count() > 5 && w.ends_with("niji"))
         || after(1).is_some_and(|w| matches!(w.as_str(), "sam" | "si" | "smo" | "ste" | "se")) && after(2).is_some_and(|w| comparative(&w) && w != "više")
         || after(1).as_deref() == Some("se") && after(2).as_deref() != Some("to") && (after(3).as_deref() == Some("tiče") || after(4).as_deref() == Some("tiče"))
+}
+
+/// Reči od `index` do kraja rečenice i znak kojim se ona završava.
+fn sentence_rest(tokens: &[Token], index: usize) -> (Vec<String>, Option<char>) {
+    let mut words = Vec::new();
+    for t in &tokens[index + 1..] {
+        if t.kind == Kind::Word {
+            words.push(latin_lower(t.text));
+        } else if let Some(mark) = t.text.chars().find(|c| matches!(c, '.' | '!' | '?' | '…')) {
+            return (words, Some(mark));
+        }
+    }
+    (words, None)
+}
+
+/// „Nije došao, što me čudi.” Zavisna rečenica iza zareza ili na početku titla koji
+/// nastavlja prethodni („⏎ što je bilo teško.”). Pitanja i rečenice sa „znati”, „reći”
+/// i sličnim glagolima nisu takve.
+fn opens_clause(tokens: &[Token], index: usize) -> bool {
+    let (rest, mark) = sentence_rest(tokens, index);
+    let Some(first) = rest.first().map(String::as_str) else { return false };
+    let asks = |w: &str| ["zna", "sjeti", "sjeć", "reci", "reć", "rekn", "rekao", "rekla", "kaž", "vidi", "vidj", "gleda", "pogleda", "pita", "upita", "zanima", "shva", "razumij", "čuj", "slušaj",
+        "misli", "pokaž", "objasni", "zamisli", "dakle", "hej"].iter().any(|s| w.starts_with(s));
+    let own = matches!(first, "da" | "želiš" | "želite" | "želi" | "hoćeš" | "hoće" | "hoćete" | "može" | "mogu" | "možeš" | "možemo" | "možete" | "smije" | "smijete" | "misliš"
+        | "mislite" | "radiš" | "radite" | "radi" | "god" | "već" | "bilo" | "do" | "ako" | "kažeš" | "ti" | "ćemo" | "ćeš" | "ću" | "još" | "ono" | "treba" | "sad" | "sada" | "ljudi" | "doživljavaju")
+        || first.len() > 4 && first.ends_with("ti") || rest.len() < 2
+        || rest.iter().take(3).any(|w| ["događa", "dogodi", "dešava", "desi", "zbi"].iter().any(|s| w.starts_with(s)))
+        || first == "me" && rest.get(1).is_some_and(|w| w.starts_with("ček"))
+        // „tko je bio, ⏎ što je bio.”
+        || first == "je" && rest.len() < 3;
+    if own || mark == Some('?') || !tokens[index].text.starts_with(char::is_lowercase) {
+        return false;
+    }
+    let gap = index.checked_sub(1).map_or("", |i| tokens[i].text);
+    let start = index == 0 || index == 1 && !gap.contains(char::is_alphanumeric) && !gap.contains(['-', '–', '"', '„', '?', '!', ':']);
+    if start {
+        return first != "ja";
+    }
+    if gap.trim() != "," || mark.is_none() {
+        return false;
+    }
+    let mut words = 0;
+    for t in tokens[..index - 1].iter().rev() {
+        if t.kind == Kind::Word {
+            words += 1;
+            if asks(&latin_lower(t.text)) {
+                return false;
+            }
+        } else if t.text.contains(['.', '!', '?', '…', ':']) {
+            break;
+        }
+    }
+    words > 2
+}
+
+/// „Što je teže, to je bolje”, „sve sporiji što ga više udaraš”.
+fn the_more(tokens: &[Token], index: usize) -> bool {
+    let comparative = |w: &str| matches!(w, "više" | "manje" | "teže" | "teži" | "lakše" | "lakši" | "veći" | "veća" | "veće" | "manji" | "manja" | "jači" | "jača" | "jače" | "bolji" | "bolja" | "bolje"
+        | "gori" | "gore" | "gora" | "duži" | "duže" | "duža" | "dublje" | "brže" | "brži" | "bliže" | "dalje" | "prije")
+        || w.chars().count() > 6 && ["niji", "nija", "nije", "riji", "rije"].iter().any(|e| w.ends_with(e));
+    if index >= 2 && tokens[index - 1].text.trim().is_empty() && comparative(&latin_lower(tokens[index - 2].text))
+        && (index + 2..tokens.len().min(index + 8)).step_by(2).any(|i| latin_lower(tokens[i].text) == "više")
+    {
+        return true;
+    }
+    let mut found = false;
+    for i in (index + 1..tokens.len().min(index + 18)).step_by(2) {
+        let gap = tokens[i].text;
+        let Some(word) = tokens.get(i + 1).map(|t| latin_lower(t.text)) else { return false };
+        if gap.trim() == "," {
+            return found && (word == "to" || comparative(&word));
+        }
+        if !gap.trim().is_empty() {
+            return false;
+        }
+        found |= comparative(&word);
+    }
+    false
 }
 
 pub(crate) fn latin_lower(word: &str) -> String {
@@ -409,12 +569,11 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
     }
     for (n, key) in keys.iter().enumerate().rev() {
         let Some(options) = db.lookup(key, dir) else {
-            if n == 1 && db.id == "leksika" && matches!(dir, Direction::LeftToRight) && tokens[1].text.chars().all(|c| c == ' ') {
-                if let Some(new) = short_future(&keys[0], &latin_lower(tokens[2].text), db) {
-                    let new = match_case(first, &new);
-                    out.push_str(&if cyrillic { script::to_cyrillic(&new).unwrap_or(new) } else { new });
+            if n == 1 && db.id == "leksika" && matches!(dir, Direction::LeftToRight) {
+                if let Some((new, used)) = short_future(&keys[0], &latin_lower(tokens[2].text), db).and_then(|new| join_future(tokens, &new, cyrillic)) {
+                    out.push_str(&new);
                     stats.replaced += 1;
-                    return 3;
+                    return used;
                 }
             }
             // „Translokacijski” → „translokacioni”: pridevi od imenica na -acija.
@@ -471,6 +630,14 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
         let custom_spacing = tokens[..used].iter().skip(1).step_by(2).any(|t| t.text != " ");
         // Kod sažimanja izraza ne smemo izgubiti prelom ili posebne razmake.
         if custom_spacing && chosen.split(' ').count() != n + 1 {
+            // „Odvest ⏎ ću ga” → „Odvešću ⏎ ga”.
+            if n == 1 && !chosen.contains(' ') && FUTURE.contains(&latin_lower(tokens[2].text).as_str()) {
+                if let Some((new, used)) = join_future(tokens, chosen, cyrillic) {
+                    out.push_str(&new);
+                    stats.replaced += 1;
+                    return used;
+                }
+            }
             continue;
         }
         // Grad Rijeka ostaje isti i u ekavici. Na početku rečenice veliko slovo
@@ -499,6 +666,8 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
         // „u Španjolskoj” je država, a „španjolskoj kući” pridev.
         if n == 0 && db.id == "leksika" && matches!(dir, Direction::LeftToRight)
             && first.starts_with(char::is_uppercase) && first.contains(char::is_lowercase) && !sentence_start(all, index)
+            // „Na Španjolskom Grand Prixu” je pridev.
+            && !tokens.get(2).is_some_and(|t| tokens[1].text.trim().is_empty() && latin_lower(t.text) == "grand")
         {
             target = match key.as_str() {
                 "španjolska" => "Španija",
@@ -574,6 +743,25 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
 }
 
 const FUTURE: [&str; 5] = ["ću", "ćeš", "će", "ćemo", "ćete"];
+
+/// Spojeni futur i broj potrošenih tokena. Prelom između glagola i „ću” prelazi iza
+/// spojene reči: „Morat ⏎ će doći” → „Moraće ⏎ doći”. Kad iza „ću” nema reči u istom
+/// redu, prelom nema gde da ode i tekst ostaje isti.
+fn join_future(tokens: &[Token], new: &str, cyrillic: bool) -> Option<(String, usize)> {
+    let gap = tokens[1].text;
+    let new = match_case(tokens[0].text, new);
+    let new = if cyrillic { script::to_cyrillic(&new).unwrap_or(new) } else { new };
+    if gap.chars().all(|c| c == ' ') {
+        return Some((new, 3));
+    }
+    let after = tokens.get(3).filter(|_| tokens.len() > 4)?.text;
+    if !gap.contains('\n') || !after.ends_with(' ') || after.contains(['\n', '<', '{']) {
+        return None;
+    }
+    // „Ću, …”: znak ostaje uz glagol, a crtica nove replike se ne odvaja od nje.
+    let mark = after.trim_end();
+    (mark.is_empty() || matches!(mark, "," | "." | "!" | "?" | "...")).then(|| (format!("{new}{mark}{gap}"), 4))
+}
 
 /// „primit ćemo” → „primićemo” i za glagole kojih nema u rečniku. Ako je
 /// infinitiv u rečniku, koristi se njegov prevod: „financirat ću” → „finansiraću”.

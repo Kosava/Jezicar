@@ -60,8 +60,8 @@ const SOFT: &str = " moj tvoj svoj naš vaš koj čij treć domać vruć iduć s
 fn split(word: &str, gender: char, case: Case) -> Option<(String, bool)> {
     use Case::*;
     let word = match word {
-        "mog" => "mojeg", "tvog" => "tvojeg", "svog" => "svojeg",
-        "mom" if gender != 'f' => "mojem", "tvom" if gender != 'f' => "tvojem", "svom" if gender != 'f' => "svojem",
+        "mog" | "moga" => "mojeg", "tvog" | "tvoga" => "tvojeg", "svog" | "svoga" => "svojeg",
+        "mom" | "mome" if gender != 'f' => "mojem", "tvom" | "tvome" if gender != 'f' => "tvojem", "svom" | "svome" if gender != 'f' => "svojem",
         w => w,
     };
     if gender == 'm' && matches!(case, Base | Nominative | Accusative) {
@@ -290,7 +290,7 @@ fn takes_object(words: &[String], gender: char) -> bool {
     }
     matches!(last, "rezerviši" | "naruči" | "napravi" | "dam" | "daš" | "daj" | "dajte" | "dodaj" | "dodajte" | "uzmi" | "uzmite" | "otvori" | "zatvori" | "zovi" | "nazovi" | "nazovite"
         | "provjeri" | "proveri" | "pogledaj" | "naći" | "steći" | "gledaj" | "pokaži" | "pošalji" | "drži" | "donesi" | "stavi" | "kupi" | "zalij"
-        | "čuvaj" | "pritisni" | "pusti" | "traži" | "ima" | "voli" | "želi" | "hoće" | "hoću" | "neće" | "neću" | "vidi" | "otvara"
+        | "čuvaj" | "pritisni" | "pusti" | "traži" | "ima" | "imaš" | "voli" | "želi" | "hoće" | "hoću" | "neće" | "neću" | "vode" | "vodi" | "vodim" | "vidi" | "shvaća" | "shvata" | "otvara"
         | "pravi" | "odvlači" | "odvlače" | "privlači" | "privlače" | "skreću" | "skreće" | "imaju" | "vole" | "žele" | "vide")
         || last.chars().count() > 3 && ends(last, &["am", "em", "im", "amo", "emo", "imo", "aš", "eš", "iš", "ate", "ete", "ite"])
 }
@@ -312,7 +312,8 @@ pub(crate) fn agree(key: &str, target: &str, out: &mut String) -> (Option<String
             let accusative = target.split(' ').map(|w| format!("{}u", &w[..w.len() - 1])).collect::<Vec<_>>().join(" ");
             let whole = Noun { from: n.from, to: 'f', nominative: target.to_owned(), accusative, plural: None, base: true, case: Case::Base };
             let mut case = Case::Base;
-            let form = reshape(&whole, out, &mut case);
+            let form = reshape(key, &whole, out, &mut case);
+            copula_before(out, n.from, 'f', case);
             return (form, Some(Link { after: 0, from: n.from, to: 'f', case }));
         }
         let link = inner.and_then(|n| {
@@ -326,16 +327,49 @@ pub(crate) fn agree(key: &str, target: &str, out: &mut String) -> (Option<String
         return (None, link.filter(|l| l.from != l.to));
     };
     let mut case = noun.case;
-    let form = reshape(noun, out, &mut case);
+    let form = reshape(key, noun, out, &mut case);
+    if noun.base {
+        copula_before(out, gender(noun.from), noun.to, case);
+    }
     let link = Link { after: 0, from: gender(noun.from), to: noun.to, case };
     (form, Some(link).filter(|l| l.from != l.to))
+}
+
+/// „Ovo bi vam bio” + „kancelarija” → „bila”. Samo kad rečenica do glagola nema drugi
+/// mogući subjekat: „Indija je bila” + „ostrvo” ostaje isto.
+fn copula_before(out: &mut String, from: char, to: char, case: Case) {
+    if from == to || !matches!(case, Case::Nominative | Case::Base) {
+        return;
+    }
+    let form = |g: char| match g { 'm' => "bio", 'f' => "bila", _ => "bilo" };
+    let clause = out.rfind(['.', '!', '?', ',', ':', ';', '…', '"', '„', '>', '-', '–', '(']).map_or(0, |i| i + out[i..].chars().next().map_or(1, char::len_utf8));
+    let words: Vec<(usize, String)> = out[clause..].split_whitespace()
+        .map(|w| (w.as_ptr() as usize - out.as_ptr() as usize, script::to_latin(w).unwrap_or_else(|| w.to_owned()).to_lowercase())).collect();
+    let Some(at) = words.iter().rposition(|(_, w)| w == form(from)) else { return };
+    const EMPTY: &str = " to ovo ono tamo ovdje ovde ondje onde tu je bi nije ne da i a ali jer ako kad kada mi ti mu joj nam vam im možda sigurno danas sutra sinoć jučer juče \
+        nekad nekada jednom prije pre onda tada zar li ";
+    let empty = |w: &str| EMPTY.split_whitespace().any(|e| e == w);
+    let start = words[..at].iter().rposition(|(_, w)| matches!(w.as_str(), "da" | "jer" | "ako" | "kad" | "kada")).unwrap_or(0);
+    // Između glagola i imenice sme biti samo opis te imenice.
+    let described = words[at + 1..].iter().all(|(_, w)| {
+        empty(w) || matches!(w.as_str(), "vrlo" | "jako" | "baš" | "samo" | "zaista" | "stvarno" | "jedan" | "jedna" | "jedno" | "naš" | "naša" | "naše")
+            || split(w, to, Case::Nominative).is_some() || split(w, to, Case::Base).is_some()
+    });
+    // „Bilo kakva garancija” nije glagol.
+    let any = words.get(at + 1).is_some_and(|(_, w)| ["kakv", "koj", "čij", "kolik"].iter().any(|s| w.starts_with(s)));
+    if any || !described || words.len() - at > 5 || !words[start..at].iter().all(|(_, w)| empty(w)) {
+        return;
+    }
+    let start = words[at].0;
+    let raw = out[start..].split_whitespace().next().unwrap_or_default().to_owned();
+    replace(out, start, start + raw.len(), &raw, form(to));
 }
 
 fn gender(kind: char) -> char {
     if kind == 'i' { 'f' } else { kind }
 }
 
-fn reshape(noun: &Noun, out: &mut String, link_case: &mut Case) -> Option<String> {
+fn reshape(key: &str, noun: &Noun, out: &mut String, link_case: &mut Case) -> Option<String> {
     // Reči pre imenice, dok ih deli samo razmak ili prelom istog titla.
     let mut tail: Vec<(usize, String)> = Vec::new();
     let mut end = out.len();
@@ -353,6 +387,10 @@ fn reshape(noun: &Noun, out: &mut String, link_case: &mut Case) -> Option<String
         let last = lower.first().map_or("", String::as_str);
         if !noun.base && noun.to == 'f' {
             let stem = noun.nominative.strip_suffix('a')?;
+            // „Radničkih obitelji” → „radničkih porodica”.
+            if last.ends_with("ih") && last.chars().count() > 4 && key == "obitelji" {
+                return Some(noun.nominative.clone());
+            }
             let ending = if last.ends_with("oj") && !matches!(last, "moj" | "tvoj" | "svoj") { "i" }
                 else if last.ends_with("om") && last.len() > 3 { "om" } else { return None };
             return Some(format!("{stem}{ending}"));
@@ -735,7 +773,7 @@ fn relative_object(out: &str, mut at: usize, from: char) -> bool {
 }
 
 fn transitive(w: &str) -> bool {
-    const STEMS: [&str; 31] = ["napusti", "hti", "hte", "zali", "sredi", "ugradi", "otvori", "zatvori", "kupi", "napravi", "dobi", "vidi", "naša", "uze", "nazva", "priredi", "organizova", "organizira",
-        "ima", "pogleda", "popravi", "slomi", "razbi", "izgubi", "doni", "done", "proda", "voli", "vole", "pokaza", "zatraži"];
+    const STEMS: [&str; 32] = ["napusti", "hti", "hte", "zali", "sredi", "ugradi", "otvori", "zatvori", "kupi", "napravi", "dobi", "vidi", "naša", "uze", "nazva", "priredi", "organizova", "organizira",
+        "ima", "shvaća", "pogleda", "popravi", "slomi", "razbi", "izgubi", "doni", "done", "proda", "voli", "vole", "pokaza", "zatraži"];
     STEMS.iter().any(|stem| w.strip_suffix('o') == Some(stem))
 }

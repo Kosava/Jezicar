@@ -157,3 +157,7 @@ mf | vjeronauk | vjeronauk | veronauka | veronauku
 mf | imperij | imperij | imperija | imperiju
 nf | poljodjelstvo | poljodjelstv | poljoprivreda | poljoprivredu
 nf | ugibalište | ugibališt | okretnica | okretnicu
+mf | laboratorij | laboratorij | laboratorija | laboratoriju
+mn | ovjes | ovjes | vešanje | vešanje
+fn | prilagodba | prilagodb | prilagođavanje | prilagođavanje
+fn | ovrha | ovrh | izvršenje | izvršenje

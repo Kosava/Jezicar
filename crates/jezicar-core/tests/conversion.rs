@@ -966,3 +966,52 @@ fn third_benchmark() {
         assert_eq!(run(input, &["hr_sr", "ije_eka"]), expected);
     }
 }
+
+#[test]
+fn verb_before_noun_agrees() {
+    for (input, expected) in [
+        ("Ovo bi vam bio ured.", "Ovo bi vam bila kancelarija."),
+        ("Sjeća se da je tamo bio vrt.", "Seća se da je tamo bila bašta."),
+        ("Bio je to rajski otok.", "Bilo je to rajsko ostrvo."),
+        ("Ovdje je bila kupaonica.", "Ovde je bilo kupatilo."),
+        // Subjekat je neko drugi.
+        ("Indija je tada bila otok.", "Indija je tada bila ostrvo."),
+        ("Ja sam bila izlika.", "Ja sam bila izgovor."),
+        ("Bilo kakvo jamstvo?", "Bilo kakva garancija?"),
+        ("Drveni pod je suh.", "Drveni pod je suv."),
+    ] {
+        assert_eq!(run(input, &["hr_sr", "ije_eka"]), expected);
+    }
+}
+
+#[test]
+fn fourth_benchmark_phrases() {
+    for (input, expected) in [
+        // Prelom između glagola i „ću” prelazi iza spojene reči.
+        ("Morat\nće doći.", "Moraće\ndoći."),
+        ("Odvest\nću ga kući.", "Odvešću\nga kući."),
+        ("Sutra ću pokazat\nću.", "Sutra ću pokazat\nću."),
+        ("Izbost ću te.", "Izbošću te."),
+        ("Oženio sam ju. Vidio ju je. Nije ju našla.", "Oženio sam je. Video ju je. Nije ju našla."),
+        ("Idemo doma. Vodi je doma. Stopirali smo do doma.", "Idemo kući. Vodi je kući. Stopirali smo do kuće."),
+        ("Srećni smo što smo doma. Vidimo se doma. Izbačen je iz doma.", "Srećni smo što smo kod kuće. Vidimo se kod kuće. Izbačen je iz doma."),
+        ("Lijepa večer. Svaku večer.", "Lepo veče. Svako veče."),
+        ("Još 12 sekunda. Jedna sekunda.", "Još 12 sekundi. Jedan sekund."),
+        ("Minuta i 12 sekundi. Šest minuta i 47 sekundi.", "Minut i 12 sekundi. Šest minuta i 47 sekundi."),
+        ("Idem van bunkera. Odi van.", "Idem van bunkera. Odi napolje."),
+        ("Na Španjolskom Grand Prixu. U Španjolskoj je toplo.", "Na Španskom Grand Prixu. U Španiji je toplo."),
+        ("Dečki iz radničkih obitelji.", "Momci iz radničkih porodica."),
+        ("Koji shvaća stroj.", "Koji shvata mašinu."),
+        ("Oženio se prošle godine, što me jako čudi.", "Oženio se prošle godine, što me jako čudi."),
+        ("Ne znam još uvijek, što je to bilo.", "Ne znam još uvek, šta je to bilo."),
+        ("što nas je dodatno motiviralo.", "što nas je dodatno motivisalo."),
+        ("Što je teže, to je bolje. Što je ovo?", "Što je teže, to je bolje. Šta je ovo?"),
+        ("Ljubomorna je što ga vidim. Znaš što želim.", "Ljubomorna je što ga vidim. Znaš šta želim."),
+        ("što se dogodilo sinoć.", "šta se dogodilo sinoć."),
+        ("Dođite do moga ureda.", "Dođite do moje kancelarije."),
+        ("U laboratoriju smo. Idem u laboratorij.", "U laboratoriji smo. Idem u laboratoriju."),
+        ("Dođi što je moguće prije.", "Dođi što je moguće pre."),
+    ] {
+        assert_eq!(srt(input, &["hr_sr", "ije_eka"]), srt(expected, &[]), "{input}");
+    }
+}

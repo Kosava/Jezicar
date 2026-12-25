@@ -574,7 +574,6 @@ daleko
 dali
 dalje
 daljinski
-daljnja
 dama
 dame
 damo
@@ -3286,7 +3285,6 @@ matematiku
 mater
 materijal
 materijala
-maternice
 maturantkinja
 mature
 maznuo
@@ -3457,7 +3455,6 @@ mobilni
 mobilnim
 mobilnog
 mobilnom
-mobitelom
 model
 modela
 moderna
@@ -5848,7 +5845,6 @@ porazgovarati
 pored
 poremećaj
 poreza
-porezna
 poricanja
 porno
 porodici
@@ -5965,7 +5961,6 @@ posveta
 posvetiti
 posvetu
 posvećena
-posvuda
 potajno
 potencijal
 potencijala
@@ -7075,7 +7070,6 @@ putovala
 putovali
 putovanja
 putovanje
-putove
 putu
 putuje
 putuju
@@ -8166,7 +8160,6 @@ sredstvo
 sreli
 sreo
 sresti
-sretnik
 sreća
 sreće
 srećković
