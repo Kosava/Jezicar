@@ -868,3 +868,29 @@ fn words_found_in_films() {
         assert_eq!(run(from, &["hr_sr", "ije_eka"]), to);
     }
 }
+
+#[test]
+fn words_found_in_benchmark_films() {
+    for (from, to) in [
+        ("Radim u tvornici, a ti u ljekarni. Bavi se glazbom, uživa u glazbi.", "Radim u fabrici, a ti u apoteci. Bavi se muzikom, uživa u muzici."),
+        ("S onim što govoriš. Nečega što je naše.", "S onim što govoriš. Nečega što je naše."),
+        ("Dobro što si tu. Dobro, što ćemo?", "Dobro što si tu. Dobro, šta ćemo?"),
+        ("Kanarski otoci su lijepi. Ceste su bile skliske.", "Kanarska ostrva su lepa. Putevi su bili skliski."),
+        ("Trebao mi je novi stroj. Htio je naš stolac.", "Trebala mi je nova mašina. Hteo je našu stolicu."),
+        ("Bez zooloških vrtova. Iz rajskog vrta.", "Bez zooloških vrtova. Iz rajske bašte."),
+        ("Oni ne smiju otići. Oni se smiju.", "Oni ne smeju otići. Oni se smeju."),
+        ("Plakat će biti sjajan. Neka mi oproste.", "Plakat će biti sjajan. Neka mi oproste."),
+        ("Ovisnik o nikotinu. Pao je u komu.", "Zavisnik o nikotinu. Pao je u komu."),
+        ("Vratar će vam pomoći. Pitao sam vratara.", "Vratar će vam pomoći. Pitao sam vratara."),
+        ("On je nogometni vratar. Vratar momčadi. Vratar je obranio.", "On je fudbalski golman. Golman tima. Golman je odbranio."),
+        ("S devet će u školu. Pedeset ćemo dati.", "S devet će u školu. Pedeset ćemo dati."),
+        ("Primit će kaznu. Opet ću ponovit. Pročitat ćemo, Svijet će znati.", "Primiće kaznu. Opet ću ponovit. Pročitaćemo, Svet će znati."),
+        ("Financirat ću vas. Voljet ćeš ga. Prodrijet će unutra.", "Finansiraću vas. Volećeš ga. Prodreće unutra."),
+        ("Zbog onoga</i> <i>što se dogodilo.", "Zbog onoga</i> <i>što se dogodilo."),
+        ("Iznenadni posjet. Odvlače pozornost.", "Iznenadna poseta. Odvlače pažnju."),
+        ("ПРИМИТ ЋЕ казну. Примит ћемо.", "ПРИМИЋЕ казну. Примићемо."),
+        ("Paralizirana je. Moramo se obraniti.", "Paralizovana je. Moramo se odbraniti."),
+    ] {
+        assert_eq!(run(from, &["hr_sr", "ije_eka"]), to);
+    }
+}

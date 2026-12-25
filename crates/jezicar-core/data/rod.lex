@@ -138,3 +138,8 @@ fm | strojnica | strojnic | mitraljez | mitraljez | mitraljezi | mitraljeze
 fm | pukovnija | pukovnij | puk | puk
 fm | oporuka | oporuk | testament | testament
 fn | opskrba | opskrb | snabdevanje | snabdevanje
+fm | kovanica | kovanic | metalni novčić | metalni novčić | metalni novčići | metalne novčiće
+fm | zračna luka | zračna luk | aerodrom | aerodrom
+mf | misterij | misterij | misterija | misteriju
+mn | drek | drek | govno | govno
+fn | tinta | tint | mastilo | mastilo

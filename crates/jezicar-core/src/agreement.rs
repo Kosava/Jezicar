@@ -37,8 +37,8 @@ fn nouns() -> &'static HashMap<String, Noun> {
             for (ending, case) in forms {
                 add(format!("{stem}{ending}"), false, *case);
             }
-            if from == 'f' {
-                add(format!("{}i", crate::lexemes::sibilant(stem)), false, Dative);
+            if from == 'f' || from == 'm' {
+                add(format!("{}i", crate::lexemes::sibilant(stem)), false, if from == 'f' { Dative } else { Plural });
             }
             add(name.to_owned(), true, if from == 'f' { Nominative } else { Base });
         }
@@ -52,7 +52,7 @@ const HARD: &str = " ov t on njegov njihov njen njezin jedn svak nek ist nov sta
     bijel bel crn crven plav žut zelen siv smeđ čist prljav prv drug četvrt pet zadnj posljednj prošl opasn jedin vlastit sopstven \
     hladn topl skup jeftin mlad posebn ozbiljn ogromn golem malen grozn čudn glup običn zajedničk privatn javn \
     obiteljsk porodičn školsk gradsk nikakv kakv takv ovakv onakv prazn pun prav poznat tajn službен iskren montiran državn modn voćn lažn gumen jeben proklet sporedn tjedn mjesečn nedeljn noćn dnevn glavn širok dug kratk visok nisk usk \
-    lijev lev desn prekrasn divn odličn dosadn važn jak slab brz spor debel tank prastar svak ";
+    lijev lev desn prekrasn divn odličn dosadn važn jak slab brz spor debel tank prastar svak staln životn iznenadn neočekivan rajsk ljetn letn zimsk morsk ";
 const SOFT: &str = " moj tvoj svoj naš vaš koj čij treć domać vruć iduć sljedeć sledeć najbolj najgor najveć najmanj \
     bolj gor već manj današnj jučerašnj sutrašnj novogodišnj viš niž slijedeć godišnj večernj stražnj prednj gornj donj srednj loš ";
 
@@ -95,7 +95,7 @@ fn split(word: &str, gender: char, case: Case) -> Option<(String, bool)> {
 fn known(stem: &str) -> Option<(String, bool)> {
     let inside = |list: &str| !stem.is_empty() && list.split_whitespace().any(|s| s == stem);
     // Odnosni pridevi na -ski, -čki, -ški („italijanska”) ne mogu se pomešati sa glagolom.
-    let relational = stem.chars().count() > 5 && ["sk", "čk", "šk", "aln", "ičn", "ivn", "ovit"].iter().any(|e| stem.ends_with(e));
+    let relational = stem.chars().count() > 5 && ["sk", "čk", "šk", "aln", "ičn", "ivn", "ovit", "evn", "ovn", "avn", "ajn", "ojn", "ebn", "obn", "učn", "ečn", "ažn", "ožn"].iter().any(|e| stem.ends_with(e));
     (relational || inside(HARD) || inside(SOFT)).then(|| (stem.to_owned(), stem.ends_with(['ć', 'č', 'š', 'ž', 'đ', 'j'])))
 }
 
@@ -202,7 +202,7 @@ fn takes_object(words: &[String], gender: char) -> bool {
     matches!(last, "rezerviši" | "naruči" | "napravi" | "dam" | "daš" | "daj" | "dajte" | "dodaj" | "dodajte" | "uzmi" | "uzmite" | "otvori" | "zatvori" | "zovi" | "nazovi" | "nazovite"
         | "provjeri" | "proveri" | "pogledaj" | "gledaj" | "pokaži" | "pošalji" | "drži" | "donesi" | "stavi" | "kupi" | "zalij"
         | "čuvaj" | "pritisni" | "pusti" | "traži" | "ima" | "voli" | "želi" | "hoće" | "hoću" | "neće" | "neću" | "vidi" | "otvara"
-        | "pravi" | "imaju" | "vole" | "žele" | "vide")
+        | "pravi" | "odvlači" | "odvlače" | "privlači" | "privlače" | "skreću" | "skreće" | "imaju" | "vole" | "žele" | "vide")
         || last.chars().count() > 3 && ends(last, &["am", "em", "im", "amo", "emo", "imo", "aš", "eš", "iš", "ate", "ete", "ite"])
 }
 
@@ -316,7 +316,7 @@ fn reshape(noun: &Noun, out: &mut String, link_case: &mut Case) -> Option<String
     }
     // „Ove razine” je i množina, pa se jednina uzima samo iza predloga.
     if noun.from == 'f' && case == Case::Genitive && !lower.get(found.len()).is_some_and(|w| matches!(w.as_str(),
-        "do" | "od" | "iz" | "s" | "sa" | "bez" | "zbog" | "nakon" | "poslije" | "posle" | "kod" | "oko" | "preko" | "protiv"
+        "do" | "od" | "iz" | "s" | "sa" | "bez" | "zbog" | "nakon" | "poslije" | "posle" | "kod" | "oko" | "preko" | "protiv" | "uslijed" | "usled"
         | "evo" | "eto" | "nema" | "radi" | "pola" | "broj" | "vrata" | "kraja" | "ispod" | "iznad" | "iza" | "ispred" | "između" | "umjesto" | "umesto" | "kraj" | "pored")) {
         // Bez predloga: „Gdje su putovnice” → „pasoši”, „uzmi putovnice” → „pasoše”.
         let (nominative, accusative) = noun.plural?;
@@ -356,10 +356,15 @@ fn reshape(noun: &Noun, out: &mut String, link_case: &mut Case) -> Option<String
         if lower.get(before).is_some_and(|w| w == "je") {
             before += 1;
         }
+        // „Trebao mi je stroj”.
+        let dative = before > found.len() && lower.get(before).is_some_and(|w| matches!(w.as_str(), "mi" | "ti" | "mu" | "joj" | "nam" | "vam" | "im"));
+        if dative {
+            before += 1;
+        }
         // „Je li se javio ured”: uz „se” imenica ne može biti objekat.
         let reflexive = lower.iter().skip(before + 1).take(2).any(|w| w == "se");
         if let Some(new) = lower.get(before).filter(|w| {
-            reflexive && participle(w, from, noun.to).is_some() || participle(w, from, 'm').is_some_and(|m| matches!(m.as_str(), "prošao" | "došao" | "stigao" | "ostao" | "nestao" | "propao" | "pao" | "trajao"))
+            reflexive && participle(w, from, noun.to).is_some() || participle(w, from, 'm').is_some_and(|m| dative && m == "trebao" || matches!(m.as_str(), "prošao" | "došao" | "stigao" | "ostao" | "nestao" | "propao" | "pao" | "trajao"))
         }).and_then(|w| participle(w, from, noun.to)) {
             let (start, raw) = &tail[before];
             let end = *start + out[*start..].find(char::is_whitespace)?;
@@ -573,7 +578,8 @@ pub(crate) fn follow(out: &mut String, link: &Link) {
             }
             // „Ceste su zatvorene” → „putevi su zatvoreni”.
             if let Some(new) = w.strip_suffix(if from == 'm' { 'i' } else { 'e' }).filter(|s| (last_word(out, end) || ["jen", "ren", "ovan", "iran", "isan", "azan"].iter().any(|e| s.ends_with(e))) && matches!(from, 'm' | 'f'))
-                .filter(|s| adjective(&format!("{s}a"), 'f', 'f').is_some())
+                .filter(|s| adjective(&format!("{s}a"), 'f', 'f').is_some() || from == 'f' && s.chars().count() > 3 && s.ends_with(['k', 'n', 't', 'v', 'r', 'l', 'ć', 'č'])
+                    && !matches!(*s, "više" | "manj" | "ovdj" | "ondj" | "negdj" | "niotkl" | "ispr" | "odotl" | "dovd" | "poslij" | "gotov"))
             {
                 replace(out, start, end, &raw, &format!("{new}{}", match to { 'f' => "e", 'n' => "a", _ => "i" }));
             }
@@ -629,7 +635,7 @@ fn relative_object(out: &str, mut at: usize, from: char) -> bool {
 }
 
 fn transitive(w: &str) -> bool {
-    const STEMS: [&str; 28] = ["zali", "sredi", "ugradi", "otvori", "zatvori", "kupi", "napravi", "dobi", "vidi", "naša", "uze", "nazva", "priredi", "organizova", "organizira",
+    const STEMS: [&str; 30] = ["hti", "hte", "zali", "sredi", "ugradi", "otvori", "zatvori", "kupi", "napravi", "dobi", "vidi", "naša", "uze", "nazva", "priredi", "organizova", "organizira",
         "ima", "pogleda", "popravi", "slomi", "razbi", "izgubi", "doni", "done", "proda", "voli", "vole", "pokaza", "zatraži"];
     STEMS.iter().any(|stem| w.strip_suffix('o') == Some(stem))
 }

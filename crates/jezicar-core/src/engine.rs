@@ -326,7 +326,9 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
         // Preko njega se ne vrše zamene i ne spajaju se glagoli.
         if lower == "što" && space.text.trim() == "," {
             let key = format!("{} što", keys.last().unwrap());
-            if db.lookup(&key, dir).is_some_and(|opts| opts.len() == 1 && opts[0] == key) {
+            // „Dobro, što ćemo” je novo pitanje, a „ono, što…” nije.
+            let question = matches!(keys.last().unwrap().as_str(), "dobro" | "malo" | "samo" | "tek" | "lijepo" | "čudno" | "prvo" | "drugo");
+            if !question && db.lookup(&key, dir).is_some_and(|opts| opts.len() == 1 && opts[0] == key) {
                 keys.push(key);
             }
             break;
@@ -337,8 +339,38 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
         keys.push(format!("{} {lower}", keys.last().unwrap()));
     }
 
+    // „onoga</i> <i>što”: oznake između reči kriju izraz iz rečnika.
+    if keys[0] == "što" && index > 1 && previous.is_some_and(|gap| gap.contains('<') && !gap.contains(['.', '!', '?', ',', ':']))
+        && matches!(latin_lower(all[index - 2].text).as_str(), "ono" | "onog" | "onoga" | "onome" | "onim" | "sve" | "svega" | "nešto" | "ništa" | "nečega" | "to" | "toga")
+    {
+        out.push_str(first);
+        return 1;
+    }
     for (n, key) in keys.iter().enumerate().rev() {
-        let Some(options) = db.lookup(key, dir) else { continue };
+        let Some(options) = db.lookup(key, dir) else {
+            if n == 1 && db.id == "leksika" && matches!(dir, Direction::LeftToRight) && tokens[1].text.chars().all(|c| c == ' ') {
+                if let Some(new) = short_future(&keys[0], &latin_lower(tokens[2].text), db) {
+                    let new = match_case(first, &new);
+                    out.push_str(&if cyrillic { script::to_cyrillic(&new).unwrap_or(new) } else { new });
+                    stats.replaced += 1;
+                    return 3;
+                }
+            }
+            // „prodrijeću” → „prodreću” preko infinitiva „prodrijeti”.
+            if n == 0 && db.id == "dijalekat" && matches!(dir, Direction::LeftToRight) {
+                let future = FUTURE.iter().find_map(|e| {
+                    let target = db.lookup(&format!("{}ti", key.strip_suffix(e)?), dir)?.first()?.strip_suffix("ti")?.to_owned();
+                    Some(target + e)
+                });
+                if let Some(new) = future.filter(|new| new != key) {
+                    let new = match_case(first, &new);
+                    out.push_str(&if cyrillic { script::to_cyrillic(&new).unwrap_or(new) } else { new });
+                    stats.replaced += 1;
+                    return 1;
+                }
+            }
+            continue;
+        };
         // „Kinu” je Kina, a „kinu” bioskop. „Kopar” je grad, a „kopar” mirođija.
         if n == 0 && db.id == "leksika" && matches!(dir, Direction::LeftToRight)
             && matches!(key.as_str(), "kina" | "kinu" | "kinom" | "kopar" | "kopra" | "kopru" | "koprom")
@@ -461,6 +493,29 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
     }
     out.push_str(first);
     1
+}
+
+const FUTURE: [&str; 5] = ["ću", "ćeš", "će", "ćemo", "ćete"];
+
+/// „primit ćemo” → „primićemo” i za glagole kojih nema u rečniku. Ako je
+/// infinitiv u rečniku, koristi se njegov prevod: „financirat ću” → „finansiraću”.
+fn short_future(verb: &str, auxiliary: &str, db: &Database) -> Option<String> {
+    const NOUNS: &str = " opet pet devet deset put kut sat brat rat kat vrat svat svijet svet planet krevet internet buket paket predmet pokret susret savjet savet \
+        cvijet cvet komet balet bilet kvartet klozet kabinet minut institut prut adut advokat kandidat soldat senat zanat sindikat aparat automat \
+        certifikat sertifikat rezultat format citat atentat mandat internat alat pirat demokrat diplomat inat hrvat akrobat debat granat agregat \
+        kredit profit hit bandit favorit satelit granit limit deficit apetit zauzet proklet kmet zet poet atlet dijabet autoritet kvalitet \
+        identitet univerzitet fakultet prioritet imunitet kapacitet intenzitet entitet ";
+    if !FUTURE.contains(&auxiliary) || verb.chars().count() < 4 || !["at", "it", "et", "ut"].iter().any(|e| verb.ends_with(e))
+        || verb.ends_with("deset") || NOUNS.split_whitespace().any(|n| n == verb)
+        // „Ocat će pomoći”: reč koja ima svoj prevod je imenica.
+        || db.lookup(verb, Direction::LeftToRight).is_some()
+    {
+        return None;
+    }
+    let infinitive = format!("{verb}i");
+    let target = db.lookup(&infinitive, Direction::LeftToRight).and_then(|o| o.first()).filter(|t| t.ends_with("ti") && !t.ends_with("sti") && !t.contains(' '));
+    let target = target.map_or(infinitive.as_str(), String::as_str);
+    Some(format!("{}{auxiliary}", target.strip_suffix("ti")?))
 }
 
 /// Prenosi velika slova: VRIJEME → VREME, Vrijeme → Vreme, vrijeme → vreme.
