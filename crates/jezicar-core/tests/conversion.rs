@@ -431,7 +431,7 @@ fn dictionaries_and_cell_context() {
     let expected = "Krvne ćelije. Autobuska stanica. Hemoterapija. Zaliv i sazvežđe. Zamenice i smernice.";
     for steps in [["hr_sr", "ije_eka"], ["ije_eka", "hr_sr"]] {
         assert_eq!(run(input, &steps), expected);
-        assert_eq!(run("Žičano glazbalo. Morski tjesnac. Vremenski tjesnac.", &steps), "Žičani instrument. Morski moreuz. Vremenski tjesnac.");
+        assert_eq!(run("Žičano glazbalo. Morski tjesnac. Vremenski tjesnac.", &steps), "Žičani instrument. Morski moreuz. Vremenski tesnac.");
     }
 }
 
@@ -892,5 +892,35 @@ fn words_found_in_benchmark_films() {
         ("Paralizirana je. Moramo se obraniti.", "Paralizovana je. Moramo se odbraniti."),
     ] {
         assert_eq!(run(from, &["hr_sr", "ije_eka"]), to);
+    }
+}
+
+#[test]
+fn second_benchmark() {
+    let steps = ["hr_sr", "ije_eka"];
+    for (input, expected) in [
+        // Prilozi na -put nisu skraćeni infinitivi, a „krenuti ću” jeste futur.
+        ("Jedanput ćeš shvatiti. Usput ćemo jesti.", "Jedanput ćeš shvatiti. Usput ćemo jesti."),
+        ("Krenuti ću sama. Ljeti ćeš plivati. Nakon smrti ćemo znati.", "Krenuću sama. Leti ćeš plivati. Nakon smrti ćemo znati."),
+        ("Diskvalificirat će me. Hipnotizirat ću te.", "Diskvalifikovaće me. Hipnotisaću te."),
+        // Zraka svetlosti nije vazduh.
+        ("Laserska zraka. Lasersku zraku. Zraka svjetlosti. Kozmičkih zraka.", "Laserska zraka. Lasersku zraku. Zraka svetlosti. Kosmičkih zraka."),
+        ("Nema zraka. Treba mi svježeg zraka.", "Nema vazduha. Treba mi svežeg vazduha."),
+        ("Dođi što bliže. Što više želiš? Sretni smo što ste tu.", "Dođi što bliže. Šta više želiš? Srećni smo što ste tu."),
+        ("Slika Van Gogha. Van našeg grada. Izađi van!", "Slika Van Gogha. Van našeg grada. Izađi napolje!"),
+        ("Asteroid Vesta. Moja vesta je crvena.", "Asteroid Vesta. Moj džemper je crven."),
+        ("Potiču iz Zagreba. Potiču mlade.", "Potiču iz Zagreba. Podstiču mlade."),
+        ("Atomska jezgra je mala. Oko jezgra planete.", "Atomsko jezgro je malo. Oko jezgra planete."),
+        ("Cjelokupnu znanost. Tamna tvar. Vidim tamnu tvar.", "Celokupnu nauku. Tamna supstanca. Vidim tamnu supstancu."),
+        ("Organiziraj to. Kontroliraj se. Kritizirajući sve.", "Organizuj to. Kontroliši se. Kritikujući sve."),
+        ("Translokacijski uređaj. Policijski auto. Generacijski jaz.", "Translokacioni uređaj. Policijski auto. Generacijski jaz."),
+        ("Sviram u bandu. Steve Miller Band.", "Sviram u bendu. Steve Miller Band."),
+        ("O njihovu okolišu. New York Times iz New Yorka.", "O njihovoj okolini. New York Times iz Njujorka."),
+        ("Pretili su mu. Jeli smo prije predjela.", "Pretili su mu. Jeli smo pre predjela."),
+        ("Planeti se gibaju. Usredotoči se. Bijelci. Obuhvaća sve.", "Planeti se kreću. Usredsredi se. Belci. Obuhvata sve."),
+        ("Stanka je kratka. Vidio sam Stanku.", "Pauza je kratka. Video sam Stanku."),
+        ("Gradska vijećnica. Ugljični dioksid. Napravio je složene proračune.", "Gradska kuća. Ugljen-dioksid. Napravio je složene proračune."),
+    ] {
+        assert_eq!(run(input, &steps), expected);
     }
 }

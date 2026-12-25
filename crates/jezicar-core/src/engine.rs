@@ -225,15 +225,16 @@ fn apply(line: &str, db: &Database, op: Operation, stats: &mut Stats) -> String 
         }
         // „X-zraka” označava zračenje, a „što je 5 puta” poređenje.
         if db.id == "leksika" && matches!(op, Operation::Words(Direction::LeftToRight)) {
-            let radiation = t.text.eq_ignore_ascii_case("zraka") && i >= 2
-                && matches!(tokens[i - 1].text, "-" | "‑" | "–")
-                && tokens[i - 2].text.eq_ignore_ascii_case("x");
+            let key = latin_lower(t.text);
+            let radiation = key.starts_with("zrak") && i >= 2 && (matches!(tokens[i - 1].text, "-" | "‑" | "–")
+                && matches!(latin_lower(tokens[i - 2].text).as_str(), "x" | "uv" | "gama" | "alfa" | "beta" | "delta")
+                || tokens[i - 1].text.trim().is_empty() && agreement::light_beam(&key, &latin_lower(tokens[i - 2].text)));
             let comparison = matches!(t.text, "što" | "Što" | "ŠTO")
                 && tokens.get(i + 1).is_some_and(|t| t.text.trim().is_empty())
                 && tokens.get(i + 2).is_some_and(|t| t.text.eq_ignore_ascii_case("je"))
                 && tokens.get(i + 3).is_some_and(|t| t.text.trim().parse::<u32>().is_ok())
                 && tokens.get(i + 4).is_some_and(|t| t.text.eq_ignore_ascii_case("puta"));
-            if radiation || comparison {
+            if radiation || comparison || stays(&tokens, i, &key) {
                 out.push_str(t.text);
                 i += 1;
                 continue;
@@ -262,6 +263,31 @@ fn apply(line: &str, db: &Database, op: Operation, stats: &mut Stats) -> String 
         agreement::follow(&mut out, link);
     }
     out
+}
+
+/// Reč koja u ovom okruženju nije ona iz rečnika: „što bliže”, „van našeg grada”,
+/// Van Gogh, asteroid Vesta, Steve Miller Band.
+fn stays(tokens: &[Token], index: usize, key: &str) -> bool {
+    let next = tokens.get(index + 2).filter(|_| tokens[index + 1].text.trim().is_empty()).map(|t| (t.text, latin_lower(t.text)));
+    let previous = index.checked_sub(2).filter(|_| tokens[index - 1].text.trim().is_empty()).map(|i| latin_lower(tokens[i].text));
+    let capital = |w: &str| w.starts_with(char::is_uppercase) && w.contains(char::is_lowercase);
+    match key {
+        "što" => next.is_some_and(|(_, w)| {
+            let long = w.chars().count() > 4;
+            matches!(w.as_str(), "više" | "manje" | "bolje" | "gore" | "brže" | "bliže" | "dalje" | "duže" | "dulje" | "dublje" | "kraće" | "jače" | "tiše"
+                | "lakše" | "teže" | "veći" | "veća" | "veće" | "manji" | "manja" | "prije" | "pre" | "češće" | "jednostavnije" | "skorije" | "ranije" | "kasnije")
+                || long && w.ends_with("nije") && !matches!(w.as_str(), "linije" | "manije" | "kampanije")
+        }) && !(tokens.get(index + 2).is_some_and(|t| latin_lower(t.text) == "više")
+            && tokens.get(index + 4).is_some_and(|t| matches!(latin_lower(t.text).as_str(), "želiš" | "želite" | "hoćeš" | "hoćete" | "da" | "mogu" | "može" | "možemo" | "ti" | "nije"))),
+        "van" => next.is_some_and(|(raw, w)| capital(raw) && raw.chars().count() > 2 || matches!(w.as_str(), "der" | "den" | "de")
+            || w.chars().count() > 4 && ["og", "eg", "ih"].iter().any(|e| w.ends_with(e))),
+        // Već srpsko „jezgro”: „oko jezgra”, „čvrstog jezgra”, „u jezgru”.
+        "jezgra" => previous.is_some_and(|w| w.ends_with("og") || matches!(w.as_str(), "oko" | "iz" | "od" | "do" | "iznad" | "ispod" | "unutar" | "izvan" | "bez" | "blizu"))
+            || next.is_some_and(|(_, w)| w == "su"),
+        "jezgru" => previous.is_some_and(|w| w == "u" || w.ends_with("om")),
+        "band" | "stanka" | "stanke" | "stanku" | "stanki" | "vesta" | "veste" | "vestu" | "vestom" => capital(tokens[index].text) && !sentence_start(tokens, index),
+        _ => false,
+    }
 }
 
 pub(crate) fn latin_lower(word: &str) -> String {
@@ -295,7 +321,7 @@ fn greeting(tokens: &[Token], index: usize) -> bool {
 
 /// Da li reč stoji na početku rečenice, replike ili reda običnog teksta.
 /// Prelom unutar titla sam po sebi nije početak rečenice.
-fn sentence_start(tokens: &[Token], index: usize) -> bool {
+pub(crate) fn sentence_start(tokens: &[Token], index: usize) -> bool {
     let Some(before) = index.checked_sub(1).map(|i| tokens[i].text) else { return true };
     let mark = before.trim_end_matches(|c: char| c.is_whitespace() || matches!(c, '„' | '“' | '"' | '(' | '>' | '}'));
     // Oznaka ili razmak na samom početku reda.
@@ -354,6 +380,17 @@ fn replace_words(all: &[Token], index: usize, db: &Database, dir: Direction, out
                     out.push_str(&if cyrillic { script::to_cyrillic(&new).unwrap_or(new) } else { new });
                     stats.replaced += 1;
                     return 3;
+                }
+            }
+            // „Translokacijski” → „translokacioni”: pridevi od imenica na -acija.
+            if n == 0 && db.id == "leksika" && matches!(dir, Direction::LeftToRight) {
+                let new = ["i", "a", "o", "e", "u", "og", "oga", "om", "ome", "oj", "im", "ima", "ih"].iter()
+                    .find_map(|e| Some(format!("{}acion{e}", key.strip_suffix(e)?.strip_suffix("acijsk").filter(|s| s.chars().count() > 2 && !matches!(*s, "gener" | "feder" | "konfeder" | "civiliz"))?)));
+                if let Some(new) = new {
+                    let new = match_case(first, &new);
+                    out.push_str(&if cyrillic { script::to_cyrillic(&new).unwrap_or(new) } else { new });
+                    stats.replaced += 1;
+                    return 1;
                 }
             }
             // „prodrijeću” → „prodreću” preko infinitiva „prodrijeti”.
@@ -504,11 +541,19 @@ fn short_future(verb: &str, auxiliary: &str, db: &Database) -> Option<String> {
         cvijet cvet komet balet bilet kvartet klozet kabinet minut institut prut adut advokat kandidat soldat senat zanat sindikat aparat automat \
         certifikat sertifikat rezultat format citat atentat mandat internat alat pirat demokrat diplomat inat hrvat akrobat debat granat agregat \
         kredit profit hit bandit favorit satelit granit limit deficit apetit zauzet proklet kmet zet poet atlet dijabet autoritet kvalitet \
-        identitet univerzitet fakultet prioritet imunitet kapacitet intenzitet entitet ";
+        identitet univerzitet fakultet prioritet imunitet kapacitet intenzitet entitet \
+        usput jedanput dvaput triput magnet kvadrat reket stoput mnogoput katkat ";
+    // „Krenuti ću” je česta greška u titlovima. Uz „će” može biti i drugi subjekat.
+    let short = verb.strip_suffix('i').filter(|v| v.ends_with('t') && !v.ends_with("st") && auxiliary != "će" && v.chars().count() > 3 && !matches!(*v, "ljet" | "pamet"));
+    if let Some(short) = short {
+        return short_future(short, auxiliary, db);
+    }
     if !FUTURE.contains(&auxiliary) || verb.chars().count() < 4 || !["at", "it", "et", "ut"].iter().any(|e| verb.ends_with(e))
         || verb.ends_with("deset") || NOUNS.split_whitespace().any(|n| n == verb)
         // „Ocat će pomoći”: reč koja ima svoj prevod je imenica.
-        || db.lookup(verb, Direction::LeftToRight).is_some()
+        || db.lookup(verb, Direction::LeftToRight).and_then(|o| o.first()).is_some_and(|noun| {
+            db.lookup(&format!("{verb}i"), Direction::LeftToRight).and_then(|o| o.first()) != Some(&format!("{noun}i"))
+        })
     {
         return None;
     }

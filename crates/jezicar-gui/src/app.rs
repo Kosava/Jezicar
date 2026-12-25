@@ -125,13 +125,14 @@ pub fn start(ui: &AppWindow) {
     let paths = Paths::system();
     let (settings, w1) = Settings::load(&paths.config.join("settings.json"));
     let (course, w2) = Course::load(&paths.data.join("ucenje.json"));
+    let (accepted, w3) = jezicar_core::analysis::load_accepted(&paths.data.join("u-redu.json"));
     let app = App {
         ui: ui.as_weak(),
         paths,
         settings,
         engine: Arc::new(Engine::default()),
         convert: Default::default(),
-        batch: Default::default(),
+        batch: batch::State::new(accepted),
         learning: learning::State::new(course),
         question: None,
     };
@@ -154,7 +155,7 @@ pub fn start(ui: &AppWindow) {
     learning::connect(ui);
     settings::connect(ui);
 
-    let warnings: Vec<String> = [w1, w2].into_iter().flatten().chain(reload_engine()).collect();
+    let warnings: Vec<String> = [w1, w2, w3].into_iter().flatten().chain(reload_engine()).collect();
     if warnings.is_empty() {
         let words = with(|a| a.engine.databases().iter().map(|d| d.len()).sum::<usize>());
         status(Tone::Info, format!("Spremno. Učitano je {words} oblika reči."));

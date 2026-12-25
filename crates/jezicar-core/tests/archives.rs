@@ -65,23 +65,56 @@ mod linux {
 
 #[test]
 fn report_filters_and_keeps_examples_as_text() {
-    use jezicar_core::analysis::{export_tsv, Candidate};
+    use jezicar_core::analysis::{export_tsv, Candidate, Show};
     let item = Candidate {
         word: "redoslijed".into(),
         count: 3,
         suggested: true,
+        name: false,
+        guess: "redosled".into(),
         source: "a\tb.srt".into(),
         example: "=1+2\r\nHello".into(),
     };
     let other = Candidate {
         word: "prilog".into(),
         suggested: false,
+        guess: String::new(),
         ..item.clone()
     };
     let rows = [item, other];
-    let report = export_tsv(&rows, "", true);
+    let report = export_tsv(&rows, "", Show::Suggested);
     assert_eq!(report.lines().count(), 2);
-    assert!(report.contains("redoslijed\t\t3\tda\ta b.srt\t'=1+2  Hello"));
-    assert_eq!(export_tsv(&rows, "log", false).lines().count(), 2);
-    assert_eq!(export_tsv(&rows, "log", true).lines().count(), 1);
+    assert!(report.contains("redoslijed\tredosled\t3\tda\ta b.srt\t'=1+2  Hello"));
+    assert_eq!(export_tsv(&rows, "log", Show::All).lines().count(), 2);
+    assert_eq!(export_tsv(&rows, "log", Show::Suggested).lines().count(), 1);
+}
+
+#[test]
+fn review_hides_common_and_accepted_words_and_separates_names() {
+    use jezicar_core::analysis::{database_for, Show};
+    let engine = Engine::builtin();
+    let mut a = Analysis::new(["trčkaralo".to_owned()].into());
+    let text = "Hvala, nije trčkaralo. Vidio sam Zoltgrafa. Prodrijeću. Grmoljupka i grmoljupka. To je pješačit.";
+    a.scan(&engine, text, Format::Text, "proba.txt", &AtomicBool::new(false)).unwrap();
+    let rows = a.finish();
+    let words: Vec<_> = rows.iter().map(|r| r.word.as_str()).collect();
+    assert_eq!(words, ["pješačit", "grmoljupka", "zoltgrafa"]);
+    assert!(rows[0].suggested && !rows[1].name && rows[2].name);
+    assert!(rows[2].matches("", Show::All) && !rows[2].matches("", Show::WithoutNames));
+    assert_eq!(database_for("Ljepotica", "lepotica"), "dijalekat");
+    assert_eq!(database_for("tiskar", "štampar"), "leksika");
+}
+
+/// Reč koja ima zamenu ne sme da bude na spisku običnih, jer bi se sakrila iz pregleda.
+#[test]
+fn common_words_have_no_replacement() {
+    use jezicar_core::dictionary::Direction;
+    let engine = Engine::builtin();
+    let list = include_str!("../data/obicne.txt");
+    for word in list.lines().filter(|l| !l.starts_with('#')) {
+        for id in ["leksika", "dijalekat"] {
+            let hit = engine.database(id).unwrap().lookup(word, Direction::LeftToRight);
+            assert!(hit.is_none_or(|o| o[0] == word), "{word} ima zamenu {hit:?}");
+        }
+    }
 }

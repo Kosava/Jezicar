@@ -27,6 +27,8 @@ export global Convert {
     in property <string> summary;
     in property <bool> busy;
     in property <bool> has-result;
+    in property <bool> checking;
+    callback unknown-words();
 
     callback open();
     callback save();
@@ -315,6 +317,11 @@ export component ConvertPage inherits Rectangle {
                 text: Convert.summary;
                 color: Palette.foreground;
                 wrap: word-wrap;
+            }
+            if Convert.has-result: Button {
+                text: Convert.checking ? "Tražim..." : "Nepoznate reči...";
+                enabled: !Convert.checking;
+                clicked => { Convert.unknown-words(); }
             }
             if Convert.uncertain.length > 0: Label { text: "Proveri ove reči"; color: Look.warning; }
             if Convert.uncertain.length > 0: Hint { text: "Imaju više mogućih oblika, a program je izabrao prvi."; }

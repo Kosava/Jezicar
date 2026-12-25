@@ -6,6 +6,7 @@
 | `dijalekat.provereno.tsv` | Dopunski parovi koje potvrđuju srpski i hrvatski pravopisni rečnik |
 | `dijalekat.dvosmisleno` | Ekavske reči sa više ijekavskih oblika; prvi se koristi |
 | `leksika.lex` | Hrvatski ⇄ srpski (razlike u rečima) |
+| `obicne.txt` | Reči iste u oba jezika, koje se ne prikazuju kao nepoznate. Pravi ih `examples/obicne.rs` od pregledanih titlova; reč koja dobije zamenu treba izbaciti |
 | `rod.lex` | Imenice kojima zamena menja rod, da se prilagode reči oko nje („taj gumb je bio” → „to dugme je bilo”); poslednje dve kolone su množina („putovnice” → „pasoši/pasoše”) |
 | `leksika.dvosmisleno` | Srpske reči sa više hrvatskih prevoda |
 
@@ -39,3 +40,6 @@ a za vokativ na „dragi”, „poštovani” ili „uvaženi”. Bez takvog kon
 oblik na `-telja` prelazi u `-oca`, a oblik na `-telju` u `-ocu`.
 
 Klasa `ati_ovati` menja nastavke oba glagola, npr. `> ati_ovati riskir rizik` daje „riskirate” → „rizikujete” i „riskirali” → „rizikovali”.
+
+Klasa `irati` daje sve oblike glagola na `-irati`, i trpni pridev i glagolsku imenicu. Levo je osnova bez `-irati`, desno bez `-ati`:
+`> irati kritiz kritikov` daje „kritiziraj” → „kritikuj”, a `> irati kontrol kontrolis` daje „kontrolirajući” → „kontrolišući”.

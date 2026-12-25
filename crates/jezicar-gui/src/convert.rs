@@ -30,6 +30,7 @@ pub fn connect(window: &AppWindow) {
     let c = window.global::<Convert>();
     c.set_encodings(model(Encoding::ALL.iter().map(|e| e.name().into())));
     c.on_mark(crate::highlight::pair);
+    c.on_unknown_words(unknown_words);
     c.on_open(open);
     c.on_save(save);
     c.on_run(run);
@@ -197,6 +198,17 @@ fn run() {
         let result = engine.run(&text, format, &ids);
         let _ = slint::invoke_from_event_loop(move || finished(generation, result));
     });
+}
+
+/// Šalje izvorni tekst u pregled nepoznatih reči.
+fn unknown_words() {
+    let typed = page(|c| c.get_input().to_string());
+    let (text, format, name) = with(|a| match &a.convert.file {
+        Some(f) => (f.doc.text.clone(), a.engine.format_of(&f.path), file_name(&f.path)),
+        None if jezicar_core::subtitles::count(&typed) > 0 => (typed, Format::Subtitles, "Uneti tekst".into()),
+        None => (typed, Format::Text, "Uneti tekst".into()),
+    });
+    crate::batch::review_text(text, format, name);
 }
 
 fn finished(generation: u64, result: Result<Output, String>) {

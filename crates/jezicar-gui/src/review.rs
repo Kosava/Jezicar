@@ -96,8 +96,8 @@ fn choose(index: i32) {
     r.set_focus_request(r.get_focus_request().wrapping_add(1));
 }
 
-fn online() {
-    let input = ui().global::<Review>().get_source();
+/// Otvara reč na Hrvatskom jezičnom portalu.
+pub fn online(input: &str) {
     let word = script::to_latin(input.trim())
         .unwrap_or_else(|| input.trim().to_owned())
         .to_lowercase();
@@ -251,7 +251,7 @@ pub fn connect(window: &AppWindow) {
     );
     r.on_inspect(inspect);
     r.on_choose(choose);
-    r.on_online(online);
+    r.on_online(|| online(&ui().global::<Review>().get_source()));
     r.on_export_file(export_file);
     r.on_upload(upload);
     r.on_propose(|save| {

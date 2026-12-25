@@ -19,6 +19,25 @@ Posle konverzije crveno su podvučene izvorne reči, a zeleno njihove zamene.
 Oznake su samo za prikaz. Za povratak na uređivanje nalepljenog teksta
 isključi **Označi izmene u tekstu**.
 
+## Pregled nepoznatih reči
+
+Posle konverzije klikni **Nepoznate reči...**, ili na stranici **Više fajlova**
+izaberi **Analiziraj reči** za više titlova odjednom. Za svaku reč vidiš primer
+iz titla i broj pojavljivanja.
+
+- **Verovatno za zamenu** prikazuje reči koje liče na hrvatske ili ijekavske.
+  **Sve osim imena** i **Sve reči** proširuju spisak.
+- Upiši zamenu i pritisni Enter ili **Dodaj**. Par se čuva u ličnom rečniku i
+  važi od sledeće konverzije, a kursor prelazi na sledeću reč. Program sam bira
+  bazu: „ljepotica → lepotica” ide u ijekavicu i ekavicu, a „tiskar → štampar”
+  u hrvatski i srpski. Par važi samo kad je ta transformacija uključena.
+- **U redu je** označava reč koja ostaje ista. Više se ne prikazuje u pregledu.
+  Te reči su u `~/.local/share/jezicar/u-redu.json`, a **Vrati odobrene** ih vraća.
+- **Poništi** vraća poslednju odluku. **HJP ↗** otvara reč na Hrvatskom jezičnom portalu.
+
+Dodaje se samo upisani oblik, pa padeže i lica treba upisati posebno. Par važi u
+oba smera.
+
 ## Pregled reči u verziji 2.4.0
 
 U pregledu fajla klikni broj reda. Strelice ↑ ↓ biraju prikazani red, ← → biraju
@@ -48,15 +67,13 @@ je dodaj na stranici **Više fajlova**.
 
 - **Analiziraj reči** pregleda izvorne SRT i TXT fajlove bez snimanja. Primere,
   nazive fajlova i broj pojavljivanja vidiš u rezultatima. Pretraga obuhvata sve
-  stranice. Istaknute reči sadrže obrasce koji mogu upućivati na razlike u jeziku.
-- Izaberi **Samo istaknute** za uži pregled. **Izvezi TSV…** čuva sve stranice koje odgovaraju pretrazi i filteru. Tabela sadrži primere iz privatnih fajlova i praznu kolonu za zamenu. Izvoz ne menja bazu.
-- **U rečnik…** prenosi reč u obrazac. Proveri primer, izaberi bazu, upiši zamenu
-  i potvrdi dugmetom **Dodaj par**. Analizu možeš ponoviti posle izmena.
+  stranice.
+- **Izvezi TSV…** čuva sve stranice koje odgovaraju pretrazi i filteru. Tabela sadrži primere iz privatnih fajlova i kolonu za zamenu. Izvoz ne menja bazu.
 - **Obradi sve** snima konvertovane fajlove iz svake arhive u poseban novi folder
   uz podešeni sufiks. Broj ispred imena razdvaja istoimene fajlove. Arhiva se ne menja.
 
 Analiza proverava do 50.000 različitih kandidata izvan baza za leksiku i dijalekat.
-Preskače oznake, tajming, linkove, velike skraćenice i reči kraće od četiri
+Preskače reči zajedničke za oba jezika (`data/obicne.txt`), oznake, tajming, linkove, velike skraćenice i reči kraće od četiri
 ili duže od 48 slova. Među rezultatima mogu biti ispravne reči i imena.
 Podržane su nešifrovane arhive do 128 MB sa najviše tri dodatna nivoa,
 4.096 stavki i 256 MB ukupno pročitanog sadržaja. Pojedinačni fajl ili

@@ -143,3 +143,14 @@ fm | zračna luka | zračna luk | aerodrom | aerodrom
 mf | misterij | misterij | misterija | misteriju
 mn | drek | drek | govno | govno
 fn | tinta | tint | mastilo | mastilo
+if | znanost | znanost | nauka | nauku
+if | tvar | tvar | supstanca | supstancu
+fn | jezgra | jezgr | jezgro | jezgro | jezgra | jezgra
+if | vrst | vrst | vrsta | vrstu
+fm | izlika | izlik | izgovor | izgovor | izgovori | izgovore
+mf | opservatorij | opservatorij | opservatorija | opservatoriju
+if | razlučivost | razlučivost | rezolucija | rezoluciju
+fn | ispričnica | ispričnic | opravdanje | opravdanje
+fn | naobrazba | naobrazb | obrazovanje | obrazovanje
+if | kupelj | kupelj | kupka | kupku
+mf | vjeronauk | vjeronauk | veronauka | veronauku

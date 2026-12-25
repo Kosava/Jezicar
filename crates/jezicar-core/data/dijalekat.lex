@@ -813,7 +813,9 @@ adj0 razdijeljen razdeljen
 vi odijel odel
 vi opredijel opredel
 adj0 opredijeljen opredeljen +_,ne
-vi cijen cen +_,o,pro,pre,pod,pot
+vi cijen cen +_,o,pro,pre,pot
+> vi podcijen potcen
+> viv podcjenj potcenj
 adj0 cijenjen cenjen +_,o,pro,pre,pot
 vi mijen men +pro,pri,za,iz,s,raz,pre
 adj0 mijenjen menjen +pro,pri,za,iz,s,raz,ne,nepro
@@ -954,7 +956,15 @@ vuj gnjezd gnezd
 va zahtijev zahtev
 va cvjet cvet +_,pro,iz,pre,o
 va predsjedav predsedav
-vat sij sej +_,po,za,iz,pro
+# „Sijati” i „zasijati” znače i sjati, pa se menjaju samo uz seme.
+vat sij sej +po,iz,pro
+> = sijati sjeme | sejati seme
+> = sijao sjeme | sejao seme
+> = sijali sjeme | sejali seme
+> = zasijati sjeme | zasejati seme
+> = sijati strah | sejati strah
+> = sijati paniku | sejati paniku
+> = zasijati polje | zasejati polje
 = posijati | posejati
 = posijano | posejano
 vat grij grej +_,za,po,pod,u
@@ -1121,7 +1131,7 @@ adj0 sijed sed
 = ždrijebe | ždrebe
 = vrijeđanje | vređanje
 = smijeh | smeh
-= posvijetliti | posvetleti
+= posvijetliti | posvetliti
 = djevica | devica
 = djevice | device
 = djevicu | devicu
@@ -2057,7 +2067,7 @@ adj zahtjevn zahtevn
 = preodjenuti | preodenuti
 = preodjeni | preodeni
 = pribjeći | pribeći
-= pridonijeli | pridoneli
+= pridonijeli | doprineli
 = prijestupnik | prestupnik
 = prijestupnica | prestupnica
 = prijestupnicima | prestupnicima
@@ -2134,3 +2144,551 @@ adj zahtjevn zahtevn
 > = zanijemiti | zanemiti
 > = zanijemio | zanemeo
 > = zanijemila | zanemela
+
+# Dopuna iz drugog benchmarka.
+> adj0 bezbjedn bezbedn
+> f mješavin mešavin
+> adj mješovit mešovit
+> adj0 mjerodavn merodavn
+> adj0 neizbježn neizbežn
+> adj0 izbježn izbežn
+> fi neizbježnost neizbežnost
+> adj0 opsjednut opsednut
+> fi opsjednutost opsednutost
+> f opsjen opsen
+> f mješank mešank
+> adj0 oslijepljen oslepljen
+> nj međudjelovanj međudelovanj
+> n prosvjetiteljstv prosvetiteljstv
+> adj prosvjetiteljsk prosvetiteljsk
+> n presjecišt presecišt
+> n sjecišt secišt
+> adj sjevernoameričk severnoameričk
+> adj sjeverozapadn severozapadn
+> adj sjeveroistočn severoistočn
+> f vjetroelektran vetroelektran
+> nj zvijezđ sazvežđ
+> nj licemjerj licemerj
+> adj0 licemjern licemern
+> nj bdijenj bdenj
+> nj izlijeganj izleganj
+> nj praznovjerj praznoverj
+> adj0 praznovjern praznovern
+> vi poistovjet poistovet
+> va utjelovljav utelovljav
+> adj0 utjelovljen utelovljen
+> adj0 vjetrovit vetrovit
+> adj0 neozlijeđen neozleđen
+> adj0 obezvrijeđen obezvređen
+> adj0 podcijenjen potcenjen
+> adj0 precijenjen precenjen
+> f sjevernjač severnjač
+> f ždrjebic ždrebic
+> adj0 smjeran smeran
+> adj0 mjeren meren
+> adj0 izmjeren izmeren
+> adj0 neizmjern neizmern
+> adj pretpovijesn pretpovesn
+> fi pretpovijest pretpovest
+> adj riječn rečn
+> adj0 vjerodostojn verodostojn
+> adj djevičansk devičansk
+> adj0 promjenjiv promenljiv
+> adj0 nepromjenjiv nepromenljiv
+> adj0 nepromjenljiv nepromenljiv
+> adj0 promjenljiv promenljiv
+> adj0 zamjenjiv zamenljiv
+> adj0 nezamjenjiv nezamenljiv
+> adj0 primjenjiv primenljiv
+> adj0 osvjetljen osvetljen
+> adj0 prosvijetljen prosvetljen
+> adj0 besprijekorn besprekorn
+> adj0 dragocjen dragocen
+> adj0 bezvrijedn bezvredn
+> adj0 djeljiv deljiv
+> adj0 nedjeljiv nedeljiv
+> adj0 procijenjen procenjen
+> fi bezbjednost bezbednost
+> = bezbjedan | bezbedan
+> = neizbježan | neizbežan
+> = izbježan | izbežan
+> = licemjeran | licemeran
+> = mješanca | mešanca
+> = mješancu | mešancu
+> = mješanci | mešanci
+> = mješanaca | mešanaca
+> = mješancima | mešancima
+> = licemjeru | licemeru
+> = licemjeri | licemeri
+> = licemjere | licemere
+> = mjerilima | merilima
+> = osjetilima | čulima
+> = osjetilu | čulu
+> = ogrjev | ogrev
+> = ogrjevno | ogrevno
+> = ogrjevnog | ogrevnog
+> = stjenjak | stenjak
+> = protuteža | protivteža
+> = protuteže | protivteže
+> = protutežu | protivtežu
+> = protuteži | protivteži
+> = protutežom | protivtežom
+> = opsjeda | opseda
+> = opsjednuo | opseo
+> = utječem | utičem
+> = utječeš | utičeš
+> = utječemo | utičemo
+> = utječete | utičete
+> = utjecati | uticati
+> = utjecao | uticao
+> = utjecala | uticala
+> = utjecali | uticali
+> = utjecalo | uticalo
+> = utjecale | uticale
+> = utjecat | uticat
+> = utjecanje | uticanje
+> = utjecanja | uticanja
+> = utjecajnom | uticajnom
+> = potjecati | poticati
+> = potjecao | poticao
+> = potjecala | poticala
+> = potjecalo | poticalo
+> = potjecali | poticali
+> = pritjecanjem | priticanjem
+> = utjeloviti | uteloviti
+> = utjelovljuje | utelovljuje
+> = utjelovljujemo | utelovljujemo
+> = zamjećujem | primećujem
+> = zamjećuje | primećuje
+> = zamjećujemo | primećujemo
+> = zamjećuju | primećuju
+> = zamjećivati | primećivati
+> = niječem | poričem
+> = niječeš | poričeš
+> = niječe | poriče
+> = niječemo | poričemo
+> = niječete | poričete
+> = niječu | poriču
+> = nijekati | poricati
+> = nijekao | poricao
+> = nijekala | poricala
+> = zanijekati | poreći
+> = zanijekao | porekao
+> = zanijekala | porekla
+> = liježe | leže
+> = liježu | ležu
+> = prdjeti | prdeti
+> = prdio | prdeo
+> = prdjela | prdela
+> = sjeckali | seckali
+> = sjeckala | seckala
+> = sjeckaj | seckaj
+> = sjeckam | seckam
+> = zviježđe | sazvežđe
+> = zviježđa | sazvežđa
+> = zviježđu | sazvežđu
+> = zviježđem | sazvežđem
+> = zviježđima | sazvežđima
+> = medvjedičin | medvedičin
+> = medvjedičina | medvedičina
+> = medvjedičine | medvedičine
+> = medvjedičinu | medvedičinu
+> = djevičin | devičin
+> = djevičina | devičina
+> = djevičine | devičine
+> = djevičinu | devičinu
+> = djevojčičin | devojčicin
+> = djevojčičine | devojčicine
+> = djevojčičina | devojčicina
+> = povjetarcima | povetarcima
+> = sijeni | seni
+> = sijene | sene
+> = razumijeti | razumeti
+> = čovječuljče | čovečuljče
+> = čovjekolik | čovekolik
+> = čovjekolikih | čovekolikih
+> = dvjestotinjak | dvestotinak
+> = najbjelji | najbelji
+> = najbjelje | najbelje
+> = najbjelja | najbelja
+> = odsjekli | odsekli
+> = otjera | otera
+> = otjerala | oterala
+> = stjeran | steran
+> = stjerani | sterani
+> = prelijeva | preliva
+> = prelijevaju | prelivaju
+> = prelijevati | prelivati
+> = prolijevati | prolivati
+> = prolijeva | proliva
+> = prolijevaju | prolivaju
+> = izlijevati | izlivati
+> = izlijevajte | izlivajte
+> = slijevaju | slivaju
+> = slijevati | slivati
+> = ulijeva | uliva
+> = ulijevati | ulivati
+> = ulijevaju | ulivaju
+> = zalijeva | zaliva
+> = prijeko | preko
+> = prijeka | preka
+> = prijekim | prekim
+> = lebdjeo | lebdeo
+> = lebdio | lebdeo
+> = lebdjela | lebdela
+> = lebdjeli | lebdeli
+> = lebdjelo | lebdelo
+> = lebdjele | lebdele
+> = lebdjeti | lebdeti
+> = bjesne | besne
+> = bjesneći | besneći
+> = bjesneće | besneće
+> = cijepanje | cepanje
+> = cijepanja | cepanja
+> = dijelić | delić
+> = dijelići | delići
+> = dijelića | delića
+> = dijetom | dijetom
+> = djetešca | detenceta
+> = djetešcu | detencetu
+> = bezuvjetna | bezuslovna
+> = bezuvjetno | bezuslovno
+> = bezuvjetan | bezuslovan
+> = bezuvjetnu | bezuslovnu
+> = bezuvjetni | bezuslovni
+> = bezuvjetne | bezuslovne
+> = dvozvjezdani | dvozvezdani
+> = dvozvjezdanom | dvozvezdanom
+> = dvozvjezdanog | dvozvezdanog
+> = gusjeničji | guseničji
+> = ishlapjela | isparila
+> = ishlapio | ispario
+> = ishlapjelo | isparilo
+> = izbjeljivanja | izbeljivanja
+> = izblijediti | izbledeti
+> = izblijediše | izbledeše
+> = izmjenjivi | izmenjivi
+> = korjenito | korenito
+> = mijenju | menjaju
+> = mijenjajuća | menjajuća
+> = mjehurast | mehurast
+> = mjehuraste | mehuraste
+> = mjehurasti | mehurasti
+> = nadomjestila | nadomestila
+> = nagovještali | nagoveštavali
+> = nagovještati | nagoveštavati
+> = naviješta | nagoveštava
+> = naviještaju | nagoveštavaju
+> = naviještati | nagoveštavati
+> = naviještao | nagoveštavao
+> = najnevjerojatniji | najneverovatniji
+> = najnevjerojatnije | najneverovatnije
+> = najnevjerojatnija | najneverovatnija
+> = najnevjerojatnijih | najneverovatnijih
+> = najnevjerojatnijim | najneverovatnijim
+> = najnevjerojatniju | najneverovatniju
+> = najsmjelijih | najsmelijih
+> = najsmjelija | najsmelija
+> = najsmjelije | najsmelije
+> = najvjernije | najvernije
+> = nakostriješilo | nakostrešilo
+> = nakostriješio | nakostrešio
+> = napješačiti | napešačiti
+> = propješačiti | propešačiti
+> = propješačila | propešačila
+> = propješačili | propešačili
+> = propješači | propešači
+> = neizmjenjen | neizmenjen
+> = nepromijenjiv | nepromenljiv
+> = nesuosjećajan | nesaosećajan
+> = obezvrjeđivati | obezvređivati
+> = obezvrjeđivalo | obezvređivalo
+> = obezvrjeđuje | obezvređuje
+> = obezvrijediti | obezvrediti
+> = odijevanje | odevanje
+> = odijeva | odeva
+> = odstrijeli | odstreli
+> = odstrijelili | odstrelili
+> = odstrijeljen | odstreljen
+> = odstrijeljena | odstreljena
+> = odumrijeti | odumreti
+> = okorjeli | okoreli
+> = okorjelog | okorelog
+> = onesvijestile | onesvestile
+> = osjemeniti | osemeniti
+> = osjemenjuje | osemenjuje
+> = osjetljivijoj | osetljivijoj
+> = oslabjela | oslabila
+> = oslabio | oslabio
+> = otupjelo | otupelo
+> = otupio | otupeo
+> = ovjekovječuju | ovekovečuju
+> = ozlijeđujem | povređujem
+> = pobjeglog | pobeglog
+> = podcjenjujte | potcenjujte
+> = podcjenjujem | potcenjujem
+> = podcjenjuje | potcenjuje
+> = podcjenjivati | potcenjivati
+> = podcjenjivali | potcenjivali
+> = podnijelo | podnelo
+> = poistovjećivati | poistovećivati
+> = poistovjećivala | poistovećivala
+> = posiječemo | posečemo
+> = posiječe | poseče
+> = posvijetlili | posvetlili
+> = pravorijek | presuda
+> = predsjedao | predsedavao
+> = prenamijeniti | prenameniti
+> = prenamijenjeni | prenamenjeni
+> = prijetvornih | pretvornih
+> = prištedjeti | uštedeti
+> = prištedio | uštedeo
+> = procjeđivanje | proceđivanje
+> = procjeđivanju | proceđivanju
+> = prostorvrijeme | prostorvreme
+> = prostorvremena | prostorvremena
+> = prosvjedni | protestni
+> = prosvjednim | protestnim
+> = prosvjetljeniji | prosvetljeniji
+> = proturječiti | protivrečiti
+> = proturječi | protivreči
+> = proturječili | protivrečili
+> = proturječio | protivrečio
+> = rascijepio | rascepio
+> = rascijepljen | rascepljen
+> = rasjed | rased
+> = rasjeda | raseda
+> = rasjedu | rasedu
+> = rasjedi | rasedi
+> = samouvjereniji | samouvereniji
+> = samouvjerenija | samouverenija
+> = sdjelovala | sadejstvovala
+> = sjedajte | sedajte
+> = smjerno | smerno
+> = smješko | smeško
+> = strijeljanje | streljanje
+> = svijetlosmeđi | svetlosmeđi
+> = svijetlosmeđe | svetlosmeđe
+> = svijetloplavi | svetloplavi
+> = svijetloplava | svetloplava
+> = svjetić | svetić
+> = svjetići | svetići
+> = trijem | trem
+> = trijemu | tremu
+> = trijemovi | tremovi
+> = ugniježđen | ugnežđen
+> = ugniježđena | ugnežđena
+> = ugniježđene | ugnežđene
+> = ugniježđeni | ugnežđeni
+> = ukliještiti | uklještiti
+> = ukliještio | uklještio
+> = ukliještila | uklještila
+> = ukliještilo | uklještilo
+> = umjerenost | umerenost
+> = upotrjebljena | upotrebljena
+> = vjerojatnosti | verovatnoće
+> = vjerojatnost | verovatnoća
+> = vjerojatnošću | verovatnoćom
+> = zacijelio | zacelio
+> = zacjeljuju | zaceljuju
+> = zahtjevajte | zahtevajte
+> = zamjetljiv | primetljiv
+> = zamjetljiviju | primetljiviju
+> = zasljepljujući | zaslepljujući
+> = zasljepljujuće | zaslepljujuće
+> = zasljepljujuća | zaslepljujuća
+> = zavrijeti | zavreti
+> = zaživjela | zaživela
+> = zaživio | zaživeo
+> = zaživjeti | zaživeti
+> = zdjelast | činijast
+> = zdjelasti | činijasti
+> = zemljoposjednika | zemljoposednika
+> = zemljoposjednicima | zemljoposednicima
+> = zemljoposjednike | zemljoposednike
+> = šutjet | ćutat
+> = štedjet | štedet
+> = živjeći | živeći
+> = slijevahu | slivahu
+> = isjeđuju | iseđuju
+> = prevjetrovito | previše vetrovito
+> = sijeci | seci
+> = najsmješniji | najsmešniji
+> = najsmješnije | najsmešnije
+> = najsmješnijih | najsmešnijih
+> = najsmješnijeg | najsmešnijeg
+> = najsmješniju | najsmešniju
+> = najsmješnijim | najsmešnijim
+> = smješnija | smešnija
+> = pridonijela | doprinela
+> = pridonijelo | doprinelo
+> = pridonosi | doprinosi
+> = pridonose | doprinose
+> = bilježeći | beležeći
+> = bilježaka | beležaka
+> = bljesak | blesak
+> = bljeska | bleska
+> = bljesku | blesku
+> = bljeskom | bleskom
+> = bljeskovi | bleskovi
+> = bljesnuti | blesnuti
+> = bljesnula | blesnula
+> = bljesnuo | blesnuo
+> = bljesne | blesne
+> = bljeskalica | blic
+> = bljeđih | bleđih
+> = zabljesnulo | zablesnulo
+> = zabljesnuo | zablesnuo
+> = zabljesnula | zablesnula
+> = bijelaca | belaca
+> = bijelcem | belcem
+> = bijelče | belče
+> = bijelkinja | belkinja
+> = bijelkinje | belkinje
+> = bijelkinju | belkinju
+> = cjelonoćna | celonoćna
+> = cjelonoćne | celonoćne
+> = cjelonoćnu | celonoćnu
+> = cjevanicom | cevanicom
+> = čovjekolikog | čovekolikog
+> = čovjekolikim | čovekolikim
+> = čovjekoliko | čovekoliko
+> = djelove | delove
+> = djelovi | delovi
+> = doprinjeo | doprineo
+> = doprinijeo | doprineo
+> = dosjetka | dosetka
+> = hrđa | rđa
+> = hrđe | rđe
+> = hrđi | rđi
+> = hrđu | rđu
+> = hrđom | rđom
+> = hrđav | rđav
+> = hrđavi | rđavi
+> = hrđava | rđava
+> = hrđavo | rđavo
+> = hrđave | rđave
+> = hrđavu | rđavu
+> = hrđavog | rđavog
+> = hrđavih | rđavih
+> = zahrđam | zarđam
+> = zahrđa | zarđa
+> = zahrđalom | zarđalom
+> = zahrđali | zarđali
+> = zahrđala | zarđala
+> = zahrđalo | zarđalo
+> = zahrđale | zarđale
+> = zahrđalu | zarđalu
+> = izbjegličkom | izbegličkom
+> = izbjegličkog | izbegličkog
+> = izlijevaju | izlivaju
+> = lebdjelac | lebdelac
+> = lebdjeoce | lebdeoce
+> = lebdjeoci | lebdeoci
+> = lebdjeoca | lebdeoca
+> = lebdjeocima | lebdeocima
+> = lijenčina | lenčina
+> = lijenčine | lenčine
+> = lijenčinu | lenčinu
+> = lijenčini | lenčini
+> = ljetnji | letnji
+> = ljetnja | letnja
+> = ljetnje | letnje
+> = ljetnju | letnju
+> = ljetnjoj | letnjoj
+> = ljetine | letine
+> = ljetinu | letinu
+> = ljestve | lestve
+> = ljestvi | lestvi
+> = mijenjajuće | menjajuće
+> = mijenjajućem | menjajućem
+> = mješanče | mešanče
+> = mjenjaju | menjaju
+> = mjenjao | menjao
+> = mjenjati | menjati
+> = mjenja | menja
+> = nagovještala | nagoveštavala
+> = nagovještale | nagoveštavale
+> = nedosljedno | nedosledno
+> = njega bolesnika | nega bolesnika
+> = osvještavanje | osvešćivanje
+> = osvještavanju | osvešćivanju
+> = osvještavanja | osvešćivanja
+> = podmjestio | podmestio
+> = podmjestila | podmestila
+> = podmjestili | podmestili
+> = podmjestiti | podmestiti
+> = pomrijeti | pomreti
+> = potkrijepljena | potkrepljena
+> = potkrijepljene | potkrepljene
+> = predbilježiti | predbeležiti
+> = predjelu | predelu
+> = prijestup | prestup
+> = prijestupe | prestupe
+> = prijestupnici | prestupnici
+> = prijestupnike | prestupnike
+> = prijestolnicama | prestonicama
+> = pridonesemo | doprinesemo
+> = propovijedamo | propovedamo
+> = razumješ | razumeš
+> = sagorijeva | sagoreva
+> = sazvijezđe | sazvežđe
+> = sazvijezđa | sazvežđa
+> = sazvijezđu | sazvežđu
+> = zvjezde | zvezde
+> = zvjezda | zvezda
+> = sljedilo | sledilo
+> = sljeđuje | sleduje
+> = slijevajući | slivajući
+> = sljeza | sleza
+> = sljezov | slezov
+> = sljezove | slezove
+> = sljezovi | slezovi
+> = svjetalce | svetlašce
+> = svjetalca | svetlašca
+> = ugriju | ugreju
+> = ugrijemo | ugrejemo
+> = ugrijte | ugrejte
+> = ugrijava | ugrejava
+> = ušutkati | ućutkati
+> = ušutkalo | ućutkalo
+> = ušutkao | ućutkao
+> = ušutkala | ućutkala
+> = ušutkali | ućutkali
+> = ušutkajte | ućutkajte
+> = ušutkaj | ućutkaj
+> = ušutkana | ućutkana
+> = ušutkan | ućutkan
+> = vijeću | veću
+> = vjetropirast | vetropirast
+> = vjetropirasta | vetropirasta
+> = vjetropirasti | vetropirasti
+> = vrijedila | vredela
+> = ubjedljiv | ubedljiv
+> = ubjedljiva | ubedljiva
+> = ubjedljivo | ubedljivo
+> = ubjedljivi | ubedljivi
+> = ubjedljive | ubedljive
+> = ubijediti | ubediti
+> = ubijedio | ubedio
+> = ubijedili | ubedili
+> = ubijedila | ubedila
+> = ubijedi | ubedi
+> = obezbijediti | obezbediti
+> = obezbijedila | obezbedila
+> = obezbijedio | obezbedio
+> = obezbijedili | obezbedili
+> = pomjeriti | pomeriti
+> = pomjereniji | pomereniji
+> = pomijeraju | pomeraju
+> = pomijera | pomera
+> = pomijerati | pomerati
+> = pretječu | pretiču
+> = primjeniti | primeniti
+> = primjenimo | primenimo
+> = primjenio | primenio
+> = primjenili | primenili
+> = izmijena | izmena
+> = presijeći | preseći
+> = zapovjesti | zapovesti
+> = neprijateljeve | neprijateljeve

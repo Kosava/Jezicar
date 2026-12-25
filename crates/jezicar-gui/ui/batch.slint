@@ -1,10 +1,10 @@
-import { Palette, Button, CheckBox, LineEdit, ListView, ProgressIndicator } from "std-widgets.slint";
+import { Palette, Button, ComboBox, LineEdit, ListView, ProgressIndicator } from "std-widgets.slint";
 import { Look, Hint, Label, Card, Page, WideScrollBar } from "common.slint";
 
 // state: 0 čeka, 1 gotovo, 2 upozorenje, 3 greška
 export struct BatchFile { name: string, folder: string, message: string, state: int }
 
-export struct WordRow {word:string, hits:int, example:string, source:string, suggested:bool}
+export struct WordRow {word:string, hits:int, example:string, source:string, suggested:bool, translation:string}
 
 export global Batch {
     in property <[WordRow]> words;
@@ -12,13 +12,21 @@ export global Batch {
     in-out property <string> query;
     in-out property <bool> reviewing;
     in property <bool> has-results;
-    in-out property <bool> only-suggested;
+    in-out property <int> show; // 0 verovatno za zamenu, 1 bez imena, 2 sve
+    in property <int> accepted;
+    in property <bool> can-undo;
+    in property <int> focus-row: -1;
+    in property <int> focus-request;
+    callback add-pair(int, string, string);
+    callback accept(int, string);
+    callback undo();
+    callback forget();
+    callback online(string);
     callback export();
     callback analyze();
     in property <bool> can-back;
     in property <bool> can-next;
     callback filter(int);
-    callback review(string);
     in property <[BatchFile]> files;
     in property <string> output-dir;
     in property <string> steps;
@@ -56,8 +64,15 @@ export component BatchPage inherits Page {
     }
     if Batch.reviewing: HorizontalLayout {
         spacing: 12px;
-        CheckBox { text: "Samo istaknute"; checked <=> Batch.only-suggested; toggled => { Batch.filter(0); } }
-        Hint { text: "Proveri kontekst pre dodavanja reči."; vertical-alignment: center; horizontal-stretch: 1; }
+        ComboBox {
+            width: 210px;
+            model: ["Verovatno za zamenu", "Sve osim imena", "Sve reči"];
+            current-index <=> Batch.show;
+            selected => { Batch.filter(0); }
+        }
+        Hint { text: "Upiši zamenu i pritisni Enter. Reč koja ostaje ista označi sa „U redu je”."; vertical-alignment: center; horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; overflow: elide; }
+        Button { text: "Poništi"; enabled: Batch.can-undo; clicked => { Batch.undo(); } }
+        if Batch.accepted > 0: Button { text: "Vrati odobrene (" + Batch.accepted + ")"; clicked => { Batch.forget(); } }
         Button { text: "Izvezi TSV…"; enabled: Batch.words.length > 0; clicked => { Batch.export(); } }
     }
     if Batch.reviewing: Card {
@@ -66,16 +81,29 @@ export component BatchPage inherits Page {
         HorizontalLayout {
             word-list := ListView {
                 vertical-scrollbar-policy: always-off;
-                for item in Batch.words: HorizontalLayout {
+                for item[i] in Batch.words: HorizontalLayout {
+                    property <int> request: Batch.focus-request;
+                    changed request => { if i == Batch.focus-row { field.focus(); } }
                     height: 62px; spacing: 12px; padding-left: 10px; padding-right: 18px;
-                    Text { text: item.word; color: item.suggested ? Look.good : Palette.foreground; width: 140px; overflow: elide; vertical-alignment: center; }
-                    Text { text: item.hits + " ×"; color: Look.muted; width: 70px; vertical-alignment: center; }
+                    Text { text: item.word; color: item.suggested ? Look.good : Palette.foreground; width: 130px; overflow: elide; vertical-alignment: center; }
+                    Text { text: item.hits + " ×"; color: Look.muted; width: 45px; vertical-alignment: center; }
                     VerticalLayout {
                         horizontal-stretch: 1; min-width: 1px; preferred-width: 1px; alignment: center;
                         Text {text: item.example; color: Palette.foreground; overflow: elide;}
                         Text {text: item.source; color: Look.muted; font-size: 11px; overflow: elide;}
                     }
-                    VerticalLayout { alignment: center; Button { text: "U rečnik…"; clicked => { Batch.review(item.word); } } }
+                    VerticalLayout {
+                        alignment: center;
+                        field := LineEdit {
+                            width: 160px;
+                            placeholder-text: "Zamena";
+                            text <=> item.translation;
+                            accepted(text) => { Batch.add-pair(i, item.word, text); }
+                        }
+                    }
+                    VerticalLayout { alignment: center; Button { text: "Dodaj"; enabled: item.translation != ""; clicked => { Batch.add-pair(i, item.word, item.translation); } } }
+                    VerticalLayout { alignment: center; Button { text: "U redu je"; clicked => { Batch.accept(i, item.word); } } }
+                    VerticalLayout { alignment: center; Button { text: "HJP ↗"; clicked => { Batch.online(item.word); } } }
                 }
             }
             WideScrollBar { value <=> word-list.content-y; content: word-list.content-height; page: word-list.visible-height; }
@@ -126,7 +154,7 @@ export component BatchPage inherits Page {
     HorizontalLayout {
         alignment: end;
         spacing: 8px;
-        if Batch.has-results: Button { text: Batch.reviewing ? "Fajlovi" : "Rezultati"; clicked => { Batch.reviewing = !Batch.reviewing; } }
+        if Batch.has-results && Batch.files.length > 0: Button { text: Batch.reviewing ? "Fajlovi" : "Rezultati"; clicked => { Batch.reviewing = !Batch.reviewing; } }
         Button { text: "Analiziraj reči"; enabled: !Batch.busy && Batch.files.length > 0; clicked => { Batch.analyze(); } }
         if Batch.busy: Button { text: "Zaustavi"; clicked => { Batch.stop(); } }
         Button {

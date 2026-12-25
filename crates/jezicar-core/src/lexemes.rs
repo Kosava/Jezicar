@@ -139,6 +139,23 @@ pub fn expand(source: &str) -> Result<Vec<Entry>, String> {
                 ("ajući", "ujući"), ("avši", "ovavši"), ("aću", "ovaću"),
                 ("aćeš", "ovaćeš"), ("aće", "ovaće"), ("aćemo", "ovaćemo"), ("aćete", "ovaćete"),
             ],
+            // Osnova bez „irati” levo i bez „ati” desno: kritiz kritikov, kontrol kontrolis.
+            "irati" => {
+                let (stem, vowel) = b.strip_suffix("ov").map(|s| (format!("{s}u"), 'j'))
+                    .or_else(|| b.strip_suffix('s').map(|s| (s.to_owned(), 'š')))
+                    .ok_or_else(|| err("desna osnova mora biti na -ov ili -is"))?;
+                for (from, to) in [("am", "em"), ("aš", "eš"), ("a", "e"), ("amo", "emo"), ("ate", "ete"), ("aju", "u"), ("ajući", "ući")] {
+                    push(format!("{a}ir{from}"), format!("{stem}{vowel}{to}"));
+                }
+                for (from, to) in [("aj", ""), ("ajmo", "mo"), ("ajte", "te")] {
+                    let bare = if vowel == 'j' { format!("{stem}j") } else { format!("{stem}ši") };
+                    push(format!("{a}ir{from}"), format!("{bare}{to}"));
+                }
+                for ending in "ati at ao ala alo ali ale avši aću aćeš aće aćemo aćete an ana ano ani ane anu anog anoga anom anome anomu anoj anim anima anih anje anja anju anjem".split(' ') {
+                    push(format!("{a}ir{ending}"), format!("{b}{ending}"));
+                }
+                continue;
+            }
             "telj" => vec![
                 ("telj", "lac"), ("telja", "oca"), ("telju", "ocu"),
                 ("teljem", "ocem"), ("telji", "oci"), ("telje", "oce"),

@@ -75,6 +75,13 @@ fn split(word: &str, gender: char, case: Case) -> Option<(String, bool)> {
         };
         return known(stem);
     }
+    // Kraći oblici: „o njihovu okolišu”, „iz njezina ureda”.
+    if gender != 'f' {
+        let short = match case { Genitive if gender == 'm' => word.strip_suffix('a'), Dative => word.strip_suffix('u'), _ => None };
+        if let Some(stem) = short.filter(|s| matches!(*s, "njegov" | "njihov" | "njen" | "njezin")) {
+            return Some((stem.to_owned(), false));
+        }
+    }
     let endings: &[&str] = match (gender, case) {
         ('m' | 'n', Genitive) => &["oga", "ega", "og", "eg"],
         ('m' | 'n', Dative) => &["ome", "omu", "emu", "om", "em"],
@@ -95,7 +102,7 @@ fn split(word: &str, gender: char, case: Case) -> Option<(String, bool)> {
 fn known(stem: &str) -> Option<(String, bool)> {
     let inside = |list: &str| !stem.is_empty() && list.split_whitespace().any(|s| s == stem);
     // Odnosni pridevi na -ski, -čki, -ški („italijanska”) ne mogu se pomešati sa glagolom.
-    let relational = stem.chars().count() > 5 && ["sk", "čk", "šk", "aln", "ičn", "ivn", "ovit", "evn", "ovn", "avn", "ajn", "ojn", "ebn", "obn", "učn", "ečn", "ažn", "ožn"].iter().any(|e| stem.ends_with(e));
+    let relational = stem.chars().count() > 5 && ["sk", "čk", "šk", "aln", "ičn", "ivn", "ovit", "evn", "ovn", "avn", "ajn", "ojn", "ebn", "obn", "učn", "ečn", "ažn", "ožn", "ljen", "šen", "žen", "čen", "ćen", "đen", "ovan", "isan", "iran"].iter().any(|e| stem.ends_with(e));
     (relational || inside(HARD) || inside(SOFT)).then(|| (stem.to_owned(), stem.ends_with(['ć', 'č', 'š', 'ž', 'đ', 'j'])))
 }
 
@@ -129,6 +136,26 @@ fn join(stem: &str, soft: bool, gender: char, case: Case) -> String {
         ("moj" | "tvoj" | "svoj", "em") => format!("{}m", &stem[..stem.len() - 1]),
         _ => format!("{stem}{ending}"),
     }
+}
+
+/// „Laserska zraka”, „lasersku zraku”: pridev ženskog roda otkriva zrak(u) svetlosti,
+/// a ne vazduh („svježeg zraka”).
+pub(crate) fn light_beam(key: &str, before: &str) -> bool {
+    use Case::*;
+    let case = match key {
+        "zraka" => Nominative,
+        "zraku" => Accusative,
+        "zrakom" => Instrumental,
+        _ => return false,
+    };
+    if key == "zraka" && before.chars().count() > 4 && before.ends_with("ih") {
+        return true;
+    }
+    split(before, 'f', case).is_some() || ["svjetlosn", "svetlosn", "sunčev", "gama", "mjesečev"].iter().any(|s| match case {
+        Nominative => before.strip_suffix('a') == Some(s),
+        Accusative => before.strip_suffix('u') == Some(s),
+        _ => before.strip_suffix("om") == Some(s),
+    })
 }
 
 /// Prisvojni pridev od ličnog imena: „Busterov”, „Ronninom”.
@@ -317,7 +344,7 @@ fn reshape(noun: &Noun, out: &mut String, link_case: &mut Case) -> Option<String
     // „Ove razine” je i množina, pa se jednina uzima samo iza predloga.
     if noun.from == 'f' && case == Case::Genitive && !lower.get(found.len()).is_some_and(|w| matches!(w.as_str(),
         "do" | "od" | "iz" | "s" | "sa" | "bez" | "zbog" | "nakon" | "poslije" | "posle" | "kod" | "oko" | "preko" | "protiv" | "uslijed" | "usled"
-        | "evo" | "eto" | "nema" | "radi" | "pola" | "broj" | "vrata" | "kraja" | "ispod" | "iznad" | "iza" | "ispred" | "između" | "umjesto" | "umesto" | "kraj" | "pored")) {
+        | "evo" | "eto" | "nema" | "radi" | "pola" | "broj" | "vrata" | "kraja" | "ispod" | "iznad" | "iza" | "ispred" | "između" | "umjesto" | "umesto" | "kraj" | "pored" | "pokraj" | "duž" | "blizu" | "unutar" | "izvan")) {
         // Bez predloga: „Gdje su putovnice” → „pasoši”, „uzmi putovnice” → „pasoše”.
         let (nominative, accusative) = noun.plural?;
         let context: Vec<String> = lower[found.len()..].iter().rev().cloned().collect();
